@@ -553,7 +553,7 @@ const Trip = (() => {
   });
   $('tripBtn').addEventListener('click', ouvrir);
   $('tripPartir').addEventListener('click', embarquer);
-  $('tripSon').addEventListener('click', () => { sonOuvert = !sonOuvert; memoire.ecrire('sestoSon', sonOuvert); majSon(); majTripSon(); });
+  $('tripSon').addEventListener('click', () => { changerSon(); majTripSon(); });
   majTripSon();
   $('tripSuite').addEventListener('click', () => {
     if (porte < derniere) return ouvrirPorte(porte + 1);

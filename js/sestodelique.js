@@ -46,14 +46,18 @@ uniform vec3 uGouttes[5];        // x, y, âge
 uniform int uNb;
 uniform ivec2 uPique; uniform float uPiqueA;   // œil du mur qui vient de se faire piquer, et depuis quand
 uniform vec4 uFormes[${MAX_FORMES}];   // centre, demi-tailles
-uniform vec2 uTours[${MAX_FORMES}];    // cos, sin
+uniform vec3 uTours[${MAX_FORMES}];    // cos, sin, 1 si c'est rond
 uniform highp sampler2D uLettres;      // distance aux lettres aimantées, en px CSS
 uniform vec4 uCadre;                   // position de ce champ
 uniform vec4 uMot;                     // position du mot-symbole
+uniform float uJeu, uEnergie, uSpirale, uPhase;   // quand le fond est derrière un jeu
+uniform vec2 uCentre;
+uniform vec3 uEncres[6];
 ${ENCRES}
 
-float forme(vec2 p, vec4 b, vec2 r) {
+float forme(vec2 p, vec4 b, vec3 r) {
   p -= b.xy; p = vec2(r.x * p.x + r.y * p.y, r.x * p.y - r.y * p.x);
+  if (r.z > .5) { float k = length(p / b.zw); return k * (k - 1.) / max(length(p / (b.zw * b.zw)), 1e-4); }
   vec2 q = abs(p) - b.zw + 8.;
   return length(max(q, 0.)) + min(max(q.x, q.y), 0.) - 8.;
 }
@@ -145,6 +149,16 @@ void main() {
   float fl = clamp(fwidth(v) * 1.3, .01, .5);
   int k = int(floor(v));
   vec3 col = bande(v, fl, teinteFrigo(k), teinteFrigo(k + 1));
+
+  // ── Un jeu est ouvert : ses encres à lui. Mieux tu joues, plus ça brasse ──
+  if (uJeu > .5) {
+    vec2 q = p - uCentre;
+    float vj = mix(d / 24. + loin * m * (1.1 + 2. * uEnergie), 3. - 3. * exp(-d / 55.) + loin * m * .45 + log(length(q) + 40.) * 2.7, uSpirale) + onde * .8 - uPhase;
+    float fj = clamp((fwidth(vj) + uSpirale * 2. * px / (length(q) + 1.)) * 1.3, .01, .5);
+    vj += uSpirale * atan(q.y, q.x) / .5235988;   // douze bras pour six encres : la couture tombe juste
+    int kj = int(floor(vj));
+    col = bande(vj, fj, uEncres[((kj % 6) + 6) % 6], uEncres[(((kj + 1) % 6) + 6) % 6]);
+  }
 
   // ── Le sous-sol : du préfini sous une lumière noire ──
   float sol = coulisse(vec2(p.x, p.y - uSol));
@@ -327,11 +341,14 @@ const Fond = (() => {
   c.setAttribute('aria-hidden', 'true');
   let gl, prog, texture, cadre = [0, -9999, 1, 1], titreSale = true, lettresLoin = [];
   let boucle = 0, avant = 0, temps = 40, front = 0, frontCible = 0, activite = 0, sauter = false;
+  let derniereGoutte = 0;
   let tire = false;                       // une lettre est en train de se faire traîner
   const regul = regulateur(.4), finesse = () => Math.min(devicePixelRatio || 1, 1.5) * regul.e;
   const souris = { x: innerWidth / 2, y: innerHeight / 2, vx: 0, vy: 0, p: 0, cible: 0 }, gouttes = [];
-  const formes = new Float32Array(MAX_FORMES * 4), tours = new Float32Array(MAX_FORMES * 2), etats = new WeakMap();
-  let candidats = [], anglesA = 0;
+  const formes = new Float32Array(MAX_FORMES * 4), tours = new Float32Array(MAX_FORMES * 3);
+  let candidats = [], anglesA = 0, etats = new WeakMap();
+  // le jeu derrière lequel le fond est rendu, s'il y en a un
+  const jeu = { hote: null, energie: 0, cible: 0, vitesse: 1, phase: 0, spirale: 0, centre: null, encres: new Float32Array(18) };
   const pique = { x: 0, y: 0, a: 9 };
   const etat = { oeil: 0, oeilCible: 0, delire: 0, son: 0 };
   const crochets = { image: null, repos: null, son: null };
@@ -387,9 +404,9 @@ const Fond = (() => {
 
   // Les formes visibles, qui suivent leur élément avec un peu de mou : ça fait gélatine
   function placerFormes(k, t) {
-    if (t - anglesA > 900) { anglesA = t; candidats = [...document.querySelectorAll(FORMES)]; candidats.forEach(el => { const e = etats.get(el); if (e) e.a = angle(el); }); }
+    if (t - anglesA > (jeu.hote ? 250 : 900)) { anglesA = t; candidats = [...(jeu.hote ? jeu.hote.querySelectorAll('.forme') : document.querySelectorAll(FORMES))]; candidats.forEach(el => { const e = etats.get(el); if (e) e.a = angle(el); }); }
     let n = 0;
-    for (const el of lettresLoin.length ? [...candidats, ...lettresLoin] : candidats) {
+    for (const el of lettresLoin.length && !jeu.hote ? [...candidats, ...lettresLoin] : candidats) {
       if (n === MAX_FORMES) break;
       const b = el.getBoundingClientRect();
       if (!b.width || b.bottom < -130 || b.top > innerHeight + 130) { etats.delete(el); continue; }
@@ -398,7 +415,7 @@ const Fond = (() => {
       if (!e) etats.set(el, e = { x, y, l, h, a: angle(el) });
       else { e.x += (x - e.x) * k; e.y += (y - e.y) * k; e.l += (l - e.l) * k; e.h += (h - e.h) * k; }
       formes.set([e.x, e.y, e.l, e.h], n * 4);
-      tours.set([Math.cos(e.a), Math.sin(e.a)], n * 2);
+      tours.set([Math.cos(e.a), Math.sin(e.a), el.classList.contains('ronde') ? 1 : 0], n * 3);
       n++;
     }
     return n;
@@ -412,7 +429,7 @@ const Fond = (() => {
   function image(t) {
     boucle = requestAnimationFrame(image);
     // au repos, une image sur deux suffit
-    const calme = t - activite > 1200 && front === frontCible;
+    const calme = t - activite > 1200 && front === frontCible && !jeu.hote;
     sauter = !sauter;
     if (calme && sauter && !mouvementReduit) return;
     const dt = Math.min(.1, (t - avant) / 1000); avant = t;
@@ -420,7 +437,9 @@ const Fond = (() => {
     regul.image(calme && !mouvementReduit ? dt / 2 : dt);
     if (mouvementReduit) { front = frontCible; }
     else {
-      temps += dt * (1 + etat.son * .8);
+      jeu.energie += (jeu.cible - jeu.energie) * Math.min(1, dt * 2.5);
+      jeu.phase += dt * jeu.vitesse * (.2 + .7 * jeu.energie);
+      temps += dt * (1 + etat.son * .8) * (jeu.hote ? jeu.vitesse * (1 + jeu.energie) : 1);
       const vitesse = frontCible > front ? 520 + front * .9 : -4200;
       front = frontCible > front ? front + vitesse * dt : Math.max(frontCible, Math.min(front, 2600) + vitesse * dt);
       if (front > 4200 && frontCible > 0) front = frontCible;
@@ -431,15 +450,22 @@ const Fond = (() => {
     souris.x += (souris.vx - souris.x) * ks; souris.y += (souris.vy - souris.y) * ks;
     souris.p += (souris.cible - souris.p) * Math.min(1, dt * 5);
     dimensionner();
-    if (titreSale) mesurerTitre();
+    if (titreSale && !jeu.hote) mesurerTitre();
     const o = c.getBoundingClientRect().top, u = prog.u, n = placerFormes(mouvementReduit ? 1 : Math.min(1, dt * 24), t);
     gl.uniform2f(u.uTaille, c.clientWidth, c.clientHeight);
     gl.uniform1f(u.uEch, c.width / c.clientWidth);
     gl.uniform1f(u.uT, temps);
     gl.uniform1f(u.uFront, front);
     gl.uniform1f(u.uDefil, scrollY);
-    gl.uniform1f(u.uSol, $('soussol').getBoundingClientRect().top - o);
-    gl.uniform1f(u.uDim, ($('dimension')?.getBoundingClientRect().top ?? 1e6) - o);
+    gl.uniform1f(u.uSol, jeu.hote ? 1e6 : $('soussol').getBoundingClientRect().top - o);
+    gl.uniform1f(u.uDim, jeu.hote ? 1e6 : $('dimension').getBoundingClientRect().top - o);
+    gl.uniform1f(u.uJeu, jeu.hote ? 1 : 0);
+    if (jeu.hote) {
+      const b = (jeu.centre || jeu.hote).getBoundingClientRect();
+      gl.uniform2f(u.uCentre, b.left + b.width / 2, b.top + b.height / 2 - o);
+      gl.uniform1f(u.uEnergie, jeu.energie); gl.uniform1f(u.uPhase, jeu.phase); gl.uniform1f(u.uSpirale, jeu.spirale);
+      gl.uniform3fv(u.uEncres, jeu.encres);
+    }
     gl.uniform1f(u.uSon, etat.son);
     gl.uniform1f(u.uDelire, etat.delire);
     gl.uniform1f(u.uOeil, etat.oeil);
@@ -450,13 +476,14 @@ const Fond = (() => {
     gouttes.forEach((q, i) => { q.age += dt; g.set([q.x, q.y - o, q.age], i * 3); });
     while (gouttes[0]?.age > 4) gouttes.shift();
     gl.uniform3fv(u.uGouttes, g);
-    const bm = $('mot')?.getBoundingClientRect();
-    if (bm && bm.bottom > -200 && bm.top < innerHeight + 200) { crochets.image?.(temps, bm); gl.uniform4f(u.uMot, bm.left, bm.top - o, bm.width, bm.height); }
+    const bm = $('mot').getBoundingClientRect();
+    if (!jeu.hote && bm.bottom > -200 && bm.top < innerHeight + 200) { crochets.image?.(temps, bm); gl.uniform4f(u.uMot, bm.left, bm.top - o, bm.width, bm.height); }
     else gl.uniform4f(u.uMot, 0, 0, 0, 0);
     gl.uniform1i(u.uNb, n);
     gl.uniform4fv(u.uFormes, formes);
-    gl.uniform2fv(u.uTours, tours);
-    gl.uniform4f(u.uCadre, cadre[0] - scrollX, cadre[1] - scrollY - o, cadre[2], cadre[3]);
+    gl.uniform3fv(u.uTours, tours);
+    if (jeu.hote) gl.uniform4f(u.uCadre, 0, -1e5, 1, 1);
+    else gl.uniform4f(u.uCadre, cadre[0] - scrollX, cadre[1] - scrollY - o, cadre[2], cadre[3]);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
   }
   function partir() { if (!boucle && prog && !document.hidden && !$('trip').open) { avant = performance.now(); boucle = requestAnimationFrame(image); } }
@@ -468,7 +495,7 @@ const Fond = (() => {
   else {
     const vivre = () => { activite = performance.now(); };
     addEventListener('pointermove', e => { souris.vx = e.clientX; souris.vy = e.clientY; if (!souris.cible) { souris.x = e.clientX; souris.y = e.clientY; } souris.cible = 1; vivre(); }, { passive: true });
-    addEventListener('pointerdown', e => { souris.vx = e.clientX; souris.vy = e.clientY; souris.cible = 1; if (!mouvementReduit) { if (gouttes.length > 4) gouttes.shift(); gouttes.push({ x: e.clientX, y: e.clientY, age: 0 }); } vivre(); }, { passive: true });
+    addEventListener('pointerdown', e => { souris.vx = e.clientX; souris.vy = e.clientY; souris.cible = 1; api.goutte(e.clientX, e.clientY); vivre(); }, { passive: true });
     addEventListener('pointerup', e => { if (e.pointerType !== 'mouse') souris.cible = 0; }, { passive: true });
     document.addEventListener('pointerleave', () => { souris.cible = 0; });
     addEventListener('scroll', vivre, { passive: true });
@@ -481,15 +508,35 @@ const Fond = (() => {
     c.addEventListener('webglcontextrestored', () => { titreSale = true; if (installer()) partir(); });
     document.addEventListener('visibilitychange', () => { document.hidden ? arreter() : partir(); });
   }
-  return {
+  const api = {
     pret, etat, crochets, canevas: c, partir, arreter,
     deconnecter(tout) { frontCible = 1e7; if (tout) front = 1e7; partir(); },
     rebrancher() { frontCible = 0; partir(); },
     titreBouge() { titreSale = true; },
+    // Déménage derrière un jeu ; sans rien, le fond revient derrière la page
+    loger(hote = null, { encres, spirale = 0 } = {}) {
+      if (!pret) return;
+      if (hote && frontCible) front = frontCible;
+      (hote || document.body).prepend(c);
+      Object.assign(jeu, { hote, spirale, centre: null, energie: 0, cible: 0, vitesse: 1 });
+      if (encres) this.encrer(encres);
+      anglesA = -1e9; etats = new WeakMap(); titreSale = true; gouttes.length = 0;
+    },
+    encrer(liste) { liste.forEach((h, i) => jeu.encres.set([1, 3, 5].map(k => parseInt(h.slice(k, k + 2), 16) / 255), i * 3)); },
+    regler(v) { Object.assign(jeu, v); },           // { cible, vitesse, spirale, centre }
+    // Deux ronds dans l'eau par seconde, pas plus : cliquer comme un malade doit pas faire clignoter l'écran
+    goutte(x, y) {
+      const t = performance.now();
+      if (mouvementReduit || t - derniereGoutte < 480) return;
+      derniereGoutte = t;
+      if (gouttes.length > 4) gouttes.shift();
+      gouttes.push({ x, y, age: 0 });
+    },
     piquer(x, y) { Object.assign(pique, { x, y, a: 0 }); },
     get temps() { return temps; },
-    get echelle() { return finesse(); }, get front() { return front; },
+    get echelle() { return finesse(); }, get front() { return front; }, get jeu() { return jeu; },
   };
+  return api;
 })();
 
 // ── Le mot-symbole : chaque point des lettres est placé entre deux courbes qui ondulent ──

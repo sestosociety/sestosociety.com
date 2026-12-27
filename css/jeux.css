@@ -1,0 +1,162 @@
+/* L'arcade et ses jeux. Le fond qui brasse derrière est dessiné par js/sestodelique.js :
+   chaque élément .forme (.ronde si c'est rond) devient une île d'encre avec des anneaux autour. */
+
+/* ── Les bornes ── */
+.arcade { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 1.6rem 1.2rem; }
+.borne {
+  border: 0; padding: 0 12px 16px; color: #fff; background: var(--b); text-align: center;
+  clip-path: polygon(0 0, 100% 0, 95% 30%, 95% 72%, 100% 78%, 100% 100%, 0 100%, 0 78%, 5% 72%, 5% 30%);
+}
+.borne b { display: grid; place-items: center; min-height: 4.2rem; padding: .3rem .6rem; font: 400 1.25rem/1.1 var(--lettres); text-shadow: 0 2px 0 #0007; }
+.borne i { position: relative; display: grid; place-items: center; height: 118px; margin: 0 14px; overflow: hidden; background: #071317; border: 5px solid #0006; font: normal 3.4rem/1 sans-serif; }
+.borne i span { position: relative; }
+.borne em { display: block; padding: 1rem .6rem 0; line-height: 1.3; font-style: normal; font-weight: 700; }
+.borne:hover i span { animation: wobble .6s; }
+/* l'écran de chaque borne, dans les encres du jeu */
+[data-sesto="delique"] .borne i { border: 6px solid var(--nuit); border-radius: 22px 30px 20px 26px / 30px 20px 28px 22px; }
+[data-sesto="delique"] .borne i::before { content: ""; position: absolute; inset: -70%; background: var(--motif); }
+[data-sesto="delique"] .borne:is(:hover, :focus-visible) i::before { animation: tourne 14s linear infinite; }
+[data-sesto="delique"] .borne i span { display: grid; place-items: center; width: 84px; height: 84px; background: var(--nuit); border-radius: 48% 52% 45% 55% / 54% 46% 56% 44%; font-size: 3rem; }
+.motif-0 { --motif: repeating-radial-gradient(circle, var(--e1) 0 11px, var(--e2) 11px 22px, var(--e3) 22px 33px); }
+.motif-1 { --motif: repeating-conic-gradient(var(--e1) 0 12deg, var(--e2) 12deg 24deg, var(--e3) 24deg 36deg); }
+.motif-2 { --motif: repeating-radial-gradient(ellipse 60% 100% at 50% 80%, var(--e1) 0 7%, var(--e2) 7% 14%, var(--e3) 14% 21%); }
+.motif-3 { --motif: repeating-linear-gradient(63deg, var(--e1) 0 13px, var(--e2) 13px 26px, var(--e3) 26px 39px); }
+.motif-4 { --motif: repeating-radial-gradient(circle at 42% 50%, #0000 0 14px, var(--e1) 14px 28px), repeating-radial-gradient(circle at 58% 50%, var(--e2) 0 14px, var(--e3) 14px 28px); }
+
+/* ── La fenêtre ── */
+.jeu-coin { position: absolute; top: 12px; right: 12px; z-index: 3; display: flex; gap: .5rem; }
+.jeu-coin .fermer { position: static; }
+#jeu h2 { padding-right: 6.5rem; }
+/* --ecran : la hauteur sur laquelle les jeux se mesurent, pour que tout rentre sans défiler */
+#jeu { --ecran: 100dvh; }
+#jeuZone { display: flex; flex-direction: column; align-items: center; gap: 1.1rem; margin-top: 1rem; }
+#jeuZone .etat { min-height: 1.6em; font-weight: 700; font-size: 1.15rem; text-align: center; text-wrap: balance; }
+.pied { display: flex; flex-direction: column; align-items: center; gap: .8rem; }
+.suit { translate: calc(var(--dx, 0) * 9px) calc(var(--dy, 0) * 4px); transition: translate .12s ease-out; }
+.suit.petit { translate: calc(var(--dx, 0) * 5px) calc(var(--dy, 0) * 5px); }
+.plus { position: absolute; left: 50%; top: 20%; z-index: 4; translate: -50% 0; color: var(--jaune); font: 400 1.5rem/1 var(--lettres); white-space: nowrap; text-shadow: var(--cerne); pointer-events: none; animation: monte .9s ease-out forwards; }
+
+[data-sesto="delique"] #jeu { width: 100vw; height: 100dvh; max-width: none; max-height: none; border-radius: 0; background: var(--nuit); color: var(--creme); color-scheme: dark; box-shadow: none; }
+[data-sesto="delique"] #jeu[open] { display: flex; flex-direction: column; align-items: center; gap: 1.1rem; padding: 1.4rem clamp(1rem, 4vw, 3rem) 1.8rem; animation: none; }
+[data-sesto="delique"] #jeuTitre { max-width: calc(100% - 13rem); padding: 0 .3rem; font: 400 clamp(1.9rem, 5.6vw, 3.7rem)/1.05 var(--affiche); color: var(--jaune); text-align: center; }
+[data-sesto="delique"] .jeu-coin .fermer { background: var(--creme); color: var(--nuit); border: 4px solid var(--nuit); }
+[data-sesto="delique"] #jeuRegle { max-width: 62ch; padding: .1rem .8rem; border-radius: 14px; background: var(--nuit); text-align: center; text-wrap: balance; }
+[data-sesto="delique"] #jeuZone { flex: 1; justify-content: center; width: 100%; margin-top: .4rem; }
+[data-sesto="delique"] :is(.pied, #jeuZone > .etat) { padding: .3rem 1.1rem; border-radius: 14px; background: var(--nuit); max-width: min(100%, 620px); }
+[data-sesto="delique"] .pied { padding-bottom: .9rem; }
+.sans-gl #jeu { background: repeating-radial-gradient(circle at 50% 60%, #0d7282 0 40px, #45b8cb 40px 80px, #4a0f6b 80px 120px, #e0267d 120px 160px, #f2501e 160px 200px, #4a0f6b 200px 240px, #1b0736 240px 280px); }
+.sans-gl[data-sesto="delique"] #jeuTitre { padding: .3rem 1rem; border-radius: 14px; background: var(--nuit); }
+
+/* ── Pogne le sesto ── */
+.yeux { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.3rem 1.5rem; width: min(100%, 660px, calc(var(--ecran) * .8)); }
+.paupiere { position: relative; aspect-ratio: 1.5; padding: 0; border: 0; background: none; touch-action: manipulation; --paupiere: #e0267d;
+  --amande: polygon(0% 50.0%, 5% 40.5%, 10% 32.0%, 15% 24.5%, 20% 18.0%, 25% 12.5%, 30% 8.0%, 35% 4.5%, 40% 2.0%, 45% 0.5%, 50% 0.0%, 55% 0.5%, 60% 2.0%, 65% 4.5%, 70% 8.0%, 75% 12.5%, 80% 18.0%, 85% 24.5%, 90% 32.0%, 95% 40.5%, 100% 50.0%, 95% 59.5%, 90% 68.0%, 85% 75.5%, 80% 82.0%, 75% 87.5%, 70% 92.0%, 65% 95.5%, 60% 98.0%, 55% 99.5%, 50% 100.0%, 45% 99.5%, 40% 98.0%, 35% 95.5%, 30% 92.0%, 25% 87.5%, 20% 82.0%, 15% 75.5%, 10% 68.0%, 5% 59.5%); }
+.paupiere:nth-child(3n+2) { --paupiere: #f2501e; } .paupiere:nth-child(3n) { --paupiere: #d96b05; }
+.paupiere:nth-child(n+4):nth-child(-n+6) { --paupiere: #0d7282; } .paupiere:nth-child(5) { --paupiere: #7a2f9b; }
+.globe { position: absolute; inset: 0; background: var(--nuit); clip-path: var(--amande); }
+.globe::before, .globe::after { content: ""; position: absolute; inset: 7px 11px; background: var(--creme); clip-path: var(--amande); }
+/* la paupière, avec ses plis */
+.globe::after { background: repeating-radial-gradient(ellipse 62% 74% at 50% 108%, var(--nuit) 0 5%, #0000 5.6% 24%), var(--paupiere); transition: translate .17s ease-out; }
+.la .globe::after { translate: 0 -84%; }
+.iris { position: absolute; inset: 0; z-index: 0; margin: auto; height: 84%; aspect-ratio: 1; display: grid; place-items: center; overflow: hidden; border: 6px solid var(--nuit); border-radius: 50%; background: var(--orange); font-size: clamp(1.8rem, 7vw, 3.4rem); line-height: 1; }
+.iris img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 25%; pointer-events: none; }
+
+/* ── Dégèle le pogo ── */
+.micro { display: grid; grid-template-columns: minmax(0, 1fr) clamp(96px, 26%, 150px); gap: 14px; width: min(100%, 600px, calc(var(--ecran) * .66)); padding: 16px; background: var(--turquoise); border: 7px solid var(--nuit); border-radius: 36px 48px 32px 44px / 40px 34px 46px 36px; }
+.hublot { position: relative; display: grid; place-items: center; aspect-ratio: 1.16; overflow: hidden; border: 7px solid var(--nuit); border-radius: 46% 54% 48% 52% / 52% 47% 53% 48%; }
+.hublot::before { content: ""; position: absolute; inset: -40%; background: repeating-conic-gradient(#0d7282 0 15deg, #1b0736 15deg 30deg); }
+.on .hublot::before { background: repeating-conic-gradient(#f6a329 0 15deg, #ffd447 15deg 30deg); animation: tourne 16s linear infinite reverse; }
+.hublot span { position: relative; height: 84%; aspect-ratio: 200 / 270; }
+.on .hublot span { animation: tourne 3.4s linear infinite; }
+.hublot svg { display: block; width: 100%; height: 100%; }
+.cadran { display: grid; grid-template-columns: 1fr 1fr; align-content: center; justify-items: center; gap: 14px; }
+.cadran b { grid-column: 1 / -1; display: grid; place-items: center; width: 100%; min-height: 3.6rem; background: var(--nuit); color: var(--jaune); font: 400 clamp(1.05rem, 4.2vw, 1.6rem)/1 var(--lettres); border-radius: 12px 14px 30px 10px / 12px 14px 22px 26px; transition: rotate .3s; }
+.cadran i { width: 34px; height: 34px; border: 5px solid var(--nuit); border-radius: 50%; background: var(--c, var(--jaune)); }
+.cadran i:nth-of-type(2) { --c: #e0267d; } .cadran i:nth-of-type(3) { --c: #f2501e; }
+
+/* ── Casino ── */
+.machine { position: relative; width: min(100%, 620px, calc(var(--ecran) * .86)); padding-right: 58px; }
+.rouleaux { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; padding: 18px 16px; background: var(--jaune); border: 7px solid var(--nuit); border-radius: 44px 44px 22px 22px / 60px 60px 22px 22px; }
+.rouleau { aspect-ratio: .84; overflow: hidden; background: var(--nuit); border: 6px solid var(--nuit); border-radius: 16px; }
+.rouleau img { width: 100%; aspect-ratio: .84; object-fit: cover; object-position: 50% 25%; }
+.manche { position: absolute; right: 0; top: 12%; width: 54px; height: 66%; padding: 0; border: 0; background: none; }
+.manche::before { content: ""; position: absolute; left: 0; bottom: 0; width: 34px; height: 44px; background: var(--magenta); border: 6px solid var(--nuit); border-radius: 0 16px 16px 0; }
+.manche i { position: absolute; left: 14px; bottom: 16px; width: 12px; height: 84%; background: var(--creme); border: 0 solid var(--nuit); outline: 5px solid var(--nuit); border-radius: 6px; transform-origin: 50% 100%; }
+.manche i::before { content: ""; position: absolute; left: 50%; top: -20px; width: 38px; height: 38px; translate: -50% 0; background: var(--feu); border: 6px solid var(--nuit); border-radius: 50%; }
+
+/* ── Sesto volant ── */
+.flappy { display: block; width: min(100%, 500px, calc(var(--ecran) * .53)); aspect-ratio: 4 / 5; border: 7px solid var(--nuit); border-radius: 40px 52px 36px 48px / 46px 38px 50px 40px; background: var(--turquoise); touch-action: none; cursor: pointer; }
+.flappy:focus-visible { outline-offset: 0; }
+
+/* ── Course ── */
+.pistes { width: min(100%, 900px); padding: .4rem 0; }
+.piste { position: relative; height: clamp(62px, calc(var(--ecran) * .115), 92px); overflow-x: clip; --fin: 88%; }
+.piste svg { position: absolute; left: 0; top: 50%; width: 100%; height: 78px; translate: 0 -50%; overflow: visible; }
+.piste path { fill: none; vector-effect: non-scaling-stroke; }
+.sol path { stroke: #35115c; stroke-width: 56; }
+.trace { clip-path: inset(-20px calc(100% - var(--p, 0%) - 29px) -20px 0); transition: clip-path .25s linear; }
+.trace path { stroke-width: 13.6; }
+.piste::after { content: ""; position: absolute; right: 0; top: 0; bottom: 0; width: 24px; background: conic-gradient(var(--creme) 25%, var(--nuit) 0 50%, var(--creme) 0 75%, var(--nuit) 0) 0 0 / 24px 24px; }
+.piste span { position: absolute; right: 38px; top: 50%; translate: 0 -50%; font: 400 1.1rem/1 var(--lettres); color: var(--creme); }
+.piste button { position: absolute; left: var(--p, 0%); top: calc(50% - 30px); z-index: 1; width: 60px; height: 60px; padding: 0; border: 5px solid var(--nuit); border-radius: 50%; overflow: hidden; background: var(--nuit); translate: 0 var(--y, 0); transition: left .25s linear, translate .25s linear; }
+.piste button:not(:disabled):hover { box-shadow: 0 0 0 5px var(--jaune); }
+.piste button.choix { box-shadow: 0 0 0 5px var(--jaune), 0 0 0 10px var(--magenta); }
+.piste img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 25%; border-radius: 50%; }
+
+/* ── Mémoire ── */
+.cartes { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; width: min(100%, 580px, calc(var(--ecran) * .64)); }
+.cartes button { position: relative; aspect-ratio: 1; padding: 0; border: 0; background: none; transform-style: preserve-3d; transition: transform .42s cubic-bezier(.4, 1.3, .6, 1); }
+.cartes button:not(.vue):hover { transform: rotate(-4deg) scale(1.04); }
+.cartes .vue { transform: rotateY(180deg); }
+.cartes span { position: absolute; inset: 0; overflow: hidden; border: 5px solid var(--nuit); border-radius: 26% 20% 24% 18% / 20% 26% 18% 24%; backface-visibility: hidden; background: var(--nuit); }
+.cartes .face { transform: rotateY(180deg); }
+.cartes .paire .face { border-color: var(--jaune); }
+.cartes svg { display: block; width: 100%; height: 100%; }
+.cartes img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 25%; }
+
+/* ── Es-tu un sesto ? ── */
+#jeuZone .question { font: 400 1.4rem/1.2 var(--lettres); }
+.captcha { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; width: min(100%, 460px, calc(var(--ecran) * .46)); }
+.captcha button { position: relative; aspect-ratio: 1; padding: 0; overflow: hidden; border: 5px solid var(--nuit); border-radius: 18px 26px 16px 24px / 24px 18px 26px 16px; background: var(--creme); font-size: clamp(2rem, 8vw, 3.4rem); line-height: 1; transition: scale .15s; }
+.captcha svg { display: block; width: 84%; margin: auto; }
+.captcha img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 25%; }
+.captcha [aria-pressed="true"] { scale: .86; border-color: var(--jaune); }
+.captcha [aria-pressed="true"]::after { content: "✓"; position: absolute; right: 4px; top: 4px; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--jaune); color: var(--nuit); font: 700 1.3rem/1 'Nunito', sans-serif; }
+
+/* ── Peinture qui sèche ── */
+.mur { display: grid; place-items: center; width: min(100%, 560px); min-height: 190px; padding: 1.4rem 1.8rem; text-align: center; text-wrap: balance; font: 400 clamp(1.4rem, 4vw, 2.1rem)/1.25 var(--lettres); border-radius: 26px; background: var(--nuit); color: var(--creme); }
+
+/* ── Roche, papier, micro-ondes ── */
+.duel { display: flex; justify-content: center; align-items: stretch; gap: clamp(1.4rem, 7vw, 5rem); }
+.duel figure { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; width: min(38vw, 220px, calc(var(--ecran) * .24)); margin: 0; padding: .6rem; border-radius: 26px; background: var(--nuit); color: var(--creme); }
+.duel svg { display: block; width: 100%; }
+.toi { width: 88%; aspect-ratio: 170 / 116; margin-bottom: 4%; overflow: hidden; border-radius: 42% 58% 46% 54% / 54% 44% 56% 46%; }
+.toi img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 25%; }
+.duel figure > span { font-size: min(13vw, 6rem, calc(var(--ecran) * .1)); line-height: 1.15; transform-origin: 50% 120%; }
+.duel figcaption { font: 400 1.2rem/1.2 var(--lettres); }
+.pompe figure > span { animation: pompe .32s ease-in-out 3; }
+.choix-duel { display: flex; flex-wrap: wrap; justify-content: center; gap: .7rem; padding: .3rem; }
+
+@keyframes monte { from { transform: scale(.5); } 25% { transform: translateY(-12px) scale(1.2); } to { transform: translateY(-54px) scale(1); opacity: 0; } }
+@keyframes pompe { 50% { transform: translateY(-26px) rotate(-12deg); } }
+
+/* téléphone couché : le titre à gauche, le jeu à droite */
+@media (max-height: 540px) and (min-width: 640px) {
+  #jeu { --ecran: 142dvh; }
+  [data-sesto="delique"] #jeu[open] { display: grid; grid-template: auto 1fr / minmax(200px, 30%) minmax(0, 1fr); align-items: start; justify-items: center; gap: .8rem 1.4rem; padding: 1rem; }
+  [data-sesto="delique"] #jeuTitre { max-width: 100%; font-size: 1.9rem; }
+  [data-sesto="delique"] #jeuRegle { font-size: .95rem; line-height: 1.35; }
+  [data-sesto="delique"] #jeuZone { grid-area: 1 / 2 / -1 / 3; align-self: center; gap: .6rem; margin: 0; padding-right: 3.4rem; }
+  [data-sesto="delique"] .jeu-coin { flex-direction: column-reverse; }
+  [data-sesto="delique"] .pied { flex-direction: row; padding-block: .4rem; }
+}
+@media (max-width: 560px) {
+  .arcade { grid-template-columns: 1fr 1fr; gap: 1rem .6rem; }
+  .borne { padding-inline: 6px; } .borne b { font-size: 1.02rem; } .borne i { height: 92px; font-size: 2.8rem; } .borne em { font-size: .92rem; }
+  [data-sesto="delique"] .borne i span { width: 66px; height: 66px; font-size: 2.3rem; }
+  [data-sesto="delique"] #jeuTitre { max-width: calc(100% - 7.4rem); margin-right: auto; text-align: left; }
+  [data-sesto="delique"] #jeuRegle { font-size: .98rem; line-height: 1.4; }
+  .yeux { gap: 1.1rem .7rem; } .globe::before, .globe::after { inset: 5px 8px; } .iris { border-width: 4px; }
+  .cartes { gap: 7px; } .cartes span { border-width: 4px; }
+  .machine { padding-right: 44px; } .rouleaux { gap: 6px; padding: 12px 9px; } .manche { width: 42px; }
+}

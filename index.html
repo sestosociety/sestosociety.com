@@ -30,6 +30,7 @@
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/sous-sol.css">
   <link rel="stylesheet" href="css/sestodelique.css">
+  <link rel="stylesheet" href="css/jeux.css">
 </head>
 <body>
   <a class="skip" href="#pantheon">Aller direct aux Sestos</a>
@@ -166,7 +167,7 @@
       </div>
 
       <h3 class="ss-titre">Les sestrophées</h3>
-      <p id="tropheesCompte"></p>
+      <div class="caisse"><p id="tropheesCompte"></p><button class="btn pale forme" id="oublier" type="button">Tout remettre à zéro</button></div>
       <ul class="trophees" id="trophees"></ul>
     </div>
   </section>
@@ -297,10 +298,17 @@
   </dialog>
 
   <dialog id="jeu" class="petit large" aria-labelledby="jeuTitre">
-    <button class="fermer" type="button" data-fermer aria-label="Fermer">✕</button>
-    <h2 id="jeuTitre" tabindex="-1"></h2>
-    <p id="jeuRegle"></p>
+    <div class="jeu-coin"><button class="fermer" id="jeuSon" type="button"></button><button class="fermer" type="button" data-fermer aria-label="Fermer">✕</button></div>
+    <h2 class="forme" id="jeuTitre" tabindex="-1"></h2>
+    <p class="forme" id="jeuRegle"></p>
     <div id="jeuZone" data-calme></div>
+  </dialog>
+
+  <dialog id="oubli" class="petit" aria-labelledby="oubliTitre" data-calme>
+    <button class="fermer" type="button" data-fermer aria-label="Fermer">✕</button>
+    <h2 id="oubliTitre">Vider la boîte à biscuits ?</h2>
+    <p id="oubliTexte"></p>
+    <div class="actions"><button class="btn" id="oubliOui" type="button">Oui, efface toute</button><button class="btn pale" type="button" data-fermer>Non, j'y tiens</button></div>
   </dialog>
 
   <dialog id="trip" aria-labelledby="tripTitre" data-calme>

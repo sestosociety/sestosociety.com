@@ -37,6 +37,7 @@ const SONS = {
   Klaxon: () => [0, .28].forEach(t => [330, 415].forEach(f => note({ f, t, d: .22, type: 'square', v: .07, coupe: 2400 }))),
   'Trombone triste': () => [233, 220, 208, 185].forEach((f, i) => note({ f, vers: i === 3 ? 165 : f, t: i * .33, d: i === 3 ? 1 : .32, type: 'sawtooth', v: .16, coupe: 950, tremble: i === 3 ? 6 : 0 })),
   'Micro-ondes': () => [0, .35, .7].forEach(t => note({ f: 1900, t, d: .22, v: .1 })),
+  Croc: () => [0, .07].forEach(t => note({ f: 260, vers: 90, t, d: .06, type: 'square', v: .12, coupe: 1800 })),
   Vache: () => note({ f: 175, vers: 105, d: 1.1, type: 'sawtooth', v: .25, coupe: 620, tremble: 5 }),
   'Laser cheap': () => note({ f: 1500, vers: 70, d: .4, type: 'square', v: .09 }),
   // le « dou-dou-dou » des vieilles voitures de métro
@@ -51,7 +52,13 @@ function majSon() {
   $('sonBtn').textContent = sonOuvert ? '🔊 Son ouvert' : '🔇 Son fermé';
   $('sonBtn').setAttribute('aria-pressed', sonOuvert);
 }
-$('sonBtn').addEventListener('click', () => { sonOuvert = !sonOuvert; memoire.ecrire('sestoSon', sonOuvert); majSon(); son('Boing'); });
+function changerSon() {
+  sonOuvert = !sonOuvert;
+  memoire.ecrire('sestoSon', sonOuvert);
+  majSon();
+  if (!sonOuvert) { Toune.arreter(); window.speechSynthesis?.cancel(); }
+}
+$('sonBtn').addEventListener('click', () => { changerSon(); son('Boing'); });
 majSon();
 
 // ── Trophées ─────────────────────────────────────────────────
@@ -109,6 +116,51 @@ function trophee(id) {
   if (gagnes.size === Object.keys(TROPHEES).length) setTimeout(() => ouvrirDiplome('Sesto Suprême'), 3500);
 }
 majTrophees();
+
+// ── Vider la boîte à biscuits ────────────────────────────────
+// Le site a pas de vrais cookies : tout est dans la mémoire du navigateur, sous des clés « sesto… »
+function toutOublier() {
+  memoire.ecrire = () => {};           // plus rien s'écrit d'ici au rechargement
+  for (const boite of ['localStorage', 'sessionStorage']) {
+    try { for (const cle of Object.keys(window[boite])) if (/^sesto/.test(cle)) window[boite].removeItem(cle); } catch {}
+  }
+}
+$('oublier').addEventListener('click', () => {
+  const pertes = [
+    gagnes.size && (gagnes.size > 1 ? `tes ${gagnes.size} sestrophées` : 'ton seul sestrophée'),
+    argentSesto && `tes ${argentSesto} piasses`,
+    panier.length && 'ton panier',
+    memoire.lire('sestoLivre', []).length && "ta signature dans le livre d'or",
+    'tes réglages (le son, le thème, la réalité)',
+  ].filter(Boolean);
+  $('oubliTexte').textContent = `Tu perds ${pertes.length > 1 ? `${pertes.slice(0, -1).join(', ')} et ` : ''}${pertes.at(-1)}. Le site va faire comme s'il t'avait jamais vu. Ça se défait pas.`;
+  $('oubli').showModal();
+});
+$('oubliOui').addEventListener('click', async () => {
+  $('oubli').close();
+  $('oublier').disabled = true;
+  // le pogo mange les sestrophées un par un
+  const pleins = [...$('trophees').querySelectorAll('.oui')];
+  for (const [i, li] of pleins.entries()) {
+    li.scrollIntoView({ block: 'nearest' });
+    li.classList.add('mange');
+    if (i % 2 === 0) son('Croc');
+    $('tropheesCompte').textContent = `${pleins.length - i - 1} sur ${Object.keys(TROPHEES).length}. Le pogo mange toute.`;
+    await pause(mouvementReduit ? 0 : Math.min(130, 1800 / pleins.length));
+  }
+  await pause(pleins.length ? 450 : 0);
+  toutOublier();
+  try { sessionStorage.setItem('sestoOublie', '1'); } catch {}
+  location.replace(location.pathname);
+});
+try {
+  if (sessionStorage.getItem('sestoOublie')) {
+    sessionStorage.removeItem('sestoOublie');
+    setTimeout(() => toast('Allô! Première fois icitte ? On t\'a jamais vu de notre vie.'), 900);
+  }
+} catch {}
+// Un autre onglet vient de tout effacer : on suit, sinon il réécrirait les vieux sestrophées
+addEventListener('storage', e => { if (e.key === 'sestoTrophees' && e.newValue === null) location.reload(); });
 
 // ── Piasses (fausses, évidemment) ────────────────────────────
 let argentSesto = memoire.lire('sestoPiasses', 20);

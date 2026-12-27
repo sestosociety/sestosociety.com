@@ -146,8 +146,6 @@ $('horloge').innerHTML = `<path id="hBord" fill="#1b0736"/><path id="hAnneau" fi
     Toune.joue() ? Toune.arreter() : Toune.partir();
   });
   Toune.surChangement = majToune;
-  // fermer le son ferme tout, la toune comprise
-  $('sonBtn').addEventListener('click', () => { if (!sonOuvert) { Toune.arreter(); window.speechSynthesis?.cancel(); } });
 }
 
 // ── Le tarot du pogo ─────────────────────────────────────────
