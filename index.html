@@ -1,1866 +1,343 @@
 <!doctype html>
-<html lang="fr" data-bs-theme="dark">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="fr-CA" data-theme="dark" data-sesto="delique">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sesto Society - Les Sestos</title>
+  <meta name="description" content="Les archives officielles de la famille : des moments tellement épais que ça en devient magnifique.">
+  <meta name="theme-color" content="#1b0736">
+  <link rel="canonical" href="https://sestosociety.com/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_CA">
+  <meta property="og:url" content="https://sestosociety.com/">
+  <meta property="og:title" content="Sesto Society : t'es juste un sesto">
+  <meta property="og:description" content="Si on t'a envoyé ce lien, pose-toi des questions.">
+  <meta property="og:image" content="https://sestosociety.com/images/partage.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" href="images/favicon.png">
+  <link rel="apple-touch-icon" href="images/favicon.png">
+  <script>
+    try {
+      if (localStorage.getItem('sestoTheme') === 'light') document.documentElement.dataset.theme = 'light';
+      if (localStorage.getItem('sestoRealite') === '"calme"' || matchMedia('(prefers-contrast: more)').matches) document.documentElement.dataset.sesto = 'calme';
+    } catch (e) {}
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Nunito:ital,wght@0,400;0,700;1,400&family=Oi&family=Titan+One&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/sous-sol.css">
+  <link rel="stylesheet" href="css/sestodelique.css">
+</head>
+<body>
+  <a class="skip" href="#pantheon">Aller direct aux Sestos</a>
+  <div id="flotteurs" aria-hidden="true"></div>
 
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700&family=Caveat:wght@500&display=swap" rel="stylesheet">
-
-    <title>Sesto Society - Les Sestos</title>
-
-    <style>
-/* Apply Nunito font to the body, add padding for sticky top */
-body {
-  font-family: 'Nunito', sans-serif;
-  padding-top: 80px; /* Adjust if banner height changes */
-}
-html[data-bs-theme="dark"] body {
-  background-color: #121212;
-}
-html[data-bs-theme="light"] body {
-  background-color: #f8f9fa;
-  color: #212529;
-}
-
-/* Header styling */
-.site-header {
-  background: linear-gradient(135deg, #2b2b2b 0%, #1a1a1a 100%);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
-  padding: 1rem;
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  z-index: 1030;
-  overflow: hidden;
-}
-html[data-bs-theme="light"] .site-header {
-  background: linear-gradient(135deg, #6c757d 0%, #495057 100%);
-}
-.site-header::before {
-  content: "🤪";
-  position: absolute;
-  font-size: 120px;
-  opacity: 0.03;
-  right: -20px;
-  top: -30px;
-  transform: rotate(15deg);
-}
-.site-title {
-  font-weight: 700;
-  letter-spacing: -0.5px;
-  background: linear-gradient(90deg, #f8f9fa, #e2e2e2);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
-}
-html[data-bs-theme="light"] .site-title {
-  background: linear-gradient(90deg, #212529, #343a40);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  text-shadow: 0 2px 4px rgba(255, 255, 255, 0.1);
-}
-
-/* Card styling */
-.sesto-card {
-  border-radius: 16px;
-  overflow: hidden;
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
-  background-color: var(--bs-card-bg);
-  border: none;
-  height: 100%;
-  position: relative;
-}
-html[data-bs-theme="light"] .sesto-card {
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
-}
-/* Card Tilt */
-.col:nth-child(odd) .sesto-card {
-  transform: rotate(-1.5deg);
-  transition: transform 0.2s ease-in-out; 
-}
-.col:nth-child(even) .sesto-card {
-  transform: rotate(1.5deg);
-  transition: transform 0.2s ease-in-out;
-}
-/* Wobble Keyframes */
-@keyframes wobble {
-  0%, 100% { transform: translateX(0%) rotate(var(--base-rotate, 0deg)); } 
-  15% { transform: translateX(-4px) rotate(calc(var(--base-rotate, 0deg) - 3deg)); }
-  30% { transform: translateX(3px) rotate(calc(var(--base-rotate, 0deg) + 2deg)); }
-  45% { transform: translateX(-3px) rotate(calc(var(--base-rotate, 0deg) - 1deg)); }
-  60% { transform: translateX(2px) rotate(var(--base-rotate, 0deg)); }
-  75% { transform: translateX(-1px) rotate(calc(var(--base-rotate, 0deg) + 1deg)); }
-}
-.col:nth-child(odd) .sesto-card:hover { 
-  --base-rotate: -1.5deg; 
-  animation: wobble 0.6s ease-in-out; 
-  transform: scale(1.02) rotate(-1.5deg); 
-  z-index: 10; 
-  position: relative; 
-}
-.col:nth-child(even) .sesto-card:hover { 
-  --base-rotate: 1.5deg; 
-  animation: wobble 0.6s ease-in-out; 
-  transform: scale(1.02) rotate(1.5deg); 
-  z-index: 10; 
-  position: relative; 
-}
-.sesto-card-img {
-  height: 280px; 
-  width: 100%;
-  object-fit: cover; 
-  cursor: pointer;
-  transition: all 0.3s ease;
-  display: block;
-}
-.sesto-card-img:hover {
-  filter: brightness(1.1);
-}
-.sesto-card-body {
-  padding: 1.25rem;
-  background: rgba(255, 255, 255, 0.05);
-  backdrop-filter: blur(10px);
-  text-align: center;
-}
-html[data-bs-theme="light"] .sesto-card-body {
-  background: rgba(0, 0, 0, 0.03);
-}
-.sesto-card-text {
-  font-style: italic;
-  font-size: 0.9rem;
-  color: var(--bs-secondary-color);
-}
-.row[id^='sestoGrid'] .col:nth-child(3n+1) .sesto-card {
-  background-color: var(--bs-gray-800); 
-}
-.row[id^='sestoGrid'] .col:nth-child(3n+2) .sesto-card {
-  background-color: var(--bs-gray-700); 
-}
-.row[id^='sestoGrid'] .col:nth-child(3n+3) .sesto-card {
-  background-color: var(--bs-card-bg); 
-}
-html[data-bs-theme="light"] .row[id^='sestoGrid'] .col:nth-child(3n+1) .sesto-card {
-  background-color: var(--bs-gray-200); 
-}
-html[data-bs-theme="light"] .row[id^='sestoGrid'] .col:nth-child(3n+2) .sesto-card {
-  background-color: var(--bs-gray-100); 
-}
-html[data-bs-theme="light"] .row[id^='sestoGrid'] .col:nth-child(3n+3) .sesto-card {
-  background-color: var(--bs-white); 
-}
-
-/* Section styling */
-.section-heading {
-  font-family: 'Caveat', cursive; 
-  font-size: 3rem; 
-  color: var(--bs-body-color);
-  font-weight: 500;
-  position: relative;
-  margin-bottom: 2rem;
-  text-align: center;
-}
-.section-heading::after {
-  content: "";
-  position: absolute;
-  bottom: -10px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 80px;
-  height: 4px;
-  background: linear-gradient(90deg, #6c757d, transparent);
-  border-radius: 2px;
-}
-html[data-bs-theme="light"] .section-heading::after {
-  background: linear-gradient(90deg, #495057, transparent);
-}
-.sesto-main-title {
-  font-family: 'Caveat', cursive;
-  font-weight: 500; 
-  font-size: 3.5rem; 
-  color: var(--bs-body-color);
-  text-align: center;
-  margin-bottom: 2rem;
-  position: relative;
-  display: inline-block;
-}
-.sesto-main-title::before {
-  content: "🤪";
-  position: absolute;
-  font-size: 30px;
-  left: -40px;
-  top: 50%;
-  transform: translateY(-50%);
-  animation: float 3s ease-in-out infinite;
-}
-.sesto-main-title::after {
-  content: "🤪";
-  position: absolute;
-  font-size: 30px;
-  right: -40px;
-  top: 50%;
-  transform: translateY(-50%) scaleX(-1);
-  animation: float 3s ease-in-out infinite 1.5s;
-}
-@keyframes float {
-  0%, 100% { transform: translateY(-50%); }
-  50% { transform: translateY(-70%); }
-}
-.sesto-of-hour-thumb {
-  height: 40px;
-  width: 40px;
-  object-fit: cover;
-  border-radius: 50%;
-  vertical-align: middle; 
-  margin-left: 0.3em;
-  margin-right: 0.2em;
-  background-color: var(--bs-secondary-bg);
-  border: 2px solid var(--bs-border-color);
-  display: inline-block;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
-}
-
-/* Introduction text */
-.intro-text {
-  font-size: 1.1rem;
-  line-height: 1.7;
-  max-width: 800px;
-  margin: 0 auto 3rem;
-  padding: 2rem;
-  border-radius: 16px;
-  background-color: rgba(255, 255, 255, 0.05);
-  backdrop-filter: blur(10px);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-  position: relative;
-  overflow: hidden;
-}
-html[data-bs-theme="light"] .intro-text {
-  background-color: rgba(0, 0, 0, 0.03);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
-}
-.intro-text::before {
-  content: "🤪";
-  position: absolute;
-  font-size: 100px;
-  opacity: 0.05;
-  right: -20px;
-  bottom: -30px;
-  transform: rotate(-15deg);
-}
-
-/* Modal styling */
-.modal-content {
-  border-radius: 16px;
-  border: none;
-  overflow: hidden;
-  background-color: var(--bs-body-bg);
-  min-height: 85vh;
-  display: flex;
-  flex-direction: column;
-  box-shadow: 0 15px 50px rgba(0, 0, 0, 0.3);
-}
-#cartModal .modal-content, #sestoMessageModal .modal-content {
-  min-height: auto;
-}
-.modal-header {
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-  padding: 1.5rem;
-}
-html[data-bs-theme="light"] .modal-header {
-  border-bottom: 1px solid rgba(0, 0, 0, 0.1);
-}
-.modal-body {
-  overflow-y: auto;
-  flex-grow: 1;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 1.5rem;
-  flex-direction: column;
-}
-#cartModal .modal-body {
-  display: block;
-  align-items: normal;
-  justify-content: normal;
-}
-.modal-footer {
-  flex-shrink: 0;
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
-  padding: 1.5rem;
-}
-html[data-bs-theme="light"] .modal-footer {
-  border-top: 1px solid rgba(0, 0, 0, 0.1);
-}
-#modalImage {
-  width: 100%;
-  height: auto;
-  display: block;
-  margin: 0 auto;
-  max-height: calc(80vh - 150px);
-  object-fit: contain;
-  border-radius: 8px;
-  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
-}
-html[data-bs-theme="light"] #modalImage {
-  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
-}
-@keyframes scale-fade-in {
-  0% { transform: scale(0.7); opacity: 0; }
-  100% { transform: scale(1); opacity: 1; }
-}
-#imageModal.modal.show .modal-dialog {
-  animation: scale-fade-in 0.5s ease-out;
-}
-
-/* Cart styling */
-#cart-count {
-  font-size: 0.7em;
-}
-#cartModalBody ul {
-  list-style: none;
-  padding: 0;
-  margin-bottom: 0;
-}
-#cartModalBody li {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 1rem 0;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-}
-html[data-bs-theme="light"] #cartModalBody li {
-  border-bottom: 1px solid rgba(0, 0, 0, 0.1);
-}
-#cartModalBody li:last-child {
-  border-bottom: none;
-}
-.cart-item-thumbnail {
-  width: 60px;
-  height: 60px;
-  object-fit: cover;
-  border-radius: 8px;
-  margin-right: 1rem;
-  flex-shrink: 0;
-  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
-}
-.cart-item-details {
-  flex-grow: 1;
-  margin-right: 1rem;
-  word-break: break-word;
-}
-.remove-item-btn {
-  flex-shrink: 0;
-}
-#checkoutBtn .spinner-border {
-  vertical-align: text-bottom;
-}
-
-/* Footer styling */
-.site-footer {
-  background-color: rgba(0, 0, 0, 0.2);
-  padding: 3rem 0;
-  margin-top: 5rem;
-  border-top: 1px solid rgba(255, 255, 255, 0.05);
-  position: relative;
-  overflow: hidden;
-}
-html[data-bs-theme="light"] .site-footer {
-  background-color: rgba(0, 0, 0, 0.05);
-  border-top: 1px solid rgba(0, 0, 0, 0.05);
-}
-.site-footer::before {
-  content: "🤪";
-  position: absolute;
-  font-size: 80px;
-  opacity: 0.05;
-  left: 10%;
-  top: 10px;
-  transform: rotate(-15deg);
-}
-.site-footer::after {
-  content: "🤪";
-  position: absolute;
-  font-size: 80px;
-  opacity: 0.05;
-  right: 10%;
-  top: 10px;
-  transform: rotate(15deg);
-}
-.gemini-mention {
-  font-size: 0.7rem;
-  opacity: 0.7;
-}
-
-/* Button styling */
-.btn-sesto {
-  background: linear-gradient(135deg, #6c757d 0%, #495057 100%);
-  border: none;
-  color: white;
-  font-weight: 600;
-  padding: 0.6rem 1.5rem;
-  border-radius: 8px;
-  transition: all 0.3s ease;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-  position: relative;
-  overflow: hidden;
-}
-.btn-sesto::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: -100%;
-  width: 100%;
-  height: 100%;
-  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
-  transition: all 0.6s ease;
-}
-.btn-sesto:hover::before {
-  left: 100%;
-}
-.btn-sesto:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
-  background: linear-gradient(135deg, #495057 0%, #343a40 100%);
-  color: white;
-}
-.btn-cart {
-  background: transparent;
-  border: 2px solid rgba(255, 255, 255, 0.2);
-  border-radius: 50%;
-  width: 48px;
-  height: 48px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: all 0.3s ease;
-  position: relative;
-}
-html[data-bs-theme="light"] .btn-cart {
-  border: 2px solid rgba(0, 0, 0, 0.2);
-  color: #212529;
-}
-.btn-cart:hover {
-  background: rgba(255, 255, 255, 0.1);
-  transform: scale(1.1) rotate(5deg);
-}
-html[data-bs-theme="light"] .btn-cart:hover {
-  background: rgba(0, 0, 0, 0.05);
-}
-.btn-cart svg {
-  transition: all 0.3s ease;
-}
-.btn-cart:hover svg {
-  transform: scale(1.1);
-}
-
-/* Theme toggle button */
-.theme-toggle {
-  position: fixed;
-  bottom: 20px;
-  right: 20px;
-  width: 50px;
-  height: 50px;
-  border-radius: 50%;
-  background: linear-gradient(135deg, #6c757d 0%, #495057 100%);
-  color: white;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  z-index: 1000;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
-  border: none;
-  transition: all 0.3s ease;
-}
-.theme-toggle:hover {
-  transform: scale(1.1) rotate(5deg);
-}
-.theme-toggle svg {
-  width: 24px;
-  height: 24px;
-}
-html[data-bs-theme="light"] .theme-toggle .moon-icon {
-  display: none;
-}
-html[data-bs-theme="dark"] .theme-toggle .sun-icon {
-  display: none;
-}
-
-/* Filter buttons */
-.filter-container {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.5rem;
-  margin-bottom: 2rem;
-}
-.filter-btn {
-  background: rgba(255, 255, 255, 0.1);
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  color: var(--bs-body-color);
-  border-radius: 20px;
-  padding: 0.5rem 1rem;
-  font-size: 0.9rem;
-  transition: all 0.3s ease;
-  cursor: pointer;
-}
-html[data-bs-theme="light"] .filter-btn {
-  background: rgba(0, 0, 0, 0.05);
-  border: 1px solid rgba(0, 0, 0, 0.1);
-}
-.filter-btn:hover {
-  background: rgba(255, 255, 255, 0.2);
-  transform: translateY(-2px);
-}
-html[data-bs-theme="light"] .filter-btn:hover {
-  background: rgba(0, 0, 0, 0.1);
-}
-.filter-btn.active {
-  background: var(--bs-primary);
-  color: white;
-  border-color: var(--bs-primary);
-}
-
-/* Sesto counter */
-.sesto-counter {
-  position: fixed;
-  bottom: 20px;
-  left: 20px;
-  background: rgba(0, 0, 0, 0.7);
-  color: white;
-  padding: 0.5rem 1rem;
-  border-radius: 20px;
-  font-size: 0.9rem;
-  z-index: 1000;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
-}
-html[data-bs-theme="light"] .sesto-counter {
-  background: rgba(0, 0, 0, 0.6);
-}
-
-/* Sticky Cookie Styles */
-#cookieBtn {
-  width: 60px;
-  height: 60px;
-  font-size: 1.8rem; /* Adjust emoji size */
-  padding: 0; 
-  line-height: 1; /* Center emoji better */
-  /* Ensure it's above other content but below modals */
-  z-index: 1035; 
-}
-/* Shake animation for cookie */
-@keyframes shake {
-  10%, 90% { transform: translate3d(-1px, 0, 0) rotate(-1deg); }
-  20%, 80% { transform: translate3d(2px, 0, 0) rotate(2deg); }
-  30%, 50%, 70% { transform: translate3d(-3px, 0, 0) rotate(-3deg); }
-  40%, 60% { transform: translate3d(3px, 0, 0) rotate(3deg); }
-}
-.is-shaking {
-  animation: shake 0.5s cubic-bezier(.36,.07,.19,.97) both;
-}
-
-/* Phrase generator on main page */
-.phrase-generator-card {
-  background: rgba(255, 255, 255, 0.05);
-  border-radius: 16px;
-  padding: 1.5rem;
-  margin-bottom: 2rem;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-  backdrop-filter: blur(10px);
-  position: relative;
-  overflow: hidden;
-}
-html[data-bs-theme="light"] .phrase-generator-card {
-  background: rgba(0, 0, 0, 0.03);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
-}
-.phrase-generator-card::before {
-  content: "🤪";
-  position: absolute;
-  font-size: 100px;
-  opacity: 0.05;
-  right: -20px;
-  bottom: -30px;
-  transform: rotate(-15deg);
-}
-#sestoPhrase {
-  min-height: 4rem;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-/* Quiz styling */
-.quiz-button {
-  position: fixed;
-  bottom: 20px;
-  right: 80px;
-  width: 50px;
-  height: 50px;
-  border-radius: 50%;
-  background: linear-gradient(135deg, #6c757d 0%, #495057 100%);
-  color: white;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  z-index: 1000;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
-  border: none;
-  transition: all 0.3s ease;
-  font-size: 1.2rem;
-}
-.quiz-button:hover {
-  transform: scale(1.1) rotate(5deg);
-}
-
-/* Confetti z-index fix */
-.confetti-container {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-  z-index: 9999;
-}
-
-/* --- Mobile Specific Styles --- */
-@media (max-width: 575.98px) {
-  body {
-    padding-top: 70px;
-  }
-  .sesto-card-img {
-    height: 200px;
-  }
-  .site-title {
-    font-size: 2rem;
-  }
-  .sesto-main-title {
-    font-size: 2.2rem;
-  }
-  .sesto-main-title::before,
-  .sesto-main-title::after {
-    display: none;
-  }
-  .section-heading {
-    font-size: 2.2rem;
-    margin-top: 2rem !important;
-  }
-  /* Disable tilt on mobile */
-  .col:nth-child(odd) .sesto-card, 
-  .col:nth-child(even) .sesto-card { 
-    transform: rotate(0deg); 
-  }
-  .col:nth-child(odd) .sesto-card:hover, 
-  .col:nth-child(even) .sesto-card:hover { 
-    animation: none; 
-    transform: scale(1.03); 
-  }
-  #imageModal .modal-footer {
-    flex-direction: column;
-    align-items: stretch;
-  }
-  #imageModal .modal-footer .btn {
-    margin-top: 0.5rem;
-    margin-bottom: 0;
-    margin-left: 0 !important;
-    margin-right: 0 !important;
-  }
-  #imageModal .modal-footer .btn:first-child {
-    margin-top: 0;
-  }
-  #modalImage {
-    max-height: calc(70vh - 160px);
-  }
-  #cartModalFooter {
-    flex-direction: column;
-    align-items: stretch;
-  }
-  #cartModalFooter > div:first-child {
-    margin-bottom: 0.5rem;
-    text-center;
-  }
-  #cartModalFooter > div:last-child {
-    display: flex;
-    flex-direction: column;
-  }
-  #cartModalFooter > div:last-child .btn {
-    margin-top: 0.5rem;
-  }
-  #cartModalFooter > div:last-child .btn:first-child {
-    margin-top: 0;
-  }
-  .sesto-of-hour-thumb {
-    height: 30px;
-    width: 30px;
-  }
-  .intro-text {
-    padding: 1.5rem;
-    font-size: 1rem;
-  }
-  .filter-container {
-    flex-direction: column;
-    align-items: center;
-  }
-  .filter-btn {
-    width: 100%;
-    max-width: 300px;
-  }
-  .theme-toggle {
-    bottom: 80px;
-    right: 20px;
-  }
-  .quiz-button {
-    bottom: 80px;
-    right: 80px;
-  }
-  .sesto-counter {
-    bottom: 80px;
-    left: 20px;
-  }
-}
-    </style>
-  </head>
-  <body>
-
-    <header class="site-header text-white p-3 text-center mb-5 position-fixed w-100" style="top: 0; left: 0; z-index: 1030;"> 
-  <img src="https://sestosociety.com/images/logo_sesto.png" alt="SestoSociety.com" class="img-fluid" style="max-height: 50px;">
-  <div class="position-absolute top-50 end-0 translate-middle-y pe-3">
-    <button type="button" class="btn-cart position-relative" data-bs-toggle="modal" data-bs-target="#cartModal" aria-label="Voir le panier">
-      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>
-      <span id="cart-count" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" style="display: none;">0</span>
-    </button>
-  </div>
-</header>
-
-    <div class="container text-center my-5"> 
-  <p class="intro-text fst-italic">
-    Salut gang de Sestos (et futurs Sestos) ! Ce site, c'est un peu comme un party de famille qui dérape juste assez pour être drôle. Le mot 'sesto'? Une invention brillante (ou juste chanceuse?) d'un cousin pour traiter affectueusement quelqu'un de... disons... pas le pogo le plus dégelé de la boîte. C'est cette seconde où tu fais ou dis un truc tellement épais que ça en devient magnifique. Ici, on archive ces moments de gloire. Explorez la galerie ci-dessous, gracieuseté du 'MasterMind' Jean-Simon. Pis si tu te reconnais, ben... t'es juste un sesto, pis c'est correct !
-  </p>
-</div>
-
-<div class="filter-container">
-  <button class="filter-btn active" data-filter="all">Tous les Sestos</button>
-  <button class="filter-btn" data-filter="typic">Sesto Typic</button>
-  <button class="filter-btn" data-filter="ultra">Ultra Sess</button>
-  <button class="filter-btn" data-filter="fondateur">Sesto Fondateur</button>
-  <button class="filter-btn" data-filter="ti-sess">Ti-Sess</button>
-  <button class="filter-btn" data-filter="pepe">Pépé-Sesto</button>
-  <button class="filter-btn" data-filter="philosophe">Sesto Philosophe</button>
-  <button class="filter-btn" data-filter="creatif">Sestache Créative</button>
-  <button class="filter-btn" data-filter="mastermind">Sesto MasterMind</button>
-</div>
-
-<div class="container mb-5">
-  <div class="phrase-generator-card">
-    <h4 class="mb-3">Générateur de phrases Sesto</h4>
-    <p id="sestoPhrase" class="fs-5 mb-4 fst-italic">Clique sur le bouton pour générer une phrase typique de Sesto!</p>
-    <button id="generatePhraseBtn" class="btn btn-sesto">Générer une phrase</button>
-  </div>
-</div>
-
-<div class="text-center mb-5"> 
-  <h2 class="sesto-main-title d-flex align-items-center justify-content-center flex-wrap"> 
-    <span id="sestoOfTheHourBaseTitle">Le Panthéon des Sestos</span>
-    <span class="text-info ms-2 d-none" id="sestoOfTheHourDynamicPart"> 
-      (<span id="sestoOfTheHourLabel">Du moment</span> : 
-      <img src="/placeholder.svg" alt="" id="sestoOfTheHourImg" class="sesto-of-hour-thumb d-none"> 
-      <span id="sestoOfTheHourName"></span> !)
-    </span>
-  </h2> 
-</div>
-
-<div class="container mt-5"> 
-  <h3 class="section-heading">Jean-Christophe :: Sesto Typic</h3>
-  <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 g-4 g-md-5 sesto-grid" id="sestoGridChris" data-category="typic"> 
-    <div class="col"> 
-      <div class="sesto-card"> 
-        <img src="https://sestosociety.com/images/Chris_01.png" 
-             class="sesto-card-img" 
-             alt="Jean-Christophe :: Sesto Typic 1" 
-             onerror="this.onerror=null; this.src='https://placehold.co/400x150/cccccc/000000?text=Image+Indisponible';" 
-             data-bs-toggle="modal" 
-             data-bs-target="#imageModal" 
-             data-img-src="https://sestosociety.com/images/Chris_01.png" 
-             data-img-name="Jean-Christophe :: Sesto Typic" 
-             data-img-desc="Le gars qui demande 'C'est quoi?' quand on explique le concept. Il EST le concept. L'étalon-or, la référence de base pour mesurer le niveau de sesterie ambiant. Fiable dans sa 'sestitude'."> 
-        <div class="sesto-card-body text-center"> 
-          <p class="sesto-card-text">Le Standard Sesto.</p>
-        </div> 
-      </div> 
+  <header class="congelo">
+    <div class="cote">
+      <button class="rond" id="themeToggle" type="button" aria-label="Changer la lumière du frigo" title="Lumière du frigo">💡</button>
+      <button class="realite" id="realite" type="button" data-calme><svg viewBox="0 0 26 20" aria-hidden="true"><rect x="0" y="14" width="5" height="6"/><rect x="7" y="10" width="5" height="10"/><rect x="14" y="5" width="5" height="15"/><rect x="21" y="0" width="5" height="20"/></svg><span class="mot-realite">Réalité :</span><span>100 %</span></button>
     </div>
-    <div class="col"> 
-      <div class="sesto-card"> 
-        <img src="https://sestosociety.com/images/Chris_02.png" 
-             class="sesto-card-img" 
-             alt="Jean-Christophe :: Sesto Typic 2" 
-             onerror="this.onerror=null; this.src='https://placehold.co/400x150/cccccc/000000?text=Image+Indisponible';" 
-             data-bs-toggle="modal" 
-             data-bs-target="#imageModal" 
-             data-img-src="https://sestosociety.com/images/Chris_02.png" 
-             data-img-name="Jean-Christophe :: Sesto Typic" 
-             data-img-desc="Ce regard profond qui fixe l'infini... ou juste le mur d'en face parce qu'il a oublié ce qu'il cherchait en entrant dans la pièce. Un classique Sesto Typic."> 
-        <div class="sesto-card-body text-center">
-          <p class="sesto-card-text">Regard... Vide ?</p>
-        </div> 
-      </div> 
-    </div>
-    <div class="col"> 
-      <div class="sesto-card"> 
-        <img src="https://sestosociety.com/images/Chris_03.png" 
-             class="sesto-card-img" 
-             alt="Jean-Christophe :: Sesto Typic 3" 
-             onerror="this.onerror=null; this.src='https://placehold.co/400x150/cccccc/000000?text=Image+Indisponible';" 
-             data-bs-toggle="modal" 
-             data-bs-target="#imageModal" 
-             data-img-src="https://sestosociety.com/images/Chris_03.png" 
-             data-img-name="Jean-Christophe :: Sesto Typic" 
-             data-img-desc="Est-ce qu'il réfléchit à la complexité de l'univers, à la recette de pâté chinois, ou à s'il a laissé le gaz ouvert ? Le mystère reste entier. Probablement la deuxième option."> 
-        <div class="sesto-card-body text-center">
-          <p class="sesto-card-text">Il pense (peut-être).</p>
-        </div> 
-      </div> 
-    </div>
-  </div>
+    <button class="logo" id="logo" type="button" aria-label="Sesto Society"><img src="images/logo_sesto.png" width="382" height="138" alt=""></button>
+    <button class="rond" id="cartBtn" type="button" aria-label="Voir le panier">🛒<span id="cartCount" hidden>0</span></button>
+  </header>
 
-<h3 class="section-heading mt-5">Jean-Dominique :: Ultra Sess</h3>
-<div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 g-4 g-md-5 sesto-grid" id="sestoGridDom" data-category="ultra">
-  <div class="col"> 
-    <div class="sesto-card"> 
-      <img src="https://sestosociety.com/images/Dom_01.png" 
-           class="sesto-card-img" 
-           alt="Jean-Dominique :: Ultra Sess 1" 
-           onerror="this.onerror=null; this.src='https://placehold.co/400x150/cccccc/000000?text=Image+Indisponible';" 
-           data-bs-toggle="modal" 
-           data-bs-target="#imageModal" 
-           data-img-src="https://sestosociety.com/images/Dom_01.png" 
-           data-img-name="Jean-Dominique :: Ultra Sess"
-           data-img-desc="Le Big Bang de la Society. L'étincelle initiale qui a tout démarré. On ne sait pas encore s'il faut le remercier ou lui envoyer la facture du psy collectif."> 
-      <div class="sesto-card-body text-center">
-        <p class="sesto-card-text">Le Big Bang originel.</p>
-      </div> 
-    </div> 
-  </div>
-  <div class="col"> 
-    <div class="sesto-card"> 
-      <img src="https://sestosociety.com/images/Dom_02.png" 
-           class="sesto-card-img" 
-           alt="Jean-Dominique :: Ultra Sess 2" 
-           onerror="this.onerror=null; this.src='https://placehold.co/400x150/cccccc/000000?text=Image+Indisponible';" 
-           data-bs-toggle="modal" 
-           data-bs-target="#imageModal" 
-           data-img-src="https://sestosociety.com/images/Dom_02.png" 
-           data-img-name="Jean-Dominique :: Ultra Sess"
-           data-img-desc="L'Ultra Sess dans son habitat naturel : en pleine réflexion intense sur des concepts probablement... sesto."> 
-      <div class="sesto-card-body text-center">
-        <p class="sesto-card-text">Attention, ça réfléchit fort.</p>
-      </div> 
-    </div> 
-  </div>
-  <div class="col"> 
-    <div class="sesto-card"> 
-      <img src="https://sestosociety.com/images/Dom_03.png" 
-           class="sesto-card-img" 
-           alt="Jean-Dominique :: Ultra Sess 3" 
-           onerror="this.onerror=null; this.src='https://placehold.co/400x150/cccccc/000000?text=Image+Indisponible';" 
-           data-bs-toggle="modal" 
-           data-bs-target="#imageModal" 
-           data-img-src="https://sestosociety.com/images/Dom_03.png" 
-           data-img-name="Jean-Dominique :: Ultra Sess"
-           data-img-desc="Ce niveau de concentration ne peut signifier qu'une chose : une idée sesto de génie est sur le point d'émerger."> 
-      <div class="sesto-card-body text-center">
-        <p class="sesto-card-text">La concentration est palpable.</p>
-      </div> 
-    </div> 
-  </div>
-</div>
+  <div class="nouvelles" id="nouvelles"></div>
 
-<h3 class="section-heading mt-5">Jean-Benîto :: Sesto fondateur</h3> 
-<div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 g-4 g-md-5 sesto-grid" id="sestoGridBenito" data-category="fondateur">
-  <div class="col"> 
-    <div class="sesto-card"> 
-      <img src="https://sestosociety.com/images/Benito_01.png" 
-           class="sesto-card-img" 
-           alt="Jean-Benîto :: Sesto fondateur" 
-           onerror="this.onerror=null; this.src='https://placehold.co/400x150/cccccc/000000?text=Image+Indisponible';" 
-           data-bs-toggle="modal" 
-           data-bs-target="#imageModal" 
-           data-img-src="https://sestosociety.com/images/Benito_01.png" 
-           data-img-name="Jean-Benîto :: Sesto fondateur"
-           data-img-desc="Le Sesto Fondateur. A probablement découvert le mot 'sesto' en essayant de commander une poutine extra fromage sans bégayer. Mission accomplie... à moitié."> 
-      <div class="sesto-card-body text-center">
-        <p class="sesto-card-text">Inventeur (par accident?).</p>
-      </div> 
-    </div> 
-  </div>
-</div>
-
-<h3 class="section-heading mt-5">Jean-Simon :: Sesto MasterMind</h3>
-<div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 g-4 g-md-5 sesto-grid" id="sestoGridSimon" data-category="mastermind">
-  <div class="col"> 
-    <div class="sesto-card"> 
-      <img src="https://sestosociety.com/images/Simon_01.png" 
-           class="sesto-card-img" 
-           alt="Jean-Simon :: Sesto MasterMind 1" 
-           onerror="this.onerror=null; this.src='https://placehold.co/400x150/cccccc/000000?text=Image+Indisponible';" 
-           data-bs-toggle="modal" 
-           data-bs-target="#imageModal" 
-           data-img-src="https://sestosociety.com/images/Simon_01.png" 
-           data-img-name="Jean-Simon :: Sesto MasterMind"
-           data-img-desc="Le créateur de la SestoSociety. Celui qui a eu l'idée brillante de documenter tous ces moments de sesterie pour la postérité. Un visionnaire qui a transformé nos moments de honte en œuvres d'art."> 
-      <div class="sesto-card-body text-center">
-        <p class="sesto-card-text">Le Créateur Visionnaire.</p>
-      </div> 
-    </div> 
-  </div>
-  <div class="col"> 
-    <div class="sesto-card"> 
-      <img src="https://sestosociety.com/images/Simon_02.png" 
-           class="sesto-card-img" 
-           alt="Jean-Simon :: Sesto MasterMind 2" 
-           onerror="this.onerror=null; this.src='https://placehold.co/400x150/cccccc/000000?text=Image+Indisponible';" 
-           data-bs-toggle="modal" 
-           data-bs-target="#imageModal" 
-           data-img-src="https://sestosociety.com/images/Simon_02.png" 
-           data-img-name="Jean-Simon :: Sesto MasterMind"
-           data-img-desc="Le MasterMind derrière l'archive des Sestos. A passé des heures à collecter ces moments précieux tout en étant lui-même un Sesto de première classe. L'ironie ne lui échappe pas."> 
-      <div class="sesto-card-body text-center">
-        <p class="sesto-card-text">L'Archiviste Suprême.</p>
-      </div> 
-    </div> 
-  </div>
-  <div class="col"> 
-    <div class="sesto-card"> 
-      <img src="https://sestosociety.com/images/Simon_03.png" 
-           class="sesto-card-img" 
-           alt="Jean-Simon :: Sesto MasterMind 3" 
-           onerror="this.onerror=null; this.src='https://placehold.co/400x150/cccccc/000000?text=Image+Indisponible';" 
-           data-bs-toggle="modal" 
-           data-bs-target="#imageModal" 
-           data-img-src="https://sestosociety.com/images/Simon_03.png" 
-           data-img-name="Jean-Simon :: Sesto MasterMind"
-           data-img-desc="Le jour où il a créé ce site, il a oublié son mot de passe juste après l'avoir configuré. 'C'est pas grave, je vais juste en créer un nouveau... comme le site.'"> 
-      <div class="sesto-card-body text-center">
-        <p class="sesto-card-text">Le Webmaster Sesto.</p>
-      </div> 
-    </div> 
-  </div>
-</div>
-
-<h3 class="section-heading mt-5">Jean-Arthur :: Ti-Sess</h3>
-<div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 g-4 g-md-5 sesto-grid" id="sestoGridArthur" data-category="ti-sess">
-  <div class="col"> 
-    <div class="sesto-card"> 
-      <img src="https://sestosociety.com/images/Arthur_01.png" 
-           class="sesto-card-img" 
-           alt="Jean-Arthur :: Ti-Sess 1" 
-           onerror="this.onerror=null; this.src='https://placehold.co/400x150/cccccc/000000?text=Image+Indisponible';" 
-           data-bs-toggle="modal" 
-           data-bs-target="#imageModal" 
-           data-img-src="https://sestosociety.com/images/Arthur_01.png" 
-           data-img-name="Jean-Arthur :: Ti-Sess"
-           data-img-desc="La relève est là. Il apprend vite les rudiments de la sesterie, comme mettre ses souliers dans les mauvaises pieds ou chercher ses lunettes alors qu'elles sont sur sa tête. Un prodige."> 
-      <div class="sesto-card-body text-center">
-        <p class="sesto-card-text">Petit mais sesto.</p>
+  <main>
+    <section class="accueil">
+      <div>
+        <h1 class="aimants" id="aimants" aria-label="T'es juste un sesto"></h1>
+        <p class="correct">pis c'est correct !</p>
+        <p class="feuille intro">
+          Salut gang de Sestos (et futurs Sestos) ! Ce site, c'est un peu comme un party de famille qui dérape juste assez pour être drôle. Le mot 'sesto'? Une invention brillante (ou juste chanceuse?) d'un cousin pour traiter affectueusement quelqu'un de... disons... pas le pogo le plus dégelé de la boîte. C'est cette seconde où tu fais ou dis un truc tellement épais que ça en devient magnifique. Ici, on archive ces moments de gloire. Explorez la galerie ci-dessous, gracieuseté du 'MasterMind' Jean-Simon. Pis si tu te reconnais, ben... t'es juste un sesto, pis c'est correct !
+        </p>
+        <div class="sorties"><a class="btn descente" href="#soussol">Descendre au sous-sol (à tes risques)</a>
+        <a class="btn descente" href="#trip">Prendre le Grand Trip</a></div>
       </div>
-    </div> 
-  </div>
-  <div class="col"> 
-    <div class="sesto-card"> 
-      <img src="https://sestosociety.com/images/Arthur_02.png" 
-           class="sesto-card-img" 
-           alt="Jean-Arthur :: Ti-Sess 2" 
-           onerror="this.onerror=null; this.src='https://placehold.co/400x150/cccccc/000000?text=Image+Indisponible';" 
-           data-bs-toggle="modal" 
-           data-bs-target="#imageModal" 
-           data-img-src="https://sestosociety.com/images/Arthur_02.png" 
-           data-img-name="Jean-Arthur :: Ti-Sess"
-           data-img-desc="Ce sourire ? C'est juste avant de demander pour la 5ème fois si le micro-ondes peut réchauffer la crème glacée. Adorable... et un peu inquiétant pour l'avenir."> 
-      <div class="sesto-card-body text-center">
-        <p class="sesto-card-text">Sesto en formation.</p>
-      </div> 
-    </div> 
-  </div>
-</div>
+      <div class="moment">
+        <h2>Le Sesto du moment</h2>
+        <div id="moment"></div>
+        <button class="btn" id="autreMoment" type="button">Un autre sesto !</button>
+      </div>
+    </section>
 
-<h3 class="section-heading mt-5">Jean-Ben :: Pépé-Sesto</h3>
-<div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 g-4 g-md-5 sesto-grid" id="sestoGridBen" data-category="pepe">
-  <div class="col"> 
-    <div class="sesto-card"> 
-      <img src="https://sestosociety.com/images/Ben_01.png" 
-           class="sesto-card-img" 
-           alt="Jean-Ben :: Pépé-Sesto" 
-           onerror="this.onerror=null; this.src='https://placehold.co/400x150/cccccc/000000?text=Image+Indisponible';" 
-           data-bs-toggle="modal" 
-           data-bs-target="#imageModal" 
-           data-img-src="https://sestosociety.com/images/Ben_01.png" 
-           data-img-name="Jean-Ben :: Pépé-Sesto"
-           data-img-desc="Le Pépé-Sesto, la force tranquille. Il a l'expérience, la sagesse... et parfois, il cherche ses lunettes pendant 10 minutes alors qu'elles sont sur son nez. Une légende."> 
-      <div class="sesto-card-body text-center">
-        <p class="sesto-card-text">Sagesse & Sesterie.</p>
-      </div> 
-    </div> 
-  </div>
-</div>
+    <section class="notes">
+      <div class="postit">
+        <h2>Générateur de phrases Sesto</h2>
+        <p id="phrase" aria-live="polite"></p>
+        <button class="btn" id="phraseBtn" type="button">Générer une phrase</button>
+      </div>
+      <div class="postit bleu">
+        <h2>Quel Sesto es-tu ?</h2>
+        <p>Six questions. Aucune bonne réponse. La science est formelle : t'en es un, reste à savoir lequel.</p>
+        <button class="btn" data-quiz type="button">Passer le test</button>
+      </div>
+    </section>
 
-<h3 class="section-heading mt-5">Jean-Gilebert :: Sesto Philosophe</h3>
-<div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 g-4 g-md-5 sesto-grid" id="sestoGridGilebert" data-category="philosophe">
-  <div class="col"> 
-    <div class="sesto-card"> 
-      <img src="https://sestosociety.com/images/Gilebert_01.png" 
-           class="sesto-card-img" 
-           alt="Jean-Gilebert :: Sesto Philosophe 1" 
-           onerror="this.onerror=null; this.src='https://placehold.co/400x150/cccccc/000000?text=Image+Indisponible';" 
-           data-bs-toggle="modal" 
-           data-bs-target="#imageModal" 
-           data-img-src="https://sestosociety.com/images/Gilebert_01.png" 
-           data-img-name="Jean-Gilebert :: Sesto Philosophe"
-           data-img-desc="Le Sesto Campeur par excellence. A passé 20 minutes à chercher pourquoi sa roulotte ne démarrait pas avant de réaliser qu'il était assis dans la mauvaise voiture. 'C'est pas ma faute, toutes les roulottes se ressemblent quand t'as oublié tes lunettes!'"> 
-      <div class="sesto-card-body text-center">
-        <p class="sesto-card-text">Méditation en camping.</p>
-      </div> 
-    </div> 
-  </div>
-  <div class="col"> 
-    <div class="sesto-card"> 
-      <img src="https://sestosociety.com/images/Gilebert_02.png" 
-           class="sesto-card-img" 
-           alt="Jean-Gilebert :: Sesto Philosophe 2" 
-           onerror="this.onerror=null; this.src='https://placehold.co/400x150/cccccc/000000?text=Image+Indisponible';" 
-           data-bs-toggle="modal" 
-           data-bs-target="#imageModal"
-           data-img-src="https://sestosociety.com/images/Gilebert_02.png" 
-           data-img-name="Jean-Gilebert :: Sesto Philosophe"
-           data-img-desc="A un jour expliqué pendant 15 minutes pourquoi les guimauves tombent toujours dans le feu de camp, avant de conclure que 'c'est une conspiration des fabricants de guimauves pour qu'on en achète plus'. Un génie incompris du camping sauvage."> 
-      <div class="sesto-card-body text-center">
-        <p class="sesto-card-text">Théories du camping.</p>
-      </div> 
-    </div> 
-  </div>
-  <div class="col"> 
-    <div class="sesto-card"> 
-      <img src="https://sestosociety.com/images/Gilebert_03.png" 
-           class="sesto-card-img" 
-           alt="Jean-Gilebert :: Sesto Philosophe 3" 
-           onerror="this.onerror=null; this.src='https://placehold.co/400x150/cccccc/000000?text=Image+Indisponible';" 
-           data-bs-toggle="modal"
-           data-bs-target="#imageModal"
-           data-img-src="https://sestosociety.com/images/Gilebert_03.png" 
-           data-img-name="Jean-Gilebert :: Sesto Philosophe"
-           data-img-desc="Sa plus grande réalisation : avoir convaincu tout le monde au camping que sa roulotte était un modèle de luxe, alors qu'il avait juste mis des guirlandes lumineuses partout. 'Le luxe est dans l'œil de celui qui regarde, pas dans le prix payé!'"> 
-      <div class="sesto-card-body text-center">
-        <p class="sesto-card-text">Campeur philosophe.</p>
-      </div> 
-    </div> 
-  </div>
-</div>
+    <section id="pantheon">
+      <h2 class="grand-titre">Le Panthéon des Sestos</h2>
+      <div class="filtres" id="filtres" role="group" aria-label="Filtrer les Sestos"></div>
+      <div class="frigo" id="frigo"></div>
+      <noscript><p class="feuille">T'as désactivé JavaScript ? Ça, c'est sesto. Rallume-le pour voir la famille.</p></noscript>
+    </section>
 
-<h3 class="section-heading mt-5">Jean-Emilie :: Sestache Créative</h3>
-<div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 g-4 g-md-5 sesto-grid" id="sestoGridEmilie" data-category="creatif">
-  <div class="col"> 
-    <div class="sesto-card"> 
-      <img src="https://sestosociety.com/images/Emilie_01.png" 
-           class="sesto-card-img" 
-           alt="Jean-Emilie :: Sestache Créative 1" 
-           onerror="this.onerror=null; this.src='https://placehold.co/400x150/cccccc/000000?text=Image+Indisponible';" 
-           data-bs-toggle="modal" 
-           data-bs-target="#imageModal" 
-           data-img-src="https://sestosociety.com/images/Emilie_01.png" 
-           data-img-name="Jean-Emilie :: Sestache Créative"
-           data-img-desc="La Sestache Créative par excellence. A passé trois heures à chercher son pinceau alors qu'elle le tenait dans sa main. 'J'étais tellement concentrée sur la couleur parfaite pour ce mur que j'ai pas fait le lien!'"> 
-      <div class="sesto-card-body text-center">
-        <p class="sesto-card-text">Peintre distraite.</p>
-      </div> 
-    </div> 
-  </div>
-  <div class="col"> 
-    <div class="sesto-card"> 
-      <img src="https://sestosociety.com/images/Emilie_02.png" 
-           class="sesto-card-img" 
-           alt="Jean-Emilie :: Sestache Créative 2" 
-           onerror="this.onerror=null; this.src='https://placehold.co/400x150/cccccc/000000?text=Image+Indisponible';" 
-           data-bs-toggle="modal" 
-           data-bs-target="#imageModal" 
-           data-img-src="https://sestosociety.com/images/Emilie_02.png" 
-           data-img-name="Jean-Emilie :: Sestache Créative"
-           data-img-desc="A un jour appliqué du plâtre sur un mur déjà plâtré parce que 'on n'est jamais trop prudent'. Le client a fini par avoir un mur si épais qu'il a perdu 10cm de superficie dans sa pièce. 'Au moins, c'est solide!'"> 
-      <div class="sesto-card-body text-center">
-        <p class="sesto-card-text">Plâtrière enthousiaste.</p>
-      </div> 
-    </div> 
-  </div>
-  <div class="col"> 
-    <div class="sesto-card"> 
-      <img src="https://sestosociety.com/images/Emilie_03.png" 
-           class="sesto-card-img" 
-           alt="Jean-Emilie :: Sestache Créative 3" 
-           onerror="this.onerror=null; this.src='https://placehold.co/400x150/cccccc/000000?text=Image+Indisponible';" 
-           data-bs-toggle="modal" 
-           data-bs-target="#imageModal"
-           data-img-src="https://sestosociety.com/images/Emilie_03.png" 
-           data-img-name="Jean-Emilie :: Sestache Créative"
-           data-img-desc="A réussi à peindre une pièce entière dans la mauvaise couleur sans s'en rendre compte. 'Le client voulait bleu ciel, j'ai fait vert forêt... mais finalement, il a adoré! Je l'appelle ma technique de sérendipité créative.'"> 
-      <div class="sesto-card-body text-center">
-        <p class="sesto-card-text">Artiste du bâtiment.</p>
-      </div> 
-    </div> 
-  </div>
-</div>
-       
-</div> 
+    <section class="feuille election" aria-labelledby="electionTitre">
+      <h2 id="electionTitre">Grande élection du Sesto du mois</h2>
+      <p>Un vote par personne. Scrutin libre, démocratique et surveillé par un pogo.</p>
+      <form id="election">
+        <div class="candidats" id="candidats" role="radiogroup" aria-label="Candidats"></div>
+        <button class="btn" type="submit">Voter</button>
+      </form>
+      <div id="resultats" aria-live="polite"></div>
+    </section>
+  </main>
 
-<div class="sesto-counter">
-  Sestos vus: <span id="sestoCount">0</span>
-  <span id="sestoCountMessage" class="ms-2 d-none">T'es un vrai sesto de perdre ton temps ici!</span>
-</div>
+  <section class="soussol" id="soussol" aria-labelledby="ssTitre">
+    <div class="ss-dedans">
+      <header class="ss-tete">
+        <h2 id="ssTitre">Le sous-sol</h2>
+        <p>Attention à la marche. Y'en a pas, mais fais attention pareil.</p>
+        <p class="caisse"><strong id="piasses"></strong> <button class="btn pale" id="sonBtn" type="button" aria-pressed="true"></button></p>
+      </header>
 
-<button class="theme-toggle" id="themeToggle" aria-label="Changer le thème">
-  <svg xmlns="http://www.w3.org/2000/svg" class="sun-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
-  <svg xmlns="http://www.w3.org/2000/svg" class="moon-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
-</button>
+      <h3 class="ss-titre">L'arcade</h3>
+      <div class="arcade" id="arcade"></div>
 
-<footer class="site-footer text-center text-body-secondary"> 
-  <p class="mb-1">&copy; 2025 Sesto Society - Fait avec amour et beaucoup de sesterie.</p> 
-  <p class="mb-0 small">Site généré avec l'IA</p> 
-</footer>
+      <h3 class="ss-titre">Le reste du stock</h3>
+      <div class="stock">
+        <section class="w w-bouton" data-calme>
+          <h4>Bouton</h4>
+          <button id="grosBouton" type="button">Ne pas peser</button>
+          <p id="grosTexte" aria-live="polite">On t'aura averti.</p>
+        </section>
 
-<div class="modal fade" id="imageModal" tabindex="-1" aria-labelledby="imageModalLabel" aria-hidden="true"> <div class="modal-dialog modal-xl modal-dialog-centered"> <div class="modal-content"> <div class="modal-header"> <h5 class="modal-title" id="imageModalLabel">Image Sesto</h5> <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button> </div> <div class="modal-body text-center"> <img src="/placeholder.svg" id="modalImage" class="img-fluid" alt="Image agrandie"> <p id="modalDescription" class="mt-3 mb-0 text-body-secondary"></p> </div> <div class="modal-footer justify-content-center border-top pt-3"> 
-  <div class="social-share-buttons mb-3 w-100 text-center">
-  <button class="btn btn-sm btn-outline-secondary copy-link-btn" id="copyLinkBtn">
-    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
-      <path d="M4.715 6.542 3.343 7.914a3 3 0 1 0 4.243 4.243l1.828-1.829A3 3 0 0 0 8.586 5.5L8 6.086a1.002 1.002 0 0 0-.154.199 2 2 0 0 1 .861 3.337L6.88 11.45a2 2 0 1 1-2.83-2.83l.793-.792a4.018 4.018 0 0 1-.128-1.287z"/>
-      <path d="M6.586 4.672A3 3 0 0 0 7.414 9.5l.775-.776a2 2 0 0 1-.896-3.346L9.12 3.55a2 2 0 1 1 2.83 2.83l-.793.792c.112.42.155.855.128 1.287l1.372-1.372a3 3 0 1 0-4.243-4.243L6.586 4.672z"/>
-    </svg> Copier le lien
-  </button>
-  <span id="copyConfirmation" class="text-success ms-2" style="display: none;">Lien copié!</span>
-</div>
-  <a href="#" id="btnModalPrint" class="btn btn-sesto mx-1 mx-sm-2" data-product-type="Print" data-price="14.99">Ajouter Print au panier</a> 
-  <a href="#" id="btnModalTshirt" class="btn btn-sesto mx-1 mx-sm-2" data-product-type="T-Shirt" data-price="24.99">Ajouter T-Shirt au panier</a> 
-  <a href="#" id="btnModalCap" class="btn btn-sesto mx-1 mx-sm-2" data-product-type="Casquette" data-price="19.99">Ajouter Casquette au panier</a> 
-</div> </div> </div> </div>
-<div class="modal fade" id="cartModal" tabindex="-1" aria-labelledby="cartModalLabel" aria-hidden="true"> <div class="modal-dialog modal-lg modal-dialog-scrollable"> <div class="modal-content"> <div class="modal-header"> <h5 class="modal-title" id="cartModalLabel">Votre Panier Sesto</h5> <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button> </div> <div class="modal-body" id="cartModalBody"> <p id="emptyCartMsg">Votre panier est vide.</p> <ul id="cartItemsList"></ul> </div> <div class="modal-footer flex-column flex-sm-row justify-content-between" id="cartModalFooter"> <div class="mb-2 mb-sm-0 text-center text-sm-start"> <strong>Total: <span id="cartTotal">0.00</span> $</strong> </div> <div class="d-flex flex-column flex-sm-row justify-content-end w-100 w-sm-auto"> 
-  <button type="button" class="btn btn-outline-secondary mb-2 mb-sm-0 me-sm-2" id="clearCartBtn">Vider le Panier</button> 
-  <button type="button" class="btn btn-sesto" id="checkoutBtn"> 
-    <span class="checkout-text">Passer la commande</span> 
-    <span class="spinner-border spinner-border-sm checkout-spinner" role="status" aria-hidden="true" style="display: none;"></span> 
-  </button> 
-</div> </div> </div> </div> </div>
-     
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
-    
-<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+        <section class="w w-breakers" data-calme>
+          <h4>Panneau électrique</h4>
+          <p>Identifié par quelqu'un qui savait pas.</p>
+          <div id="breakers"></div>
+          <button class="btn pale" id="normal" type="button">Tout remettre normal</button>
+        </section>
 
-<script>
-  // --- Configuration & DOM Elements ---
-  const CART_STORAGE_KEY = 'sestoCart';
-  const THEME_STORAGE_KEY = 'sestoTheme';
-  const SESTO_COUNT_KEY = 'sestoCount';
-  const imageModalElement = document.getElementById('imageModal');
-  const modalImage = document.getElementById('modalImage');
-  const modalTitle = document.getElementById('imageModalLabel'); 
-  const modalDescription = document.getElementById('modalDescription'); 
-  const btnPrint = document.getElementById('btnModalPrint');
-  const btnTshirt = document.getElementById('btnModalTshirt');
-  const btnCap = document.getElementById('btnCap');
-  const cartModalElement = document.getElementById('cartModal');
-  const cartCountBadge = document.getElementById('cart-count');
-  const cartItemsList = document.getElementById('cartItemsList');
-  const cartTotalSpan = document.getElementById('cartTotal');
-  const emptyCartMsg = document.getElementById('emptyCartMsg');
-  const clearCartBtn = document.getElementById('clearCartBtn');
-  const checkoutBtn = document.getElementById('checkoutBtn'); 
-  const checkoutBtnText = checkoutBtn ? checkoutBtn.querySelector('.checkout-text') : null;
-  const checkoutSpinner = checkoutBtn ? checkoutBtn.querySelector('.checkout-spinner') : null;
-  const sestoOfTheHourTitle = document.getElementById('sestoOfTheHourTitle'); 
-  const baseTitleEl = document.getElementById('sestoOfTheHourBaseTitle'); 
-  const dynamicPartEl = document.getElementById('sestoOfTheHourDynamicPart'); 
-  const labelEl = document.getElementById('sestoOfTheHourLabel'); 
-  const imgEl = document.getElementById('sestoOfTheHourImg'); 
-  const nameEl = document.getElementById('sestoOfTheHourName'); 
-  const themeToggle = document.getElementById('themeToggle');
-  const sestoCountElement = document.getElementById('sestoCount');
-  const filterButtons = document.querySelectorAll('.filter-btn');
-  let cart = [];
-  let sestoCount = 0;
+        <section class="w w-pepe">
+          <img src="images/Ben_01.webp" alt="Jean-Ben" loading="lazy">
+          <div>
+            <h4>Demande à Pépé</h4>
+            <form id="pepe"><label for="pepeQ">Ta question existentielle</label>
+              <input id="pepeQ" type="text" maxlength="120" placeholder="Vais-je retrouver mes clés ?">
+              <button class="btn" type="submit">Consulter Pépé</button></form>
+            <p id="pepeR" class="parole" aria-live="polite"></p>
+          </div>
+        </section>
 
-  // --- Functions ---
-  function loadCart() { 
-      const storedCart = localStorage.getItem(CART_STORAGE_KEY);
-      cart = storedCart ? JSON.parse(storedCart) : [];
-      updateCartDisplay();
-  }
-  function saveCart() { 
-      localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(cart));
-  }
-  function addToCart(item, event) { 
-      item.id = Date.now() + Math.random(); 
-      item.image = item.image || 'https://placehold.co/50x50/cccccc/000000?text=?'; 
-      cart.push(item);
-      console.log('Added to cart:', item);
-      saveCart();
-      updateCartDisplay();
-      // Add confetti
-      launchConfetti(event);
-  }
-  function removeFromCart(itemId) { 
-      console.log('Removing item with ID:', itemId);
-      const idToRemove = parseFloat(itemId); 
-      cart = cart.filter(item => item.id !== idToRemove);
-      saveCart();
-      updateCartDisplay();
-  }
-  function clearCart() { 
-      cart = [];
-      saveCart();
-      updateCartDisplay();
-  }
-  function updateCartDisplay() { 
-      if (cartCountBadge) {
-          if (cart.length > 0) {
-              cartCountBadge.textContent = cart.length;
-              cartCountBadge.style.display = 'inline-block';
-          } else {
-              cartCountBadge.style.display = 'none';
-          }
-      }
-      if (cartItemsList && cartTotalSpan && emptyCartMsg) {
-           cartItemsList.innerHTML = ''; 
-           let total = 0;
-           if (cart.length === 0) {
-               emptyCartMsg.style.display = 'block';
-           } else {
-               emptyCartMsg.style.display = 'none';
-               cart.forEach(item => {
-                   total += parseFloat(item.price || 0);
-                   const li = document.createElement('li');
-                   const imageSrc = item.image || 'https://placehold.co/50x50/cccccc/000000?text=?'; 
-                   const displayName = item.name || 'Sesto'; 
-                   li.innerHTML = `
-                       <img src="${imageSrc}" alt="${displayName}" class="cart-item-thumbnail"> 
-                       <div class="cart-item-details">
-                           <strong>${item.type || 'Article'}</strong> - ${displayName} 
-                           ($${parseFloat(item.price || 0).toFixed(2)})
-                       </div>
-                       <button class="btn btn-sm btn-outline-danger remove-item-btn" data-item-id="${item.id}">X</button>
-                   `;
-                   cartItemsList.appendChild(li);
-               });
-           }
-           cartTotalSpan.textContent = total.toFixed(2);
-      }
-  }
-// Filter Sestos
-function filterSestos(category) {
-  const sestoCards = document.querySelectorAll('.sesto-card');
-  
-  if (category === 'all') {
-    // Show all sections
-    document.querySelectorAll('.section-heading').forEach(heading => {
-      heading.style.display = 'block';
-    });
-    
-    // Show all cards
-    sestoCards.forEach(card => {
-      card.closest('.col').style.display = 'block';
-    });
-    
-    // Show all grids
-    document.querySelectorAll('.sesto-grid').forEach(grid => {
-      grid.style.display = 'flex';
-    });
-  } else {
-    // First hide all sections
-    document.querySelectorAll('.section-heading').forEach(heading => {
-      heading.style.display = 'none';
-    });
-    
-    // Hide all grids initially
-    document.querySelectorAll('.sesto-grid').forEach(grid => {
-      grid.style.display = 'none';
-    });
-    
-    // Show only matching sections and their cards
-    document.querySelectorAll(`.sesto-grid[data-category="${category}"]`).forEach(grid => {
-      // Show this grid
-      grid.style.display = 'flex';
-      
-      // Show the heading for this grid
-      const heading = grid.previousElementSibling;
-      if (heading && heading.classList.contains('section-heading')) {
-        heading.style.display = 'block';
-      }
-      
-      // Show all cards in this grid
-      grid.querySelectorAll('.sesto-card').forEach(card => {
-        card.closest('.col').style.display = 'block';
-      });
-    });
-  }
-}
+        <section class="w w-sons" data-calme>
+          <h4>Faiseur de bruit</h4>
+          <div id="sons"></div>
+        </section>
 
-// Funny insults for copy link
-const sestoInsults = [
-  "Espèce de sesto qui met ses chaussettes dans le micro-ondes!",
-  "T'es le genre de sesto qui cherche son téléphone pendant qu'il parle dedans!",
-  "Quel sesto! Tu as déjà essayé de déverrouiller ta maison avec la télécommande de ta voiture?",
-  "Sesto suprême! Tu mets probablement tes céréales dans le réfrigérateur et ton lait dans le placard!",
-  "Gros sesto va! Tu as sûrement déjà envoyé un message à quelqu'un pour lui demander où était ton téléphone!",
-  "Sesto de première classe! Tu as certainement déjà essayé de faire défiler une page dans un livre papier avec ton doigt!",
-  "Sesto légendaire! Tu as mis tes lunettes sur ta tête et tu as passé une heure à les chercher!",
-  "Sesto ultime! Tu as probablement déjà mis ton café dans le micro-ondes et tu l'as oublié trois fois de suite!",
-  "Sesto cosmique! Tu as sûrement déjà essayé de prendre une photo d'un arc-en-ciel avec ta calculatrice!",
-  "Sesto galactique! Tu as certainement déjà mis tes clés dans le congélateur en rangeant les courses!"
-];
+        <section class="w w-horoscope">
+          <h4>Horoscope sesto</h4>
+          <label for="signe">Ton signe</label>
+          <select id="signe"></select>
+          <p id="horoscope" aria-live="polite"></p>
+        </section>
 
-// Copy link with funny insult
-function copyLinkWithInsult() {
-  const randomInsult = sestoInsults[Math.floor(Math.random() * sestoInsults.length)];
-  
-  navigator.clipboard.writeText(randomInsult).then(() => {
-    const copyConfirmation = document.getElementById('copyConfirmation');
-    copyConfirmation.style.display = 'inline';
-    setTimeout(() => {
-      copyConfirmation.style.display = 'none';
-    }, 2000);
-    
-    // Ajouter des confettis
-    launchConfetti(event);
-  }).catch(err => {
-    console.error('Erreur lors de la copie du lien: ', err);
-  });
-}
+        <section class="w w-meteo">
+          <h4>Météo de la maison</h4>
+          <dl id="meteo"></dl>
+        </section>
 
-  function setRandomSestoTitle() {
-      if (!baseTitleEl || !dynamicPartEl || !labelEl || !imgEl || !nameEl) {
-          console.error("One or more title elements not found");
-          return; 
-      }
+        <section class="w w-file">
+          <h4>Service à la clientèle</h4>
+          <p>On sert le <b id="fileServi">12</b></p>
+          <p id="fileMoi">T'as pas de numéro.</p>
+          <button class="btn" id="filePrendre" type="button">Prendre un numéro</button>
+        </section>
 
-      const sestoImages = document.querySelectorAll('.sesto-card-img[data-img-name][data-img-src]');
-      const sestoData = [...sestoImages].map(img => ({
-          name: img.getAttribute('data-img-name'),
-          src: img.getAttribute('data-img-src') 
-      }));
-      
-      const validSestoData = sestoData.filter(item => item.src);
+        <section class="w w-livre">
+          <h4>Livre d'or</h4>
+          <ul id="livreListe"></ul>
+          <form id="livre"><label for="livreTexte">Ton message (juste toi va le voir, comme d'habitude)</label>
+            <input id="livreTexte" type="text" maxlength="140">
+            <button class="btn" type="submit">Signer</button></form>
+        </section>
+      </div>
 
-      if (validSestoData.length > 0) {
-          const randomIndex = Math.floor(Math.random() * validSestoData.length);
-          const randomSesto = validSestoData[randomIndex];
-          
-          labelEl.textContent = 'Du moment';
-          imgEl.src = randomSesto.src; 
-          imgEl.alt = randomSesto.name; 
-          nameEl.textContent = randomSesto.name;
-          
-          // Use classList to show elements
-          imgEl.classList.remove('d-none'); 
-          dynamicPartEl.classList.remove('d-none'); 
-      } else {
-          // Hide dynamic part if no valid sestos found
-          dynamicPartEl.classList.add('d-none'); 
-          imgEl.classList.add('d-none');
-      }
-  }
+      <h3 class="ss-titre">Les sestrophées</h3>
+      <p id="tropheesCompte"></p>
+      <ul class="trophees" id="trophees"></ul>
+    </div>
+  </section>
 
-  // Theme toggle function
-  function toggleTheme() {
-      const html = document.documentElement;
-      const currentTheme = html.getAttribute('data-bs-theme');
-      const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
-      
-      html.setAttribute('data-bs-theme', newTheme);
-      localStorage.setItem(THEME_STORAGE_KEY, newTheme);
-      
-      // Add confetti
-      launchConfetti(event);
-  }
+  <section class="dimension" id="dimension" aria-labelledby="mot">
+    <div class="dim-dedans">
+      <header class="dim-tete">
+        <h2 id="mot" aria-label="Sestodélique"></h2>
+        <p class="forme">En dessous du sous-sol, y'a ça. On le savait pas non plus.</p>
+        <button class="btn enorme forme" id="tripBtn" type="button">Embarquer pour le Grand Trip</button>
+      </header>
 
-  // Load theme from localStorage
-  function loadTheme() {
-      const savedTheme = localStorage.getItem(THEME_STORAGE_KEY);
-      if (savedTheme) {
-          document.documentElement.setAttribute('data-bs-theme', savedTheme);
-      }
-  }
+      <div class="bebelles">
+        <section class="b b-phone forme" data-calme>
+          <h3>Le sestophone</h3>
+          <canvas id="sestophone" tabindex="0" role="application" aria-label="Sestophone. Joue avec la souris, le doigt, ou les touches A S D F G H J K L."></canvas>
+          <div class="b-pied"><button class="btn" id="touneBtn" type="button" aria-pressed="false">Partir la toune</button>
+            <p>Glisse ton doigt dessus. À droite ça monte, en bas ça chiale. <span class="clavier">Au clavier : A S D F G H J K L.</span></p></div>
+        </section>
 
-  // Filter buttons event listeners
-  if (filterButtons) {
-      filterButtons.forEach(button => {
-          button.addEventListener('click', () => {
-              // Remove active class from all buttons
-              filterButtons.forEach(btn => btn.classList.remove('active'));
-              
-              // Add active class to clicked button
-              button.classList.add('active');
-              
-              // Filter sestos
-              const category = button.getAttribute('data-filter');
-              filterSestos(category);
-              
-              // Add confetti
-              launchConfetti(event);
-          });
-      });
-  }
+        <section class="b b-heure forme">
+          <svg id="horloge" viewBox="0 0 400 372" role="img" aria-label="Une horloge qui fond, mais qui donne l'heure juste"></svg>
+          <p class="date-vraie" id="dateVraie"></p>
+          <p>Dans le calendrier sesto :</p>
+          <p class="date-sesto" id="dateSesto"></p>
+        </section>
 
-  // Sesto Counter
-  function incrementSestoCount() {
-    sestoCount++;
-    if (sestoCountElement) {
-      sestoCountElement.textContent = sestoCount;
-    }
-    localStorage.setItem(SESTO_COUNT_KEY, sestoCount);
-    
-    // Afficher un message moqueur
-    const sestoCountMessage = document.getElementById('sestoCountMessage');
-    if (sestoCountMessage) {
-      const messages = [
-        "T'es un vrai sesto de perdre ton temps ici!",
-        "Encore un sesto de plus? Tu n'as rien de mieux à faire?",
-        "Wow, tu continues à regarder? Sesto confirmé!",
-        "Ton niveau de sesterie augmente avec chaque clic!",
-        "Tu collectionnes les sestos comme d'autres collectionnent les timbres!"
-      ];
-      sestoCountMessage.textContent = messages[Math.floor(Math.random() * messages.length)];
-      sestoCountMessage.classList.remove('d-none');
-      setTimeout(() => {
-        sestoCountMessage.classList.add('d-none');
-      }, 3000);
-    }
-    
-    // Ajouter des confettis
-    launchConfetti(event);
-  }
+        <section class="b b-tarot forme" data-calme>
+          <h3>Le tarot du pogo</h3>
+          <p id="tarotTexte" aria-live="polite"></p>
+          <div class="tapis" id="tapis"></div>
+          <button class="btn" id="tarotBrasser" type="button">Brasser les cartes</button>
+        </section>
 
-  function loadSestoCount() {
-      const savedCount = localStorage.getItem(SESTO_COUNT_KEY);
-      if (savedCount) {
-          sestoCount = parseInt(savedCount, 10);
-          if (sestoCountElement) {
-              sestoCountElement.textContent = sestoCount;
-          }
-      }
-  }
-  
-  // --- Event Listeners ---
-  if (imageModalElement) { 
-    imageModalElement.addEventListener('show.bs.modal', event => {
-      const triggerElement = event.relatedTarget; 
-      const imgSrc = triggerElement.getAttribute('data-img-src');
-      const imgName = triggerElement.getAttribute('data-img-name'); 
-      const imgDesc = triggerElement.getAttribute('data-img-desc'); 
-      
-      console.log("Modal opening with:", { imgSrc, imgName, imgDesc });
-      
-      if (modalTitle) modalTitle.textContent = imgName || 'Image Sesto'; 
-      if (modalImage) {
-        modalImage.src = imgSrc || ''; 
-        modalImage.alt = imgName ? `Image agrandie de ${imgName}` : 'Image agrandie';
-      }
-      if (modalDescription) { 
-        modalDescription.textContent = imgDesc || ''; 
-      }
-      if(imgName && imgSrc) { 
-        if (btnPrint) { btnPrint.setAttribute('data-sesto-name', imgName); btnPrint.setAttribute('data-img-src', imgSrc); }
-        if (btnTshirt) { btnTshirt.setAttribute('data-sesto-name', imgName); btnTshirt.setAttribute('data-img-src', imgSrc); }
-        if (btnCap) { btnCap.setAttribute('data-sesto-name', imgName); btnCap.setAttribute('data-img-src', imgSrc); }
-      }
-      
-      // Increment sesto count when viewing a sesto
-      incrementSestoCount();
-      
-      // Trigger confetti
-      launchConfetti(event);
-    });
-     imageModalElement.addEventListener('hide.bs.modal', event => {
-         if (modalImage) modalImage.src = ''; 
-         if (modalDescription) modalDescription.textContent = ''; 
-         if (btnPrint) { btnPrint.removeAttribute('data-sesto-name'); btnPrint.removeAttribute('data-img-src'); }
-         if (btnTshirt) { btnTshirt.removeAttribute('data-sesto-name'); btnTshirt.removeAttribute('data-img-src'); }
-         if (btnCap) { btnCap.removeAttribute('data-sesto-name'); btnCap.removeAttribute('data-img-src'); }
-     });
-  } else { console.error("Image Modal element #imageModal not found."); }
+        <section class="b b-affiche forme" data-calme>
+          <canvas id="affiche" width="800" height="1200" role="img" aria-label="Ton affiche sestodélique"></canvas>
+          <form id="afficheForm">
+            <h3>Fais ton affiche</h3>
+            <label for="afficheSesto">La vedette</label><select id="afficheSesto"></select>
+            <label for="afficheTitre">En gros</label><input id="afficheTitre" type="text" maxlength="20" autocomplete="off">
+            <label for="afficheSous">En dessous</label><input id="afficheSous" type="text" maxlength="46" autocomplete="off">
+            <div class="actions"><button class="btn" type="submit">Brasser l'encre</button><button class="btn pale" type="button" id="afficheDl">Télécharger l'affiche</button></div>
+            <p id="afficheEtat" role="status"></p>
+          </form>
+        </section>
 
-  const imageModalFooter = document.querySelector('#imageModal .modal-footer');
-  if (imageModalFooter) { 
-      imageModalFooter.addEventListener('click', (event) => { 
-          const targetButton = event.target.closest('.btn'); 
-          if (targetButton && targetButton.hasAttribute('data-product-type')) {
-              event.preventDefault(); 
-              const productType = targetButton.getAttribute('data-product-type');
-              const price = targetButton.getAttribute('data-price');
-              const sestoName = targetButton.getAttribute('data-sesto-name'); 
-              const specificImgSrc = targetButton.getAttribute('data-img-src'); 
-              
-              if (sestoName && specificImgSrc) { 
-                  addToCart({ type: productType, name: sestoName, price: price, image: specificImgSrc }, event); 
-                  const originalText = targetButton.textContent;
-                  targetButton.textContent = 'Ajouté!';
-                  targetButton.disabled = true; 
-                  setTimeout(() => { 
-                      targetButton.textContent = originalText; 
-                      targetButton.disabled = false; 
-                  }, 1500);
-              } else { console.error("Sesto name or image source not found on button for adding to cart."); }
-          }
-      });
-  }
+        <section class="b b-parking forme" data-calme>
+          <h3>Peux-tu te parker icitte ?</h3>
+          <div class="poteau" id="poteau"></div>
+          <p id="parkingTexte" aria-live="polite"></p>
+          <div class="actions" id="parkingChoix"></div>
+        </section>
 
-   if (cartItemsList) { 
-       cartItemsList.addEventListener('click', (event) => {
-           const removeButton = event.target.closest('.remove-item-btn');
-           if (removeButton) {
-               const itemId = removeButton.getAttribute('data-item-id');
-               removeFromCart(itemId);
-           }
-       });
-   }
+        <section class="b b-magique forme" data-calme>
+          <h3>L'image magique</h3>
+          <canvas id="magique" width="900" height="480" role="img" aria-label="Image en relief. Un mot y est caché, visible seulement en décroisant les yeux."></canvas>
+          <p id="magiqueTexte" aria-live="polite"></p>
+          <div class="actions" id="magiqueChoix"></div>
+        </section>
 
-  if (clearCartBtn) { 
-      clearCartBtn.addEventListener('click', clearCart);
-  }
-  
-  // Cart Modal: Checkout Button - Longer loading duration
-  if (checkoutBtn && clearCartBtn && checkoutBtnText && checkoutSpinner) {
-      const sillyMessages = [
-          "Consultation de l'oracle sesto...",
-          "Recalibrage du sesto-mètre...",
-          "Vérification du niveau d'absurdité...",
-          "Application du vernis à sesterie...",
-          "Recherche de chaussettes perdues...",
-          "Polissage de la boule de cristal...",
-          "Presque là, courage !"
-      ];
-      let messageInterval = null; 
+        <section class="b b-tel forme" data-calme>
+          <h3>Appelle un objet</h3>
+          <button id="cadran" type="button" aria-label="Composer un numéro au hasard"></button>
+          <div class="appel" id="appel" aria-live="polite"></div>
+        </section>
 
-      checkoutBtn.addEventListener('click', () => {
-          if (cart.length === 0) {
-              alert('Votre panier est vide !'); 
-              return; 
-          }
-          checkoutBtn.disabled = true;
-          clearCartBtn.disabled = true;
-          checkoutSpinner.style.display = 'inline-block';
-          let messageIndex = 0;
-          checkoutBtnText.textContent = sillyMessages[messageIndex]; 
-          checkoutBtnText.style.display = 'inline-block';
-          
-          if (messageInterval) clearInterval(messageInterval); 
-          messageInterval = setInterval(() => {
-              messageIndex = (messageIndex + 1) % sillyMessages.length;
-              checkoutBtnText.textContent = sillyMessages[messageIndex];
-          }, 1000); 
-          
-          setTimeout(() => { 
-              clearInterval(messageInterval); 
-              checkoutSpinner.style.display = 'none';
-              checkoutBtnText.innerHTML = 'Ben non, t\'es juste un sesto 🙃😘'; 
-              setTimeout(() => {
-                  checkoutBtnText.textContent = 'Passer la commande'; 
-                  checkoutBtn.disabled = false; 
-                  clearCartBtn.disabled = false;
-              }, 3500); 
-          }, 6000); 
-      });
-  } else {
-      console.error("Required elements for checkout simulation not found.");
-  }
+        <section class="b b-trad forme" data-calme>
+          <h3>Traducteur français-sesto</h3>
+          <label for="tradEntree">En français, à peu près</label>
+          <textarea id="tradEntree" rows="3" maxlength="240"></textarea>
+          <p class="etiquette">En sesto</p>
+          <output id="tradSortie" for="tradEntree"></output>
+          <div class="actions"><button class="btn" id="tradDire" type="button">Prononcer</button><button class="btn pale" id="tradCopier" type="button">Copier</button></div>
+        </section>
 
-  // Theme toggle event listener
-  if (themeToggle) {
-      themeToggle.addEventListener('click', toggleTheme);
-  }
-  
-  // Copy link button
-  const copyLinkBtn = document.getElementById('copyLinkBtn');
-  if (copyLinkBtn) {
-    copyLinkBtn.addEventListener('click', copyLinkWithInsult);
-  }
+        <section class="b b-aura forme" data-calme>
+          <h3>Lecteur d'aura</h3>
+          <button id="aura" type="button"><span>Garde ton pouce icitte</span></button>
+          <p id="auraTexte" aria-live="polite">Trois secondes. Pas plus, ça chauffe.</p>
+        </section>
+      </div>
+    </div>
+  </section>
 
-// Phrase Generator
-const sestoPhrases = [
-  "J'ai mis mes chaussettes dans le micro-ondes pour les réchauffer... je me demande pourquoi ça sent le brûlé.",
-  "J'ai cherché mon téléphone pendant 20 minutes... en utilisant la lampe torche de mon téléphone.",
-  "Je viens de réaliser que j'ai mis du dentifrice sur ma brosse à cheveux ce matin.",
-  "J'ai essayé de déverrouiller ma maison avec la télécommande de ma voiture.",
-  "J'ai mis mes céréales dans le réfrigérateur et le lait dans le placard.",
-  "J'ai envoyé un message à quelqu'un pour lui demander où était mon téléphone.",
-  "J'ai essayé de faire défiler une page dans un livre papier avec mon doigt.",
-  "J'ai mis mes lunettes sur ma tête et j'ai passé une heure à les chercher.",
-  "J'ai mis mon café dans le micro-ondes pour le réchauffer et je l'ai oublié... trois fois de suite.",
-  "J'ai essayé de prendre une photo d'un arc-en-ciel avec ma calculatrice.",
-  "J'ai mis mes clés dans le congélateur en rangeant les courses.",
-  "J'ai appelé mon ami pour lui dire que j'avais perdu mon téléphone.",
-  "J'ai essayé de zoomer sur une photo dans un magazine papier.",
-  "J'ai mis ma télécommande dans le réfrigérateur et mon beurre sur le canapé.",
-  "J'ai essayé de déverrouiller ma porte d'entrée avec ma carte bancaire."
-];
+  <footer>
+    <p class="odometre" id="odometre"></p>
+    <p class="badges"><span>Meilleur vu les yeux fermés</span><span>En construction pour toujours</span><span>Site certifié 0 % utile</span></p>
+    <p>&copy; <span id="annee">2026</span> Sesto Society - Fait avec amour et beaucoup de sesterie.</p>
+    <p id="miseAJour"></p>
+    <p><small>Site généré avec l'IA</small></p>
+  </footer>
 
-function generateSestoPhrase() {
-  const phraseElement = document.getElementById('sestoPhrase');
-  const randomIndex = Math.floor(Math.random() * sestoPhrases.length);
-  phraseElement.textContent = sestoPhrases[randomIndex];
-  
-  // Add a little confetti for fun
-  launchConfetti(event);
-}
+  <button class="compteur" id="compteur" type="button"></button>
+  <div class="toast" id="toast" role="status"></div>
 
-// NOUVELLE IMPLÉMENTATION DES CONFETTIS
-function launchConfetti(event) {
-  console.log("Lancement des confettis...");
-  
-  // Déterminer l'origine (position du curseur)
-  let origin = { y: 0.5, x: 0.5 }; // Valeur par défaut (centre de l'écran)
-  
-  if (event && event.clientX !== undefined && event.clientY !== undefined) {
-    // Convertir les coordonnées du curseur en pourcentage de la fenêtre
-    origin.x = event.clientX / window.innerWidth;
-    origin.y = event.clientY / window.innerHeight;
-    console.log("Origine des confettis:", origin);
-  }
-  
-  // Créer un conteneur pour les confettis s'il n'existe pas déjà
-  let confettiContainer = document.querySelector('.confetti-container');
-  if (!confettiContainer) {
-    confettiContainer = document.createElement('div');
-    confettiContainer.className = 'confetti-container';
-    confettiContainer.style.position = 'fixed';
-    confettiContainer.style.top = '0';
-    confettiContainer.style.left = '0';
-    confettiContainer.style.width = '100%';
-    confettiContainer.style.height = '100%';
-    confettiContainer.style.pointerEvents = 'none';
-    confettiContainer.style.zIndex = '9999';
-    document.body.appendChild(confettiContainer);
-  }
-  
-  // Créer nos propres confettis si la bibliothèque ne fonctionne pas
-  try {
-    if (typeof confetti === 'function') {
-      confetti({
-        particleCount: 200,
-        spread: 90,
-        origin: origin,
-        zIndex: 9999
-      });
-      console.log("Confettis lancés avec la bibliothèque canvas-confetti");
-    } else {
-      throw new Error("La fonction confetti n'est pas disponible");
-    }
-  } catch (error) {
-    console.warn("Utilisation des confettis de secours:", error);
-    createFallbackConfetti(confettiContainer, origin);
-  }
-}
+  <dialog id="fiche" aria-labelledby="ficheNom">
+    <button class="fermer" type="button" data-fermer aria-label="Fermer">✕</button>
+    <div class="fiche-photo"><img id="ficheImg" alt="">
+      <div class="encrier" data-calme><button class="btn" id="ficheEncre" type="button">Sestodéliser</button><button class="btn pale" id="ficheReel" type="button" hidden>Revenir au réel</button></div></div>
+    <div class="fiche-texte">
+      <h2 id="ficheNom"></h2>
+      <p id="ficheDesc"></p>
+      <h3>Porte-le fièrement</h3>
+      <div class="produits" id="produits"></div>
+      <div class="fiche-nav">
+        <button class="btn pale" id="prec" type="button">Précédent</button>
+        <button class="btn pale" id="copier" type="button">Copier le lien</button>
+        <button class="btn pale" id="suiv" type="button">Suivant</button>
+      </div>
+    </div>
+  </dialog>
 
-// Confettis de secours si la bibliothèque ne fonctionne pas
-function createFallbackConfetti(container, origin) {
-  const colors = ['#f44336', '#e91e63', '#9c27b0', '#673ab7', '#3f51b5', '#2196f3', '#03a9f4', '#00bcd4', '#009688', '#4CAF50', '#8BC34A', '#CDDC39', '#FFEB3B', '#FFC107', '#FF9800', '#FF5722'];
-  
-  // Convertir l'origine en pixels
-  const startX = origin.x * window.innerWidth;
-  const startY = origin.y * window.innerHeight;
-  
-  for (let i = 0; i < 200; i++) {
-    const confetti = document.createElement('div');
-    const color = colors[Math.floor(Math.random() * colors.length)];
-    
-    confetti.style.position = 'absolute';
-    confetti.style.width = Math.random() * 10 + 5 + 'px';
-    confetti.style.height = Math.random() * 10 + 5 + 'px';
-    confetti.style.backgroundColor = color;
-    confetti.style.borderRadius = Math.random() > 0.5 ? '50%' : '0';
-    confetti.style.opacity = Math.random() + 0.5;
-    confetti.style.left = startX + 'px';
-    confetti.style.top = startY + 'px';
-    confetti.style.transform = `rotate(${Math.random() * 360}deg)`;
-    
-    container.appendChild(confetti);
-    
-    // Animation de chute
-    const duration = Math.random() * 3 + 2;
-    const delay = Math.random() * 0.5;
-    
-    confetti.animate([
-      { transform: `translate(0, 0) rotate(0deg)`, opacity: 1 },
-      { transform: `translate(${Math.random() * 200 - 100}px, ${Math.random() * 200 + 100}px) rotate(${Math.random() * 360}deg)`, opacity: 0 }
-    ], {
-      duration: duration * 1000,
-      delay: delay * 1000,
-      easing: 'cubic-bezier(0.215, 0.61, 0.355, 1)'
-    });
-    
-    // Supprimer après l'animation
-    setTimeout(() => {
-      confetti.remove();
-    }, (duration + delay) * 1000);
-  }
-  
-  console.log("Confettis de secours créés à la position:", startX, startY);
-}
+  <dialog id="panier" class="petit" aria-labelledby="panierTitre">
+    <button class="fermer" type="button" data-fermer aria-label="Fermer">✕</button>
+    <h2 id="panierTitre">Votre Panier Sesto</h2>
+    <div id="panierContenu"></div>
+    <div class="panier-pied">
+      <strong>Total : <span id="total"></span></strong>
+      <button class="btn pale" id="vider" type="button">Vider le Panier</button>
+      <button class="btn" id="commander" type="button">Passer la commande</button>
+    </div>
+  </dialog>
 
-// Event listeners for quiz and phrase generator
-document.addEventListener('DOMContentLoaded', function() {
-  // Test confetti on load
-  setTimeout(() => {
-    launchConfetti();
-    console.log("Test initial des confettis");
-  }, 1000);
-  
-  const generatePhraseBtn = document.getElementById('generatePhraseBtn');
-  if (generatePhraseBtn) {
-    generatePhraseBtn.addEventListener('click', generateSestoPhrase);
-    // Generate a phrase on page load
-    generateSestoPhrase();
-  }
-  
-  // Ajouter des confettis à tous les boutons
-  const allButtons = document.querySelectorAll('button, .btn');
-  allButtons.forEach(button => {
-    button.addEventListener('click', function(event) {
-      launchConfetti(event);
-    });
-  });
-  
-  // Initial setup
-  loadCart();
-  loadTheme();
-  setRandomSestoTitle();
-  loadSestoCount();
-});
-</script>
-<script>
-  // Add random sesto emojis floating around
-  document.addEventListener('DOMContentLoaded', function() {
-    const emojis = ['🤪', '🙃', '😵‍💫', '🫠', '🥴', '😜', '🤣', '😂', '😆', '😁', '😄', '🤓', '🤡', '😎', '🤠'];
-    const container = document.body;
-    
-    for (let i = 0; i < 15; i++) {
-      setTimeout(() => {
-        const emoji = document.createElement('div');
-        emoji.textContent = emojis[Math.floor(Math.random() * emojis.length)];
-        emoji.style.position = 'fixed';
-        emoji.style.fontSize = Math.floor(Math.random() * 20 + 15) + 'px';
-        emoji.style.left = Math.floor(Math.random() * 90 + 5) + 'vw';
-        emoji.style.top = Math.floor(Math.random() * 90 + 5) + 'vh';
-        emoji.style.opacity = '0.2';
-        emoji.style.zIndex = '1000';
-        emoji.style.pointerEvents = 'none';
-        emoji.style.transform = `rotate(${Math.floor(Math.random() * 40 - 20)}deg)`;
-        emoji.style.animation = `float ${Math.floor(Math.random() * 5 + 8)}s ease-in-out infinite`;
-        
-        container.appendChild(emoji);
-      }, i * 1000);
-    }
-    
-    // Lancer des confettis au chargement de la page
-    setTimeout(() => {
-      if (typeof launchConfetti === 'function') {
-        launchConfetti();
-      }
-    }, 500);
-  });
-  
-  // Add wobble effect to buttons on hover
-  document.addEventListener('DOMContentLoaded', function() {
-    const buttons = document.querySelectorAll('.btn-sesto');
-    buttons.forEach(button => {
-      button.addEventListener('mouseenter', function() {
-        this.classList.add('is-shaking');
-        setTimeout(() => {
-          this.classList.remove('is-shaking');
-        }, 500);
-      });
-    });
-  });
-</script>
-<script>
-// Solution de confettis alternative
-document.addEventListener('DOMContentLoaded', function() {
-  // Créer une fonction globale pour les confettis
-  window.createConfetti = function(event) {
-    const colors = ['#f44336', '#e91e63', '#9c27b0', '#673ab7', '#3f51b5', '#2196f3', '#03a9f4', '#00bcd4', '#009688', '#4CAF50', '#8BC34A', '#CDDC39', '#FFEB3B', '#FFC107', '#FF9800', '#FF5722'];
-    const container = document.createElement('div');
-    container.style.position = 'fixed';
-    container.style.top = '0';
-    container.style.left = '0';
-    container.style.width = '100%';
-    container.style.height = '100%';
-    container.style.pointerEvents = 'none';
-    container.style.zIndex = '9999';
-    document.body.appendChild(container);
-    
-    // Déterminer la position de départ (position du curseur)
-    let startX = window.innerWidth / 2;
-    let startY = window.innerHeight / 2;
-    
-    if (event && event.clientX !== undefined && event.clientY !== undefined) {
-      startX = event.clientX;
-      startY = event.clientY;
-    }
-    
-    for (let i = 0; i < 200; i++) {
-      const confetti = document.createElement('div');
-      const color = colors[Math.floor(Math.random() * colors.length)];
-      
-      confetti.style.position = 'absolute';
-      confetti.style.width = Math.random() * 10 + 5 + 'px';
-      confetti.style.height = Math.random() * 10 + 5 + 'px';
-      confetti.style.backgroundColor = color;
-      confetti.style.borderRadius = Math.random() > 0.5 ? '50%' : '0';
-      confetti.style.opacity = Math.random() + 0.5;
-      confetti.style.left = startX + 'px';
-      confetti.style.top = startY + 'px';
-      confetti.style.transform = `rotate(${Math.random() * 360}deg)`;
-      
-      container.appendChild(confetti);
-      
-      // Animation de chute
-      const duration = Math.random() * 3 + 2;
-      const delay = Math.random() * 0.5;
-      
-      confetti.animate([
-        { transform: `translate(0, 0) rotate(0deg)`, opacity: 1 },
-        { transform: `translate(${Math.random() * 200 - 100}px, ${Math.random() * 200 + 100}px) rotate(${Math.random() * 360}deg)`, opacity: 0 }
-      ], {
-        duration: duration * 1000,
-        delay: delay * 1000,
-        easing: 'cubic-bezier(0.215, 0.61, 0.355, 1)'
-      });
-      
-      // Supprimer après l'animation
-      setTimeout(() => {
-        confetti.remove();
-      }, (duration + delay) * 1000);
-    }
-    
-    console.log("Confettis alternatifs créés à la position:", startX, startY);
-    
-    // Supprimer le conteneur après que tous les confettis sont partis
-    setTimeout(() => {
-      container.remove();
-    }, 5000);
-  };
-  
-  // Lancer des confettis au chargement
-  setTimeout(() => {
-    window.createConfetti();
-  }, 1000);
-  
-  // Ajouter des confettis à tous les boutons
-  const allButtons = document.querySelectorAll('button, .btn');
-  allButtons.forEach(button => {
-    button.addEventListener('click', function(event) {
-      window.createConfetti(event);
-    });
-  });
-});
-</script>
-  </body>
+  <dialog id="quiz" class="petit" aria-labelledby="quizTitre">
+    <button class="fermer" type="button" data-fermer aria-label="Fermer">✕</button>
+    <h2 id="quizTitre" tabindex="-1">Quel Sesto es-tu ?</h2>
+    <div id="quizContenu"></div>
+  </dialog>
+
+  <dialog id="jeu" class="petit large" aria-labelledby="jeuTitre">
+    <button class="fermer" type="button" data-fermer aria-label="Fermer">✕</button>
+    <h2 id="jeuTitre" tabindex="-1"></h2>
+    <p id="jeuRegle"></p>
+    <div id="jeuZone" data-calme></div>
+  </dialog>
+
+  <dialog id="trip" aria-labelledby="tripTitre" data-calme>
+    <canvas id="tripToile" aria-hidden="true"></canvas>
+    <div class="trip-billet" id="tripBillet">
+      <h2 id="tripTitre" tabindex="-1">Le Grand Trip</h2>
+      <p>Six portes, trop de couleurs, pis au bout, un pogo qui a compris quelque chose.</p>
+      <p class="avis"><strong>Pour vrai :</strong> c'est plein de motifs qui bougent. Si ça te donne des migraines, mal au cœur ou des crises d'épilepsie, saute ton tour. On va te raconter.</p>
+      <p id="tripEtat" role="status"></p>
+      <div class="actions"><button class="btn enorme" id="tripPartir" type="button">Embarquer</button><button class="btn pale" type="button" data-fermer>Rester dans le réel</button></div>
+    </div>
+    <div class="trip-scene" id="tripScene" hidden>
+      <p class="mantra" id="mantra" aria-live="polite"></p>
+      <div class="trip-bas"><p id="tripPas"></p><button class="btn pale" id="tripSon" type="button"></button><button class="btn" id="tripSuite" type="button">Porte suivante</button></div>
+    </div>
+    <button class="fermer" type="button" data-fermer aria-label="Débarquer du trip">✕</button>
+  </dialog>
+
+  <dialog id="diplome" class="petit large" aria-labelledby="diplomeTitre">
+    <button class="fermer" type="button" data-fermer aria-label="Fermer">✕</button>
+    <h2 id="diplomeTitre">Ton diplôme officiel</h2>
+    <label for="diplomeNom">Ton prénom (le « Jean- » est fourni)</label>
+    <input id="diplomeNom" type="text" maxlength="24" autocomplete="given-name" placeholder="Guylaine">
+    <canvas id="diplomeCanvas" width="1200" height="850" role="img" aria-label="Aperçu du diplôme"></canvas>
+    <button class="btn" id="diplomeDl" type="button">Télécharger le diplôme</button>
+  </dialog>
+
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js" integrity="sha384-sPwMflxqfAN+Q5mvlkLmHiX3PORGbZSXHiSGPTXT9VHCD/AB+b+r+vJWsqprv+7k" crossorigin="anonymous"></script>
+  <script src="js/sestos.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/sous-sol.js"></script>
+  <script src="js/jeux.js"></script>
+  <script src="js/mot.js"></script>
+  <script src="js/sestodelique.js"></script>
+  <script src="js/toune.js"></script>
+  <script src="js/dimension.js"></script>
+  <script src="js/affiche.js"></script>
+  <script src="js/trip.js"></script>
+</body>
 </html>
