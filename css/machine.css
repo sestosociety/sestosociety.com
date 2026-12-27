@@ -1,0 +1,80 @@
+/* La machine à sestos : une grosse face orange avec une gueule au milieu, pis des polaroïds */
+
+/* ── Sur le frigo ── */
+.outils { display: flex; flex-wrap: wrap; gap: .9rem 1.2rem; }
+.vide { display: block; width: 100%; padding: 10px 10px 0; border: 0; border-radius: 0; background: #fff; color: var(--encre); box-shadow: var(--ombre); rotate: var(--r, 0deg); text-align: center; }
+.vide svg { display: block; width: 100%; aspect-ratio: 1; padding: 6%; background: #17343a; }
+.vide span { display: block; padding: .7rem .3rem .85rem; font: 700 1.55rem/1.1 var(--main); }
+.vide:is(:hover, :focus-visible) { rotate: 0deg; }
+.vide:hover svg { animation: wobble .6s; }
+
+/* ── La face ── */
+#machine { width: min(70rem, calc(100vw - 20px)); background: var(--orange); color: var(--nuit); border-radius: 60px 38px 66px 34px / 38px 62px 40px 64px; }
+#machine[open] { padding: clamp(1.2rem, 3vw, 2.6rem); }
+#machine h2 { width: fit-content; font: 400 clamp(1.7rem, 3.4vw, 3rem)/1.08 var(--lettres); rotate: -1.4deg; margin-bottom: 1.2rem; }
+#machine .btn { background: #d41f73; color: #fff; box-shadow: 0 4px 0 #7d0f41; }
+#machine .btn:hover { background: #bd1764; }
+#machine .btn.pale { background: var(--creme); color: var(--nuit); box-shadow: 0 4px 0 #b0762a; }
+#machine .btn.pale:hover { background: #fff; }
+#machine .fermer { background: var(--creme); color: var(--nuit); }
+#machine :focus-visible { outline-color: var(--nuit); }
+#machine a { color: inherit; font-weight: 700; }
+.m-truc { max-width: 60ch; font-size: .95rem; line-height: 1.45; }
+
+.m-faim { display: grid; justify-items: center; gap: 1rem; padding-top: clamp(.6rem, 1.6vw, 1.6rem); text-align: center; }
+.gueule-boite { position: relative; display: block; width: 100%; cursor: pointer; }
+#gueule { display: block; width: 100%; height: min(43dvh, 34rem); overflow: visible; }
+#bouchee { position: absolute; left: 50%; top: 45%; width: min(34%, 210px); border: 6px solid var(--nuit); }
+#machineDit { position: relative; margin-top: clamp(1.2rem, 4.4vw, 4rem); min-height: 2.4em; max-width: 40rem; font: 700 clamp(1.5rem, 2.6vw, 2rem)/1.15 var(--main); }
+.m-faim .btn { position: relative; padding: .9rem 1.9rem; font-size: 1.2rem; cursor: pointer; }
+.m-faim .btn input { position: absolute; inset: 0; width: 100%; opacity: 0; cursor: pointer; font-size: 0; }
+.mange :is(.btn, .m-truc) { visibility: hidden; } .mange .gueule-boite { cursor: progress; }
+.m-faim .btn:focus-within { outline: 3px solid var(--nuit); outline-offset: 3px; }
+
+/* ── Le portrait ── */
+.m-form { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: clamp(1.4rem, 3.4vw, 3.2rem); align-items: start; }
+.polaroid { margin: 0; padding: 12px 12px 0; background: #fff; color: var(--encre); box-shadow: var(--ombre); rotate: -2.2deg; }
+.cadreur { position: relative; overflow: hidden; touch-action: none; cursor: grab; background: var(--nuit); user-select: none; -webkit-user-select: none; }
+.cadreur:active { cursor: grabbing; }
+.cadreur canvas { display: block; width: 100%; aspect-ratio: 1; }
+.cadreur canvas:focus-visible { outline-offset: -6px; }
+.developpe canvas { animation: developpe 2.4s ease-out; }
+@keyframes developpe { 0% { filter: brightness(.08) sepia(1); } 40% { filter: brightness(.5) sepia(.8); } }
+.ovale { position: absolute; border: 4px dashed var(--creme); border-radius: 50%; box-shadow: 0 0 0 4px rgb(27 7 54 / .6), inset 0 0 0 3px rgb(27 7 54 / .4); cursor: move; }
+.ovale .trait { position: absolute; left: 24%; right: 24%; top: calc(75% - 7px); height: 12px; border-bottom: 5px solid var(--magenta); border-radius: 0 0 50% 50% / 0 0 100% 100%; filter: drop-shadow(0 0 1px var(--creme)) drop-shadow(0 0 1px var(--creme)); }
+.ovale .poignee { position: absolute; left: calc(85.4% - 15px); top: calc(85.4% - 15px); width: 30px; height: 30px; border: 4px solid var(--creme); border-radius: 50%; background: var(--magenta); box-shadow: 0 0 0 3px var(--nuit); cursor: nwse-resize; }
+.ovale .poignee::after { content: ""; position: absolute; inset: -14px; }
+.m-legende { width: 100%; padding: .7rem .3rem .85rem; border: 0; border-bottom: 3px dashed #c5d9dd; background: none; color: var(--encre); font: 700 clamp(1.4rem, 2.4vw, 1.9rem)/1.1 var(--main); text-align: center; }
+.m-legende:is(:hover, :focus) { border-color: #5f8a93; }
+.m-zoom { display: flex; align-items: center; gap: .8rem; margin: 1.5rem 0 .5rem; font-weight: 700; }
+.m-zoom input { flex: 1; height: 30px; accent-color: #d41f73; }
+:is(.m-champs, .m-cle) label { display: block; margin: 0 0 .3rem; font-weight: 700; }
+:is(.m-champs, .m-cle) :is(input:not([type="checkbox"]), select, textarea) { display: block; width: 100%; margin-bottom: 1rem; padding: .7rem .8rem; border: 3px solid var(--nuit); border-radius: 10px; background: #fff; color: var(--nuit); font: inherit; }
+.m-champs textarea { resize: vertical; }
+:is(.m-champs, .m-cle, .m-fini) .actions { margin-top: .6rem; }
+
+/* ── La fiche faite, la clé ── */
+.m-fini { padding-top: .8rem; display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1fr); gap: clamp(1.4rem, 3.4vw, 3.2rem); align-items: center; }
+.m-fini .polaroid { rotate: 3deg; }
+.m-fini .polaroid img { width: 100%; aspect-ratio: 1; object-fit: cover; }
+.m-fini figcaption { padding: .7rem .3rem .85rem; font: 700 1.6rem/1.1 var(--main); text-align: center; }
+#machine label.m-coche { display: flex; align-items: flex-start; gap: .7rem; margin: 1.2rem 0; font-weight: 400; cursor: pointer; }
+.m-coche input { flex: none; width: 26px; height: 26px; margin: 0; accent-color: #d41f73; }
+:is(#finiEtat, #cleEtat):not(:empty) { margin: 1rem 0 0; font-weight: 700; }
+.m-fini form + p + .actions { margin-top: 1.4rem; }
+.m-cle { max-width: 46rem; }
+.m-cle ol { margin: 1rem 0 1.4rem; padding-left: 1.4rem; } .m-cle li + li { margin-top: .6rem; }
+.m-cle input#cleTexte { font-family: ui-monospace, Consolas, monospace; }
+
+/* ── Dans la fiche ── */
+.fiche-ajout { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem .8rem; padding: .8rem 1rem; border: 2px dashed #7aa7af; border-radius: 8px; }
+.fiche-ajout p { flex: 1 1 100%; }
+
+@media (max-width: 760px) {
+  #machine { border-radius: 34px 22px 38px 20px / 24px 36px 26px 38px; }
+  .m-form, .m-fini { grid-template-columns: 1fr; }
+  .m-photo, .m-fini .polaroid { max-width: 26rem; }
+  .m-form .cadreur canvas { max-height: none; }
+  #gueule { height: auto; max-height: 40dvh; }
+}
+@media (hover: none) { .m-souris { display: none; } }

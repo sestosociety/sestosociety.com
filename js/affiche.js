@@ -39,12 +39,14 @@ function encrer(img, [sx, sy, sl, sh], l, h, encres) {
   const im = x.getImageData(0, 0, l, h), d = im.data, lum = new Float32Array(l * h), histo = new Uint32Array(256);
   for (let i = 0; i < lum.length; i++) { lum[i] = d[i * 4] * .299 + d[i * 4 + 1] * .587 + d[i * 4 + 2] * .114; histo[lum[i] | 0]++; }
   const seuils = [.24, .5, .77].map(p => { let s2 = 0, k = 0; while (k < 255 && (s2 += histo[k]) < p * lum.length) k++; return k; });
-  const e = encres.map(enRvb);
-  for (let i = 0; i < lum.length; i++) {
-    let c2 = e[0];
-    for (let k = 0; k < 3; k++) { const f = Math.max(0, Math.min(1, (lum[i] - seuils[k]) / 7 + .5)); if (f > 0) c2 = c2.map((v, j) => v + (e[k + 1][j] - v) * f); }
-    d[i * 4] = c2[0]; d[i * 4 + 1] = c2[1]; d[i * 4 + 2] = c2[2]; d[i * 4 + 3] = 255;
+  // la couleur dépend juste de la clarté : on la calcule une fois par huitième de ton
+  const e = encres.map(enRvb), table = new Uint8Array(2041 * 3);
+  for (let i = 0; i <= 2040; i++) for (let j = 0; j < 3; j++) {
+    let v = e[0][j];
+    for (let k = 0; k < 3; k++) v += (e[k + 1][j] - v) * Math.max(0, Math.min(1, (i / 8 - seuils[k]) / 7 + .5));
+    table[i * 3 + j] = Math.round(v);
   }
+  for (let i = 0; i < lum.length; i++) { const t = Math.round(lum[i] * 8) * 3; d[i * 4] = table[t]; d[i * 4 + 1] = table[t + 1]; d[i * 4 + 2] = table[t + 2]; d[i * 4 + 3] = 255; }
   x.putImageData(im, 0, 0);
   return c;
 }
@@ -80,9 +82,13 @@ async function imprimer() {
   mx.scale(.5, .5);
   lignes.forEach(q => lettrage(mx, q.texte, q.haut, q.bas, 46, L - 46, '#fff'));
   mx.fillStyle = '#fff'; contour(mx, R); mx.fill();
+  let souffle = performance.now();
+  const relire = async () => { await pause(0); souffle = performance.now(); return ce !== imprimeur; };       // laisse respirer la page ; vrai si une autre affiche a été demandée
+  if (await relire()) return;
   const px = mx.getImageData(0, 0, l, h).data, alpha = new Uint8Array(l * h);
   for (let i = 0; i < alpha.length; i++) alpha[i] = px[i * 4 + 3];
-  const dist = champDistance(alpha, l, h);
+  const dist = champDistance(alpha, l, h, 1);
+  if (await relire()) return;
   // 2. les anneaux, brassés par la même marbrure que le fond du site
   const x = c.getContext('2d', { willReadFrequently: true }), sortie = x.createImageData(L, H), o = sortie.data, encres = t.anneaux.map(enRvb), nuit = enRvb('#1b0736'), G = 8, gl = L / G + 2, gh = H / G + 2, marbre = new Float32Array(gl * gh);
   for (let j = 0; j < gh; j++) for (let i = 0; i < gl; i++) {
@@ -91,19 +97,21 @@ async function imprimer() {
     marbre[j * gl + i] = Math.sin(a * 1.6) + Math.cos(b * 1.4) + Math.sin((a + b) * .9);
   }
   const lire = (g, w, X, Y) => { const i = X | 0, j = Y | 0, f = X - i, e = Y - j, k = j * w + i; return (g[k] * (1 - f) + g[k + 1] * f) * (1 - e) + (g[k + w] * (1 - f) + g[k + w + 1] * f) * e; };
-  for (let Y = 0; Y < H; Y++) for (let X = 0; X < L; X++) {
+  for (let Y = 0; Y < H; Y++) { if (Y % 8 === 0 && performance.now() - souffle > 24 && await relire()) return; for (let X = 0; X < L; X++) {
     const d = 2 * lire(dist, l, Math.min(l - 1.01, X / 2), Math.min(h - 1.01, Y / 2)), v = d / 23 + Math.min(1, d / 130) * lire(marbre, gl, X / G, Y / G) * 1.9 + phase;
     const n = Math.floor(v), f = Math.max(0, (v - n - .93) / .07), a = encres[((n % 6) + 6) % 6], b = encres[(((n + 1) % 6) + 6) % 6], q = Math.max(0, Math.min(1, d - 7.5)), k = (Y * L + X) * 4;
     for (let r = 0; r < 3; r++) o[k + r] = nuit[r] + (a[r] + (b[r] - a[r]) * f - nuit[r]) * q;
     o[k + 3] = 255;
-  }
+  } }
+  const portrait = await (async () => { try { return portraitEncres(img, 440, t.face); } catch { return null; } })();
+  if (await relire()) return;
   x.putImageData(sortie, 0, 0);
   // 3. le lettrage et le portrait par-dessus
   lignes.forEach(q => lettrage(x, q.texte, q.haut, q.bas, 46, L - 46, q.couleur));
   x.fillStyle = t.lettres[0]; contour(x, R); x.fill();
   x.save(); contour(x, R - 11); x.clip();
-  try { x.drawImage(portraitEncres(img, 440, t.face), cx - 230, cy - 230, 460, 460); }
-  catch { x.filter = 'grayscale(1) contrast(1.5)'; x.drawImage(img, cx - 230, cy - 230, 460, 460); x.filter = 'none'; }   // ouvert en file:// : pas le droit de lire la photo
+  if (portrait) x.drawImage(portrait, cx - 230, cy - 230, 460, 460);
+  else { x.filter = 'grayscale(1) contrast(1.5)'; x.drawImage(img, cx - 230, cy - 230, 460, 460); x.filter = 'none'; }   // ouvert en file:// : pas le droit de lire la photo
   x.restore();
   // 4. les petites lignes
   x.fillStyle = '#1b0736'; x.fillRect(0, 0, L, 58); x.fillRect(0, H - 82, L, 82);
@@ -113,8 +121,11 @@ async function imprimer() {
   x.font = '20px "Titan One", sans-serif'; x.fillStyle = '#ffd447'; x.fillText('Entrée : un pogo. Apporte ta chaise. sestosociety.com', cx, H - 22);
   dureeImpression = performance.now() - debut;
 }
-$('afficheSesto').innerHTML = PHOTOS.map(p => `<option value="${p.id}">${p.sesto.nom} : ${p.legende}</option>`).join('');
-$('afficheSesto').value = hasard(PHOTOS).id;
+function majVedettes(id = $('afficheSesto').value) {
+  $('afficheSesto').innerHTML = PHOTOS.map(p => `<option value="${p.id}">${p.sesto.nom} : ${p.legende}</option>`).join('');
+  $('afficheSesto').value = parId(id) ? id : hasard(PHOTOS).id;
+}
+majVedettes();
 const proposer = () => { $('afficheTitre').placeholder = parId($('afficheSesto').value).sesto.nom; $('afficheSous').placeholder = SOUS_TITRES[tirage % SOUS_TITRES.length]; };
 let delaiAffiche;
 $('afficheForm').addEventListener('submit', e => { e.preventDefault(); tirage++; proposer(); son('Laser cheap'); imprimer(); });
@@ -133,6 +144,31 @@ $('afficheDl').addEventListener('click', () => $('affiche').toBlob ? (() => {
 tirage = Math.floor(Math.random() * 60);
 proposer();
 new IntersectionObserver((e, o) => { if (e[0].isIntersecting) { o.disconnect(); imprimer(); } }, { rootMargin: '700px' }).observe($('affiche'));
+
+// ── Tout au fond du baril, les photos du frigo passent à l'encre ──
+// Une copie encrée se pose par-dessus la vraie ; le curseur de réalité règle sa transparence.
+let encrage = false;
+async function encrerFrigo() {
+  if (encrage) return;
+  encrage = true;
+  try {
+    for (let b; (b = [...document.querySelectorAll('.photo:not([data-encre])')].map(e => ({ e, y: Math.abs(e.getBoundingClientRect().top - innerHeight / 3) })).sort((a, z) => a.y - z.y)[0]?.e);) {
+      b.dataset.encre = '';
+      const img = new Image(), copie = new Image(), n = [...document.querySelectorAll('.photo')].indexOf(b);
+      img.src = b.querySelector('img').src;
+      await img.decode();
+      const l = img.naturalWidth, h = img.naturalHeight, s = Math.min(l, h);
+      copie.src = await enAdresse(encrer(img, [(l - s) / 2, (h - s) * .3, s, s], 400, 400, TIRAGES[n % TIRAGES.length].face));
+      copie.className = 'encree'; copie.alt = '';
+      await copie.decode();
+      b.append(copie);
+      await pause(30);
+    }
+  } catch {}                                             // ouvert du disque dur : les photos restent vraies
+  encrage = false;
+}
+if (Realite.niveau < 14) encrerFrigo();
+$('autreMoment').addEventListener('click', () => { if (Realite.niveau < 14) encrerFrigo(); });
 
 // ── « Sestodéliser » une photo, dans sa fiche ────────────────
 let encreFiche = 0, urlFiche;

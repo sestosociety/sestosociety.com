@@ -1,0 +1,167 @@
+/* La mise en page tout croche : rien de droit, rien de centré, pis ça prend toute la place de l'écran.
+   Icitte, on décide juste où les choses vont. Leur allure est dans les autres feuilles.
+   Règle de survie : une photo peut pencher tant qu'elle veut, un paragraphe jamais plus que 3 degrés. */
+html { font-size: clamp(100%, 81.25% + .2vw, 131%); }         /* sur un écran large, tout grossit un peu */
+:is(main, .ss-dedans, .dim-dedans, .sol-dedans) { max-width: none; padding-inline: clamp(.55rem, 2.2vw, 5rem); }
+main { overflow-x: clip; padding-top: clamp(1.2rem, 2.4vw, 3rem); }
+
+/* ── L'accueil : tout pitché dans le même tas ── */
+.accueil { display: grid; grid-template-columns: repeat(24, minmax(0, 1fr)); gap: 0; align-items: start; }
+.accueil > * { grid-column: 1 / -1; min-width: 0; }
+.aimants { font-size: min(17.2vw, 10rem, 28vh); line-height: .96; gap: 0 .24em; rotate: -2deg; }
+.aimants .mot:nth-child(2) { font-size: 1.06em; }
+.aimants .mot:nth-child(3) { font-size: .6em; align-self: center; }
+.aimants .mot:nth-child(4) { font-size: 1.42em; }
+.aimants .lettre { position: relative; top: var(--h, 0); margin-inline: -.015em; }
+.correct { font-size: clamp(2.3rem, 3.6vw, 4.4rem); rotate: -5deg; margin: .1rem 0 1.4rem auto; }
+.intro { max-width: none; rotate: -1.4deg; }
+.sorties { gap: 1rem 1.6rem; margin-top: 1.8rem; }
+.sorties .btn:nth-child(1) { rotate: 2deg; } .sorties .btn:nth-child(2) { rotate: -3.5deg; }
+.moment { position: relative; margin-top: 3rem; }
+.moment h2 { position: relative; z-index: 3; margin: 0 0 -1.1rem -.6rem; rotate: -5deg; font-size: clamp(2.2rem, 2.8vw, 3.4rem); }
+.moment .photo { max-width: none; margin: 0; }
+.moment .btn { position: relative; z-index: 3; display: block; margin: -.5rem 1rem 0 auto; rotate: 4deg; }
+.postit { padding: clamp(1.3rem, 2vw, 2.4rem); }
+.postit h2 { font-size: clamp(2.1rem, 2.4vw, 3rem); }
+
+/* ── Le Panthéon : des tas de photos ── */
+/* la place du titre est réservée : ses lettres changent de police une à la fois, pis rien doit sauter */
+.grand-titre { font-size: clamp(3.4rem, 8vw, 14.4rem); min-height: 1.06em; rotate: -1.6deg; margin-left: -.02em; }
+.filtres { rotate: .8deg; margin: 1rem 0 1.6rem 3vw; }
+.outils { width: fit-content; rotate: -1.6deg; margin: 0 0 3rem 5vw; }
+.frigo { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-evenly; gap: 3.2rem 3.4rem; isolation: isolate; }      /* les z-index des photos restent dans le frigo */
+.sesto { flex: 1 1 var(--large); min-width: 0; max-width: 76rem; margin-top: var(--dy, 0); container-type: inline-size; --large: min(100%, clamp(24rem, 43vw, 38rem)); }
+.sesto[data-n="1"] { --large: min(100%, clamp(13rem, 24vw, 20rem)); max-width: 30rem; } .sesto[data-n="2"] { --large: min(100%, clamp(20rem, 36vw, 31rem)); max-width: 50rem; }
+/* le nom, au feutre sur du ruban à masquer */
+.sesto > h3 { position: relative; z-index: 45; margin: 0 0 -1.5rem 5cqw; rotate: calc(-1 * var(--rt, 3deg)); }
+:is(.sesto > h3, .moment h2) {
+  padding: .3rem 1.6rem .4rem 1.3rem; background: #f3e6b3; color: #2b2008; clip-path: polygon(0 6%, 2.5% 22%, .6% 40%, 3% 58%, .4% 78%, 2% 100%, 97.6% 97%, 100% 82%, 98% 62%, 99.7% 44%, 97.4% 24%, 99.4% 0);
+}
+.sesto > h3 small { font-size: 1.45rem; }
+.rangee { display: grid; grid-template-columns: repeat(20, minmax(0, 1fr)); align-items: start; gap: 0; }
+.rangee .photo { grid-row: 1; grid-column: var(--g) / var(--f); margin-top: var(--m, 0); z-index: var(--z, 1); transition: translate 1s cubic-bezier(.5, 0, .9, .4), rotate .35s, scale .25s; }
+.rangee .photo:is(:hover, :focus-visible) { z-index: 40; rotate: 0deg; scale: 1.04; }
+.sesto[data-n="1"] :is(.photo, .vide) { --g: 2; --f: 20; } .sesto[data-n="1"][data-pose="b"] :is(.photo, .vide) { --g: 3; --f: 21; }
+.vide { grid-column: var(--g) / var(--f); }
+/* la photo d'en haut passe par-dessus celle d'en bas : les légendes restent lisibles */
+[data-n="2"][data-pose="a"] .photo { --g: 1; --f: 13; --z: 3; } [data-n="2"][data-pose="a"] .photo + .photo { --g: 11; --f: 21; --m: 36cqw; --z: 2; }
+[data-n="2"][data-pose="b"] .photo { --g: 8; --f: 21; --z: 3; } [data-n="2"][data-pose="b"] .photo + .photo { --g: 1; --f: 11; --m: 40cqw; --z: 2; }
+[data-n="3"][data-pose="a"] .photo:nth-child(1) { --g: 1; --f: 12; --z: 4; } [data-n="3"][data-pose="a"] .photo:nth-child(2) { --g: 11; --f: 21; --m: 7cqw; --z: 3; } [data-n="3"][data-pose="a"] .photo:nth-child(3) { --g: 7; --f: 16; --m: 60cqw; --z: 2; }
+[data-n="3"][data-pose="b"] .photo:nth-child(1) { --g: 10; --f: 21; --z: 4; } [data-n="3"][data-pose="b"] .photo:nth-child(2) { --g: 1; --f: 10; --m: 13cqw; --z: 3; } [data-n="3"][data-pose="b"] .photo:nth-child(3) { --g: 6; --f: 15; --m: 65cqw; --z: 2; }
+[data-n="3"][data-pose="c"] .photo:nth-child(1) { --g: 1; --f: 11; --z: 4; } [data-n="3"][data-pose="c"] .photo:nth-child(2) { --g: 7; --f: 17; --m: 47cqw; --z: 2; } [data-n="3"][data-pose="c"] .photo:nth-child(3) { --g: 12; --f: 21; --m: 3cqw; --z: 3; }
+[data-n="3"][data-pose="d"] .photo:nth-child(1) { --g: 1; --f: 13; --z: 4; } [data-n="3"][data-pose="d"] .photo:nth-child(2) { --g: 13; --f: 21; --m: 0cqw; --z: 3; } [data-n="3"][data-pose="d"] .photo:nth-child(3) { --g: 12; --f: 20; --m: 47cqw; --z: 2; }
+/* une gang plus grosse : ça descend en zigzag */
+.sesto:not([data-n="1"], [data-n="2"], [data-n="3"]) .photo { --g: 1; --f: 12; --m: calc(var(--i) * 32cqw); --z: calc(30 - var(--i)); }
+.sesto:not([data-n="1"], [data-n="2"], [data-n="3"]) .photo:nth-child(2n) { --g: 11; --f: 21; }
+.frigo.seul .sesto { max-width: 90rem; margin-inline: auto; }
+.frigo.seul .sesto[data-n="1"] { max-width: 42rem; }
+.reserve { position: relative; z-index: 2; margin: -.4rem -.4rem 0 14%; rotate: 2.4deg; }
+
+/* ── L'élection : un bulletin ben trop large, des pancartes plantées tout croche ── */
+.election { padding: clamp(1.4rem, 3vw, 3.6rem); rotate: -1.1deg; margin-inline: -.3rem; }
+.election h2 { font-size: clamp(2.4rem, 5.2vw, 6rem); }
+.candidats { display: flex; flex-wrap: wrap; gap: 1.4rem 1.2rem; margin: 2rem 0; }
+.candidats label { flex: 1 1 min(11.5rem, 38%); flex-direction: column; justify-content: center; text-align: center; background: #fff; box-shadow: 0 5px 0 #b5d3d8; }
+.candidats label:nth-child(3n+1) { rotate: -3deg; } .candidats label:nth-child(3n+2) { rotate: 2.4deg; margin-top: 1.3rem; } .candidats label:nth-child(3n) { rotate: -1.4deg; margin-top: .5rem; }
+.candidats img { width: min(100%, 13rem); height: auto; aspect-ratio: 1; }
+#election .btn { padding: .8rem 2.4rem; font: 400 1.7rem/1.1 var(--lettres); rotate: -4deg; }
+
+/* ── Le sous-sol ── */
+.ss-tete h2 { font-size: clamp(2.6rem, 14.2vw, 20rem); line-height: .95; rotate: -2.2deg; margin-left: -.03em; white-space: nowrap; }
+.ss-tete p { margin-top: 1.4rem; }
+.ss-titre { font-size: clamp(2.8rem, 4.4vw, 6rem); rotate: -3deg; }
+.ss-titre:nth-of-type(even) { margin-left: auto; margin-right: 4vw; rotate: 2.6deg; }
+.arcade { grid-template-columns: repeat(auto-fit, minmax(min(12.5rem, 42vw), 1fr)); align-items: start; gap: 2.4rem 1.4rem; padding-bottom: 3.4rem; }
+.borne { translate: 0 var(--dy, 0); rotate: var(--rt, 0deg); transition: rotate .3s; }
+.borne:nth-child(4n+1) { --rt: -3deg; --dy: 1.1rem; } .borne:nth-child(4n+2) { --rt: 2.2deg; --dy: 3.2rem; } .borne:nth-child(4n+3) { --rt: -1.2deg; --dy: 0rem; } .borne:nth-child(4n) { --rt: 3.4deg; --dy: 2.3rem; }
+.borne:is(:hover, :focus-visible) { rotate: 0deg; }
+.w { rotate: var(--rt, 0deg); translate: 0 var(--dy, 0); }
+.w:nth-child(4n+1) { --rt: -1.8deg; } .w:nth-child(4n+2) { --rt: 1.3deg; --dy: 1.6rem; } .w:nth-child(4n+3) { --rt: -1deg; --dy: .4rem; } .w:nth-child(4n) { --rt: 2.1deg; --dy: 1.2rem; }
+.trophees { grid-template-columns: repeat(auto-fill, minmax(min(100%, 14.5rem), 1fr)); gap: 1rem .9rem; }
+.trophees li:nth-child(5n+1) { rotate: -1.6deg; } .trophees li:nth-child(5n+3) { rotate: 1.4deg; translate: 0 .35rem; } .trophees li:nth-child(7n) { rotate: 2.6deg; translate: 0 -.3rem; }
+
+/* ── La dimension ── */
+#mot { width: min(100%, 128vh); }
+.b { rotate: var(--rt, 0deg); translate: 0 var(--dy, 0); }
+.b:nth-child(4n+1) { --rt: -1.7deg; } .b:nth-child(4n+2) { --rt: 2.6deg; --dy: 2rem; } .b:nth-child(4n+3) { --rt: 1deg; } .b:nth-child(4n) { --rt: -2.2deg; --dy: 1rem; }
+.dim-tete { align-items: flex-start; text-align: left; margin-bottom: 5rem; }
+.dim-tete p { rotate: -3deg; margin-left: 6vw; } .dim-tete .btn { rotate: 2.4deg; margin-left: 14vw; }
+
+/* ── Grand écran ── */
+@media (min-width: 861px) {
+  .accueil { row-gap: 0; }
+  .aimants { grid-column: 1 / 16; grid-row: 1; font-size: min(10.4vw, 21vh); }
+  .correct { grid-column: 9 / 16; grid-row: 2; margin-top: -.4rem; }
+  .intro { grid-column: 1 / 13; grid-row: 3; }
+  .sorties { grid-column: 1 / 15; grid-row: 4; }
+  .moment { grid-column: 17 / 24; grid-row: 1 / 4; margin-top: .6rem; }
+  .postit { grid-column: 13 / 19; grid-row: 4 / 7; margin-top: 2rem; }
+  .postit.bleu { grid-column: 18 / 25; grid-row: 5 / 8; margin-top: 3rem; }
+}
+
+@media (min-width: 1500px) {
+  .aimants .mot:nth-child(4) { font-size: 1.62em; }
+  .sorties { grid-column: 5 / 15; }
+  /* cinq photos pis plus : sur trois colonnes */
+  .sesto:not([data-n="1"], [data-n="2"], [data-n="3"], [data-n="4"]) { --large: 58rem; }
+  .sesto:not([data-n="1"], [data-n="2"], [data-n="3"], [data-n="4"]) .photo:nth-child(3n+1) { --g: 1; --f: 9; --m: calc(var(--rang) * 44cqw); }
+  .sesto:not([data-n="1"], [data-n="2"], [data-n="3"], [data-n="4"]) .photo:nth-child(3n+2) { --g: 7; --f: 15; --m: calc(var(--rang) * 44cqw + 9cqw); }
+  .sesto:not([data-n="1"], [data-n="2"], [data-n="3"], [data-n="4"]) .photo:nth-child(3n) { --g: 14; --f: 21; --m: calc(var(--rang) * 44cqw + 3cqw); }
+  #election { position: relative; } #election .btn { position: absolute; right: 1.5vw; top: -13.5rem; padding: 1.4rem 4rem; font-size: 3.2rem; rotate: 7deg; }
+  .ss-tete { display: grid; grid-template-columns: auto 1fr; column-gap: 4vw; align-items: end; } .ss-tete h2 { grid-row: 1 / 3; font-size: min(10.6vw, 20rem); }
+  .ss-tete p { margin: 0; font-size: 1.7rem; } .ss-tete p:nth-of-type(1) { rotate: -4deg; } .ss-tete .caisse { rotate: 2.4deg; margin: 1rem 0 3rem 3vw; }
+  /* le sous-sol : deux rangées, comme des boîtes empilées */
+  .stock { grid-template-columns: repeat(24, minmax(0, 1fr)); gap: 3.4rem 2.6rem; }
+  .w-bouton { grid-column: span 5; } .w-breakers { grid-column: span 7; } .w-pepe { grid-column: span 7; } .w-sons { grid-column: span 5; }
+  .w-horoscope { grid-column: span 6; } .w-meteo { grid-column: span 5; } .w-file { grid-column: span 4; } .w-livre { grid-column: span 9; }
+  /* la dimension : le mot à gauche, le reste où ça tombe */
+  .dim-tete { display: grid; grid-template-columns: auto 1fr; column-gap: 3vw; align-items: center; }
+  #mot { grid-row: 1 / 3; width: min(62vw, 118vh); }
+  .dim-tete p { align-self: end; margin: 0; font-size: 2.6rem; } .dim-tete .btn { align-self: start; justify-self: start; margin: 0 0 0 3vw; font-size: 2rem; }
+  .bebelles { grid-template-columns: repeat(24, minmax(0, 1fr)); gap: 5rem 3.4rem; }
+  .b-phone { grid-column: span 10; } .b-heure { grid-column: span 5; } .b-affiche { grid-column: span 9; }
+  .b-tarot { grid-column: span 14; } .b-parking { grid-column: span 4; } .b-tel { grid-column: span 6; }
+  .b-magique { grid-column: span 9; } .b-trad { grid-column: span 9; } .b-aura { grid-column: span 6; }
+  .bebelles { grid-auto-flow: dense; }
+  .trappe { margin: 4rem 9vw 0 auto; width: 20rem; height: 20rem; font-size: 1.7rem; }
+}
+
+/* ── Le sesto-sol ── */
+.sol-dedans { padding-top: clamp(4.5rem, 7vw, 8rem); }
+#pancartes { height: clamp(190px, 27vw, 62vh); }
+.sol-intro { margin: 1rem 0 0 4vw; rotate: -1.6deg; }
+.dico { rotate: -2.6deg; } .zapette { rotate: 6deg; justify-self: end; margin-right: 3vw; }
+@media (min-width: 1500px) {
+  .sol-intro { max-width: 62rem; margin-left: 9vw; } .sol-intro p { font-size: 2.2rem; }
+  .sol-table { grid-template-columns: minmax(0, 52rem) minmax(0, 1fr); margin-block: 5rem 6rem; }
+  .dico { font-size: 1.3rem; } .zapette { width: 25rem; margin-right: 8vw; } #zapette button { min-height: 86px; font-size: 1.25rem; }
+  .marais-pitons { justify-content: flex-start; padding-left: 12vw; gap: 2rem 5vw; } .marais-pitons .btn:nth-child(2) { translate: 0 2.6rem; rotate: 4deg; } .marais-pitons .btn:nth-child(3) { translate: 0 -1rem; rotate: -5deg; }
+  .marais { height: 760px; }
+}
+
+/* ── Le pied ── */
+footer { text-align: left; padding: 2.5rem clamp(1rem, 6vw, 9rem) 7rem; }
+.badges { justify-content: flex-start; } .badges span:nth-child(2) { rotate: -3deg; } .badges span:nth-child(3) { rotate: 2deg; translate: 0 .3rem; }
+
+/* ── Téléphone : pareil, mais les choses dépassent un peu des bords ── */
+@media (max-width: 860px) {
+  .correct { margin: -.2rem .2rem 1.1rem auto; }
+  .intro { margin: 0 -.2rem 0 .1rem; }
+  .sorties { flex-direction: column; align-items: flex-start; } .sorties .btn:nth-child(2) { margin-left: auto; }
+  .moment { width: 88%; margin: 3.4rem -.6rem 0 auto; } .moment .photo { --r: 4deg !important; }
+  .moment h2 { margin-left: -9%; }
+  .postit { width: 90%; margin-top: 3.4rem; rotate: -2.6deg; } .postit.bleu { margin: -1.2rem -.4rem 0 auto; rotate: 2.8deg; position: relative; z-index: 2; }
+  .grand-titre { min-height: 2.12em; font-size: min(13.4vw, 26vh); } .grand-titre .folle { font-size: .62em; }
+  .frigo { gap: 2.6rem 1.4rem; }
+  .sesto { --dy: 0rem !important; }
+  .sesto[data-n="1"] { --large: 78%; flex-grow: 0; } .sesto[data-n="1"]:nth-child(even) { margin-left: auto; }
+  .stock > .w:nth-child(odd) { margin-right: 1.1rem; margin-left: -.3rem; } .stock > .w:nth-child(even) { margin-left: 1.1rem; margin-right: -.3rem; }
+  .bebelles > .b:nth-child(odd) { margin-right: .9rem; margin-left: -.35rem; } .bebelles > .b:nth-child(even) { margin-left: .9rem; margin-right: -.35rem; }
+  .w, .b { --dy: 0rem !important; }
+  .trophees { grid-template-columns: 1fr 1fr; gap: .6rem .5rem; } .trophees li { gap: .5rem; padding: .6rem; font-size: .9rem; line-height: 1.2; } .trophees li span { font-size: 1.5rem; }
+  .dico { margin: 0 .5rem 0 -.2rem; } .sol-intro { margin-left: 0; }
+}
+@media (max-width: 560px) {
+  .rangee .photo span { font-size: 1.18rem; padding: .5rem .2rem .6rem; }
+  .sesto > h3 { font-size: 1.9rem; } .sesto > h3 small { font-size: 1.25rem; }
+}

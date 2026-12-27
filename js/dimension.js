@@ -78,11 +78,20 @@ $('horloge').innerHTML = `<path id="hBord" fill="#1b0736"/><path id="hAnneau" fi
 
 // ── Le sestophone ────────────────────────────────────────────
 {
-  const c = $('sestophone'), x = c.getContext('2d'), voix = new Map(), onde = new Uint8Array(512).fill(128);
+  const c = $('sestophone'), x = c.getContext('2d'), voix = new Map(), onde = new Uint8Array(512).fill(128), ondeVoix = new Uint8Array(512).fill(128);
   const TOUCHES = 'asdfghjkl';
-  let notes = 0;
+  let notes = 0, scene;
+  // le sestophone joue dans le contexte rapide : ça répond tout de suite sous le doigt
+  function monterScene() {
+    reveiller();
+    if (scene) return scene;
+    const analyse = audio.createAnalyser();
+    analyse.fftSize = 512;
+    analyse.connect(audio.destination);
+    return scene = { ...ambiance(audio, analyse), analyse };
+  }
   function creerVoix() {
-    const m = Toune.preparer(), t = audio.currentTime, g = audio.createGain(), f = audio.createBiquadFilter(), nez = audio.createBiquadFilter(), vib = audio.createOscillator(), vg = audio.createGain();
+    const m = monterScene(), t = audio.currentTime, g = audio.createGain(), f = audio.createBiquadFilter(), nez = audio.createBiquadFilter(), vib = audio.createOscillator(), vg = audio.createGain();
     f.type = 'lowpass'; f.Q.value = 9; nez.type = 'peaking'; nez.frequency.value = 1150; nez.gain.value = 9; nez.Q.value = 2.4;
     vib.frequency.value = 5.4; vib.connect(vg);
     const os = [['sawtooth', -6], ['sawtooth', 7], ['square', -1200]].map(([type, d], i) => {
@@ -129,10 +138,11 @@ $('horloge').innerHTML = `<path id="hBord" fill="#1b0736"/><path id="hAnneau" fi
     x.setTransform(1, 0, 0, 1, 0, 0);
     x.globalAlpha = mouvementReduit ? 1 : Math.min(1, dt * 1.7); x.fillStyle = TEINTES[0]; x.fillRect(0, 0, L, H); x.globalAlpha = 1;
     Toune.onde(onde);
+    scene?.analyse.getByteTimeDomainData(ondeVoix);
     x.lineWidth = 9; x.lineJoin = 'round';
     x.strokeStyle = TEINTES[2 + Math.floor(t * .8) % 5];
     x.beginPath();
-    for (let i = 0; i <= 80; i++) x.lineTo(i / 80 * L, H * (.5 + .1 * Math.sin(i * .16 + t * 1.3) + .06 * Math.sin(i * .37 - t)) + (onde[i * 5] - 128) / 128 * H * .75);
+    for (let i = 0; i <= 80; i++) x.lineTo(i / 80 * L, H * (.5 + .1 * Math.sin(i * .16 + t * 1.3) + .06 * Math.sin(i * .37 - t)) + (onde[i * 5] + ondeVoix[i * 5] - 256) / 128 * H * .75);
     x.stroke();
     for (const v of voix.values()) {
       v.age += dt;
@@ -312,7 +322,7 @@ const OBJETS = [
   { nom: 'Le nid-de-poule', ton: .3, dit: "Salut, c'est le nid-de-poule en avant de chez vous. On s'est frappés ce matin.", choix: [
     ['Tu m\'as magané un pneu', "Pis moi, tu penses que ça m'a rien fait ? J'ai grandi."], ['Quand est-ce qu\'y te bouchent ?', "Au printemps. Ça fait six printemps."]] },
   { nom: 'La réalité', ton: 1.1, dit: 'Bonjour, ici la réalité. On a perdu le contact tantôt. Voulez-vous vous rebrancher ?', choix: [
-    ['Oui', "Parfait. Ça va être plate, vous allez voir.", () => { if (delique()) Realite.basculer(false); }], ['Non', "C'est ce qu'on pensait. Bonne journée."]] },
+    ['Oui', "Parfait. Ça va être plate, vous allez voir.", () => Realite.choisir(100)], ['Non', "C'est ce qu'on pensait. Bonne journée."]] },
   { nom: 'Le pogo que vous tentez de joindre', ton: .6, dit: 'Le pogo que vous tentez de joindre est présentement gelé. Rappelez dans trente secondes.', choix: [
     ['Attendre', 'Bip. Bip. Bip. Encore un peu. Bip.'], ['Laisser un message', 'La boîte vocale est pleine. De moutarde.']] },
 ];
@@ -345,7 +355,7 @@ $('cadran').addEventListener('click', async () => {
   $('cadran').disabled = true;
   $('appel').innerHTML = '<p>Ça sonne...</p>';
   $('cadran').classList.add('compose');
-  if (sonOuvert) { Toune.preparer(); for (let i = 0; i < 12; i++) note({ f: 900, t: i * .09, d: .02, type: 'square', v: .05 }); [1.3, 2.3].forEach(t => [440, 480].forEach(f => note({ f, t, d: .75, v: .07, tremble: 0 }))); }
+  if (sonOuvert) { reveiller(); for (let i = 0; i < 12; i++) note({ f: 900, t: i * .09, d: .02, type: 'square', v: .05 }); [1.3, 2.3].forEach(t => [440, 480].forEach(f => note({ f, t, d: .75, v: .07, tremble: 0 }))); }
   await pause(2900);
   $('cadran').classList.remove('compose');
   converser($('appel'), prochainObjet(), auRepos);
@@ -454,11 +464,11 @@ function hacheMur(x, y) {
   return (h & 65535) / 65535;
 }
 $('soussol').addEventListener('click', e => {
-  if (!Fond.pret || !delique() || !e.target.matches('.soussol, .ss-dedans, .ss-tete, .arcade, .stock')) return;
+  if (!Fond.pret || Fond.dose < .98 || !e.target.matches('.soussol, .ss-dedans, .ss-tete, .arcade, .stock')) return;
   const t = Fond.temps, y = e.clientY - $('soussol').getBoundingClientRect().top, x = e.clientX;
-  const qx = (x + Math.sin(y * .0061 + t * .36) * 20 + Math.sin(y * .0137 - t * .21 + x * .002) * 9) / 124, latte = Math.floor(qx);
+  const qx = (x + Math.sin(y * .0061 + t * .36) * 20 + Math.sin(y * .0137 - t * .21 + x * .002) * 9) / 120, latte = Math.floor(qx);
   const rang = y / 430 + hacheMur(latte, 91), noeud = Math.floor(rang);
-  if (hacheMur(latte, noeud) < .5 || Math.abs(qx - latte - .5) * 124 > 46 || Math.abs(rang - noeud - .5) * 430 > 27) return;
+  if (hacheMur(latte, noeud) < .5 || Math.abs(qx - latte - .5) * 120 > 46 || Math.abs(rang - noeud - .5) * 430 > 27) return;
   Fond.piquer(latte, noeud);
   son('Boing');
   toast(hasard(['Ayoye! Ça, c\'était mon œil.', 'Le mur pleure. Bravo.', 'Bravo, t\'as piqué un mur dans l\'œil.']));

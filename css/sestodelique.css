@@ -3,49 +3,62 @@
 :root {
   --nuit: #1b0736; --prune: #4a0f6b; --magenta: #e0267d; --feu: #f2501e; --creme: #fff3d6;
   --affiche: 'Oi', 'Titan One', 'Arial Black', sans-serif;
+  /* --d : la dose. 0, le frigo ordinaire ; 1, plus rien de solide. Posée par le curseur de réalité (js/sestodelique.js) */
+  --d: 0; --dp: calc(var(--d) * 100%);
+  /* le texte et ses îles d'encre : en douceur quand le frigo est foncé, d'un coup sec quand il est pâle (le texte passe de foncé à crème) */
+  --lit: clamp(0%, calc(var(--d) * 600%), 100%);
   /* contour d'encre pour le texte posé directement sur le fond */
-  --cerne: 3px 0 0 var(--nuit), -3px 0 0 var(--nuit), 0 3px 0 var(--nuit), 0 -3px 0 var(--nuit),
-    2px 2px 0 var(--nuit), -2px 2px 0 var(--nuit), 2px -2px 0 var(--nuit), -2px -2px 0 var(--nuit),
-    0 0 7px var(--nuit), 0 0 7px var(--nuit);
+  --cerne: 3px 0 0 var(--c-trait), -3px 0 0 var(--c-trait), 0 3px 0 var(--c-trait), 0 -3px 0 var(--c-trait),
+    2px 2px 0 var(--c-trait), -2px 2px 0 var(--c-trait), 2px -2px 0 var(--c-trait), -2px -2px 0 var(--c-trait),
+    0 0 7px var(--c-trait), 0 0 7px var(--c-trait);
+  /* les couleurs qui passent d'un monde à l'autre (vieux navigateur : celles du trip, tout le temps) */
+  --c-trait: var(--nuit); --c-texte: var(--creme); --c-haut: var(--nuit); --c-bandeau: var(--prune); --c-pilule: var(--prune); --c-badge: var(--nuit);
+  --c-reserve: var(--nuit); --c-pointille: var(--orange); --c-pied: var(--nuit); --c-manque: #2b0c4c; --c-titre: var(--jaune);
 }
+@supports (color: color-mix(in oklab, red, blue 50%)) {
+  :root {
+    --c-trait: color-mix(in srgb, #1b073600, var(--nuit) var(--lit));
+    --c-texte: color-mix(in oklab, var(--sur-email), var(--creme) var(--lit));
+    --c-haut: color-mix(in oklab, var(--email-haut), var(--nuit) var(--dp));
+    --c-bandeau: color-mix(in oklab, var(--rouge), var(--prune) var(--dp));
+    --c-pilule: color-mix(in oklab, var(--pilule), var(--prune) var(--lit));
+    --c-badge: color-mix(in oklab, #06252b, var(--nuit) var(--dp));
+    --c-reserve: color-mix(in oklab, #1b073600, var(--nuit) var(--lit));
+    --c-pointille: color-mix(in oklab, var(--pointille), var(--orange) var(--dp));
+    --c-pied: color-mix(in oklab, var(--email-pied), var(--nuit) var(--dp));
+    --c-manque: color-mix(in oklab, #0007, #2b0c4c var(--dp));
+    --c-titre: color-mix(in oklab, var(--sur-email), var(--jaune) var(--lit));
+  }
+}
+[data-theme="light"] { --lit: clamp(0%, calc((var(--d) - .125) * 99999%), 100%); }
 #fond { position: fixed; left: 0; top: 0; width: 100vw; height: 100lvh; z-index: -2; pointer-events: none; }
-[data-sesto="calme"] #fond { display: none; }
-.sans-gl[data-sesto="delique"] {
-  background: repeating-radial-gradient(ellipse at 30% 20%, #0d7282 0 26px, #45b8cb 26px 52px, #ffd447 52px 78px, #f6a329 78px 104px, #f2501e 104px 130px, #e0267d 130px 156px, #4a0f6b 156px 182px, #1b0736 182px 208px) fixed;
+.reel #fond { display: none; }
+/* pas de carte graphique : des anneaux immobiles, qui apparaissent pareil avec le curseur */
+.sans-gl::before {
+  content: ""; position: fixed; inset: 0; z-index: -2; opacity: var(--d);
+  background: repeating-radial-gradient(ellipse at 30% 20%, #0d7282 0 26px, #45b8cb 26px 52px, #ffd447 52px 78px, #f6a329 78px 104px, #f2501e 104px 130px, #e0267d 130px 156px, #4a0f6b 156px 182px, #1b0736 182px 208px);
 }
 
 /* ── Le frigo ── */
-[data-sesto="delique"] { --sur-email: var(--creme); color-scheme: dark; }
-[data-sesto="delique"] #flotteurs { display: none; }
-[data-sesto="delique"] .congelo {
-  background: var(--nuit); border-bottom: 0;
-  box-shadow: 0 5px 0 var(--magenta), 0 10px 0 var(--feu), 0 15px 0 var(--orange), 0 20px 0 var(--jaune);
-}
-[data-sesto="delique"] .nouvelles { background: var(--prune); padding-top: 20px; }
-[data-sesto="delique"] :is(.correct, .moment h2, .grand-titre, .sesto h3, .ss-tete p, .ss-titre, #tropheesCompte) { width: fit-content; text-shadow: var(--cerne); }
-[data-sesto="delique"] .moment h2 { margin-inline: auto; }
-[data-sesto="delique"] .grand-titre { font: 400 clamp(2.3rem, 6.4vw, 4.6rem)/1.05 var(--affiche); color: var(--jaune); text-shadow: none; }
-[data-sesto="delique"] .filtres { width: fit-content; max-width: 100%; }
-[data-sesto="delique"] .filtres button { background: var(--prune); color: var(--creme); }
-[data-sesto="delique"] .filtres [aria-pressed="true"] { color: #2b1a00; }
-[data-sesto="delique"] .compteur { background: var(--nuit); }
-[data-sesto="delique"] .reserve { background: var(--nuit); border: 5px dashed var(--orange); color: var(--creme); }
-[data-sesto="delique"] .photo { animation: respire 7s ease-in-out infinite; animation-delay: var(--souffle, 0s); }
-[data-sesto="delique"] .photo:hover { animation: wobble .6s ease-in-out; }
-[data-sesto="delique"] footer { background: var(--nuit); color: var(--creme); }
+[data-sesto="delique"] { color-scheme: dark; }
+#flotteurs { opacity: clamp(0, calc(1 - var(--d) * 2.6), 1); }
+:is(.correct, .moment h2, .grand-titre, .sesto > h3, .ss-tete p, .ss-titre, #tropheesCompte) { width: fit-content; max-width: 100%; }
+:is(.correct, .ss-tete p, .ss-titre, #tropheesCompte) { text-shadow: var(--cerne); }
+/* le grand titre : chaque lettre change de police à son tour ; la place des deux lignes est réservée pour que rien saute */
+.grand-titre { display: flex; align-items: flex-end; line-height: 1.06; color: var(--c-titre); }
+.grand-titre .folle { margin-left: .06em; font: 400 .6em/1 var(--affiche); }
+.filtres { width: fit-content; max-width: 100%; }
+.photo { animation: respire 7s ease-in-out infinite; animation-delay: var(--souffle, 0s); }
+.reel .photo { animation: none; }
+.photo:hover, .reel .photo:hover { animation: wobble .6s ease-in-out; }
+/* tout au fond du baril, les photos passent à l'encre elles aussi */
+.photo .encree { position: absolute; left: 10px; top: 10px; width: calc(100% - 20px); opacity: var(--fondu, 0); pointer-events: none; }
 
-/* ── Le sous-sol, sous une lumière noire ── */
-[data-sesto="delique"] .soussol { background: none; border-top: 0; margin-top: 7rem; color: var(--creme); }
-[data-sesto="delique"] .ss-dedans { padding-top: 11rem; }
-[data-sesto="delique"] .ss-tete h2 { width: fit-content; }
-[data-sesto="delique"] .trophees li { background: #2b0c4c; }
-[data-sesto="delique"] .trophees li.oui { background: var(--jaune); }
-
-@keyframes respire { 50% { scale: 1.022; } }
+@keyframes respire { 50% { scale: calc(1 + .022 * var(--d)); } }
 
 /* ── Connexion à la réalité ── */
 .congelo { display: grid; grid-template-columns: 1fr auto 1fr; gap: .5rem; }
-.congelo > :last-child { justify-self: end; }
+#cartBtn { justify-self: end; }
 .cote { display: flex; align-items: center; gap: .8rem; min-width: 0; }
 .realite {
   display: flex; align-items: center; gap: .6rem; height: 48px; padding: 0 1rem; border-radius: 24px;
@@ -54,12 +67,30 @@
 .realite svg { width: 26px; height: 20px; fill: var(--jaune); flex: none; }
 .realite:hover { background: rgb(255 255 255 / .2); }
 
+/* Le curseur de réalité : le joint du congélateur, qui vire en arc-en-ciel du côté où on perd la carte */
+.curseur { position: absolute; left: 0; right: 0; top: 100%; height: 20px; background: linear-gradient(#072a31 0 7px, #0f4b57 7px 10px, #072a31 10px); --la: calc(32px + var(--r, 1) * (100% - 64px)); }
+.curseur::before { content: ""; position: absolute; inset: 0; background: linear-gradient(var(--magenta) 0 5px, var(--feu) 5px 10px, var(--orange) 10px 15px, var(--jaune) 15px); clip-path: inset(0 0 0 calc(var(--r, 1) * 100%)); }
+.curseur input { position: absolute; inset: -8px 0 auto; z-index: 2; width: 100%; height: 40px; margin: 0; opacity: 0; cursor: grab; appearance: none; -webkit-appearance: none; touch-action: pan-y; }
+.curseur input:active { cursor: grabbing; }
+.curseur input::-webkit-slider-thumb { -webkit-appearance: none; width: 64px; height: 40px; }
+.curseur input::-moz-range-thumb { width: 64px; height: 40px; border: 0; }
+.curseur-oeil { position: absolute; left: var(--la); top: 50%; width: 64px; height: 48px; translate: -50% -50%; overflow: visible; stroke: var(--nuit); stroke-width: 5; stroke-linejoin: round; stroke-linecap: round; transition: scale .2s; }
+.curseur-oeil g { transform: scaleY(calc(.1 + .9 * var(--d))); }
+.curseur-oeil g path { fill: var(--creme); vector-effect: non-scaling-stroke; }
+.curseur-oeil circle { stroke: none; }
+.curseur-oeil .cils { fill: none; opacity: calc(1 - var(--d) * 2.5); stroke: var(--creme); }
+.curseur input:hover ~ .curseur-oeil { scale: 1.12; }
+.curseur input:active ~ .curseur-oeil { scale: 1.25; }
+.curseur input:focus-visible ~ .curseur-oeil { outline: 3px solid var(--orange); outline-offset: 4px; border-radius: 24px; }
+.curseur-bulle { position: absolute; left: clamp(150px, var(--la), calc(100% - 150px)); top: 44px; translate: -50% 0; width: max-content; max-width: 280px; padding: .45rem 1rem; border-radius: 18px; background: var(--creme); color: var(--nuit); font-weight: 700; line-height: 1.3; text-align: center; pointer-events: none; visibility: hidden; }
+.curseur input:is(:active, :focus-visible) ~ .curseur-bulle { visibility: visible; }
+
 /* ── La dimension ── */
 .dimension { position: relative; color: var(--creme); background: var(--nuit); overflow-x: clip; }
-[data-sesto="delique"] .dimension { background: none; margin-top: 4rem; }
-.dim-dedans { max-width: 1180px; margin: 0 auto; padding: 8rem clamp(1rem, 4vw, 2rem) 8rem; }
-.dim-tete { display: flex; flex-direction: column; align-items: center; gap: 2.4rem; text-align: center; margin-bottom: 7rem; }
-#mot { width: min(100%, 1040px); aspect-ratio: 1000 / 560; }
+html:not(.reel, .sans-gl) :is(.soussol, .dimension) { background: none; border-color: #0000; }
+.dim-dedans { padding-block: 8rem; }
+.dim-tete { display: flex; flex-direction: column; gap: 2.4rem; }
+#mot { aspect-ratio: 1000 / 560; }
 #mot svg { display: block; width: 100%; height: 100%; overflow: visible; fill: var(--jaune); }
 #mot path + path { fill: var(--orange); }
 .dim-tete p { padding: .5rem 1.2rem; font: 700 1.9rem/1.2 var(--main); text-wrap: balance; }

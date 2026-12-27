@@ -52,7 +52,7 @@ void main() {
   float m = min(uTaille.x, uTaille.y);
   vec2 p = (2. * gl_FragCoord.xy - uTaille) / m;
   PX = 2. / m;
-  // la porte suivante s'ouvre comme une bulle molle par-dessus l'ancienne
+  // la porte suivante s'ouvre comme une bulle molle par-dessus l'ancienne, bordée de foncé : un anneau pâle ferait un éclair de plus au passage
   float b = -9.;
   if (uOuv < 1.) {
     float a = atan(p.y, p.x), R = uOuv * uOuv * (length(uTaille) / m * 1.16 + .3);
@@ -60,7 +60,7 @@ void main() {
     if (b > 0.) discard;
   }
   vec3 c = scene(p);
-  c = poser(c, NUIT, -.11 - b, PX); c = poser(c, JAUNE, -.095 - b, PX); c = poser(c, NUIT, -.015 - b, PX);
+  c = poser(c, NUIT, -.11 - b, PX); c = poser(c, PRUNE, -.09 - b, PX); c = poser(c, NUIT, -.02 - b, PX);
   sortie = vec4(c, 1.);
 }
 `;
@@ -133,13 +133,14 @@ vec3 scene(vec2 p) {
   float u = (fract(w / 4.6) - .5) * 4.6;
   int id = int(floor(w / 4.6)) * 2 + (o.x > 0. ? 1 : 0);
   vec2 q = vec2(o.x > 0. ? -u : u, o.y - .04);
-  // de proche, les quatre encres ont la même clarté : ça vibre au lieu de clignoter quand on passe à côté
+  // de proche, le cadre et les quatre encres ont la même clarté : ça vibre au lieu de clignoter quand on passe à côté
+  float recul = smoothstep(1.7, 2.7, z); vec3 trait = mix(SARCELLE, NUIT, recul);
   vec2 cl = clarte(vec2(q.x, -q.y) / 1.5 + .5, id * 5 + 60, vec2(max(fw, ez), ez) / 1.5);
-  vec3 portrait = mix(encrer(cl, SARCELLE, MAGENTA, FEU, vec3(.85, .42, .02)), encrer(cl, id), smoothstep(1.7, 2.7, z));
+  vec3 portrait = mix(encrer(cl, SARCELLE, MAGENTA, FEU, vec3(.85, .42, .02)), encrer(cl, id), recul);
   float cadre = max(abs(q.x), abs(q.y)) - .74;
-  vec3 mu = poser(col, NUIT, cadre - .15, max(fw, ez));
-  mu = poser(mu, JAUNE, cadre - .1, max(fw, ez));
-  mu = poser(mu, NUIT, cadre - .03, max(fw, ez));
+  vec3 mu = poser(col, trait, cadre - .15, max(fw, ez));
+  mu = poser(mu, mix(MAGENTA, JAUNE, recul), cadre - .1, max(fw, ez));
+  mu = poser(mu, trait, cadre - .03, max(fw, ez));
   mu = poser(mu, portrait, cadre, max(fw, ez));
   // la route
   vec3 ro = mix(NUIT, vec3(.17, .05, .30), smoothstep(-.1 - fw, .1 + fw, sin(w * 1.1 + 2. * sin(o.x * 2.2 + uT * .3))));
@@ -249,11 +250,12 @@ vec3 mout(int k) {
   return k == 0 ? vec3(.851, .635, .106) : k == 1 ? JAUNE : k == 2 ? CREME : k == 3 ? JAUNE : k == 4 ? ORANGE : k == 5 ? FEU : k == 6 ? vec3(.478, .231, .055) : ORANGE;
 }
 vec3 scene(vec2 p) {
-  float t = uT * .055 + .9, s = 1.18 + .16 * sin(uT * .09);
+  // tout doux : au centre, chaque petit mouvement est multiplié par les répétitions, pis ça clignote vite
+  float t = uT * .034 + .9, s = 1.18 + .16 * sin(uT * .09);
   vec2 z = rot(uT * .035) * (p - uSouris * .08) * s;
   // le long de la cardioïde, un peu en dehors : c'est là que ça frise
   vec2 c = 1.035 * vec2(.5 * cos(t) - .25 * cos(2. * t), .5 * sin(t) - .25 * sin(2. * t));
-  vec2 piege = .34 * vec2(cos(uT * .1), sin(uT * .13)), dz = vec2(1., 0.);
+  vec2 piege = .34 * vec2(cos(uT * .06), sin(uT * .078)), dz = vec2(1., 0.);
   float n = 0., ech = 1.; bool pris = false; vec2 pq = vec2(0.); int gen = 0; float pe = 1.;
   for (int i = 0; i < 90; i++) {
     vec2 q = (z - piege) / .36;
@@ -371,7 +373,7 @@ vec3 scene(vec2 p) {
 
 const PORTES = [
   { nom: 'Le kaléidosesto', glsl: KALEIDOSESTO, niveaux: { bourdon: 1, sitar: .5, choeur: .35, betises: 1 },
-    mantras: ['Respire par les genoux.', `Y'a pas juste toi là-dedans. Vous êtes ${PHOTOS.length}.`, 'Le plafond a toujours été là.', 'Deviens la chaise.'] },
+    get mantras() { return ['Respire par les genoux.', `Y'a pas juste toi là-dedans. Vous êtes ${PHOTOS.length}.`, 'Le plafond a toujours été là.', 'Deviens la chaise.']; } },
   { nom: 'Le tunnel Louis-Hippolyte-La Fontaine', glsl: TUNNEL, niveaux: { bourdon: .8, rythme: 1, basse: .9, sitar: .3, betises: 1 },
     mantras: ["Une seule voie ouverte. C'est la tienne.", 'Réouverture prévue : hier.', 'Au bout du tunnel, y\'a un autre tunnel.', 'As-tu barré la porte ?'] },
   { nom: 'La lampe à lave', glsl: LAVE, niveaux: { bourdon: .6, rythme: .6, basse: 1, choeur: .8, betises: 1 },
@@ -393,18 +395,21 @@ const Trip = (() => {
   const souris = { x: 0, y: 0, vx: 0, vy: 0 };
 
   // Les photos, réduites et égalisées, empilées dans une seule texture
+  let nbFaces = 1;
   async function chargerFaces() {
     const T = 320, c = new OffscreenCanvas(T, T), x = c.getContext('2d', { willReadFrequently: true });
     texture = gl.createTexture();
     gl.bindTexture(gl.TEXTURE_2D_ARRAY, texture);
-    gl.texStorage3D(gl.TEXTURE_2D_ARRAY, 6, gl.RGBA8, T, T, PHOTOS.length);
-    for (let n = 0; n < PHOTOS.length; n++) {
+    const faces = PHOTOS.slice(-200);     // une carte graphique garantit 256 étages
+    nbFaces = faces.length;
+    gl.texStorage3D(gl.TEXTURE_2D_ARRAY, 6, gl.RGBA8, T, T, nbFaces);
+    for (let n = 0; n < nbFaces; n++) {
       let im;
       x.filter = 'blur(1.2px)';
       x.fillStyle = '#777'; x.fillRect(0, 0, T, T);
       try {
         const img = new Image();
-        img.src = PHOTOS[n].src;
+        img.src = faces[n].src;
         await img.decode();
         const s = Math.min(img.naturalWidth, img.naturalHeight);
         x.drawImage(img, (img.naturalWidth - s) / 2, (img.naturalHeight - s) * .25, s, s, 0, 0, T, T);
@@ -462,7 +467,7 @@ const Trip = (() => {
     gl.uniform1f(p.u.uAge, a);
     gl.uniform1f(p.u.uOuv, ouv);
     gl.uniform1f(p.u.uParle, parle);
-    gl.uniform1i(p.u.uNb, PHOTOS.length);
+    gl.uniform1i(p.u.uNb, nbFaces);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
   }
   function image(t) {
@@ -513,7 +518,7 @@ const Trip = (() => {
     $('tripPas').textContent = `Porte ${n + 1} sur ${PORTES.length} : ${PORTES[n].nom}`;
     $('tripSuite').textContent = n === derniere ? "Recevoir l'illumination" : 'Porte suivante';
     $('tripSuite').hidden = n === derniere;
-    if (sonOuvert) { Toune.niveaux(PORTES[n].niveaux, 2.5); Toune.preparer().metro(audio.currentTime + .05); }
+    if (sonOuvert) { Toune.niveaux(PORTES[n].niveaux, 2.5); Toune.metro(); }
   }
   function majTripSon() {
     $('tripSon').textContent = sonOuvert ? 'Couper le son' : 'Mettre le son';
@@ -536,6 +541,7 @@ const Trip = (() => {
     $('tripBillet').hidden = false; $('tripScene').hidden = true;
     d.classList.remove('parti');
     d.showModal();
+    Toune.echauffer();
     $('tripTitre').focus();
     history.replaceState(null, '', '#trip');
     $('tripPartir').disabled = true;
@@ -549,7 +555,7 @@ const Trip = (() => {
     window.speechSynthesis?.cancel();
     avaitToune && sonOuvert ? Toune.niveaux(Toune.PLEIN) : Toune.arreter();
     history.replaceState(null, '', location.pathname + location.search);
-    if (delique()) Fond.partir();
+    Fond.partir();
   });
   $('tripBtn').addEventListener('click', ouvrir);
   $('tripPartir').addEventListener('click', embarquer);

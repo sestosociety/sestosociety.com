@@ -8,15 +8,15 @@
   clip-path: polygon(0 0, 100% 0, 95% 30%, 95% 72%, 100% 78%, 100% 100%, 0 100%, 0 78%, 5% 72%, 5% 30%);
 }
 .borne b { display: grid; place-items: center; min-height: 4.2rem; padding: .3rem .6rem; font: 400 1.25rem/1.1 var(--lettres); text-shadow: 0 2px 0 #0007; }
-.borne i { position: relative; display: grid; place-items: center; height: 118px; margin: 0 14px; overflow: hidden; background: #071317; border: 5px solid #0006; font: normal 3.4rem/1 sans-serif; }
+.borne i { position: relative; display: grid; place-items: center; height: 118px; margin: 0 14px; overflow: hidden; background: #071317; border: 6px solid var(--c-reserve); font: normal 3.1rem/1 sans-serif; }
 .borne i span { position: relative; }
 .borne em { display: block; padding: 1rem .6rem 0; line-height: 1.3; font-style: normal; font-weight: 700; }
 .borne:hover i span { animation: wobble .6s; }
-/* l'écran de chaque borne, dans les encres du jeu */
-[data-sesto="delique"] .borne i { border: 6px solid var(--nuit); border-radius: 22px 30px 20px 26px / 30px 20px 28px 22px; }
-[data-sesto="delique"] .borne i::before { content: ""; position: absolute; inset: -70%; background: var(--motif); }
-[data-sesto="delique"] .borne:is(:hover, :focus-visible) i::before { animation: tourne 14s linear infinite; }
-[data-sesto="delique"] .borne i span { display: grid; place-items: center; width: 84px; height: 84px; background: var(--nuit); border-radius: 48% 52% 45% 55% / 54% 46% 56% 44%; font-size: 3rem; }
+/* l'écran de chaque borne : éteint dans le réel, dans les encres du jeu quand ça décroche */
+.borne i { --a: calc(var(--d) * 26px); --z: calc(var(--d) * 20px); border-radius: var(--z) var(--a) var(--z) var(--a) / var(--a) var(--z) var(--a) var(--z); }
+.borne i::before { content: ""; position: absolute; inset: -70%; background: var(--motif); opacity: var(--d); }
+.borne:is(:hover, :focus-visible) i::before { animation: tourne 14s linear infinite; }
+.borne i span { display: grid; place-items: center; width: 84px; height: 84px; background: var(--c-reserve); border-radius: 48% 52% 45% 55% / 54% 46% 56% 44%; }
 .motif-0 { --motif: repeating-radial-gradient(circle, var(--e1) 0 11px, var(--e2) 11px 22px, var(--e3) 22px 33px); }
 .motif-1 { --motif: repeating-conic-gradient(var(--e1) 0 12deg, var(--e2) 12deg 24deg, var(--e3) 24deg 36deg); }
 .motif-2 { --motif: repeating-radial-gradient(ellipse 60% 100% at 50% 80%, var(--e1) 0 7%, var(--e2) 7% 14%, var(--e3) 14% 21%); }
@@ -153,7 +153,7 @@
 @media (max-width: 560px) {
   .arcade { grid-template-columns: 1fr 1fr; gap: 1rem .6rem; }
   .borne { padding-inline: 6px; } .borne b { font-size: 1.02rem; } .borne i { height: 92px; font-size: 2.8rem; } .borne em { font-size: .92rem; }
-  [data-sesto="delique"] .borne i span { width: 66px; height: 66px; font-size: 2.3rem; }
+  .borne i { font-size: 2.5rem; } .borne i span { width: 66px; height: 66px; }
   [data-sesto="delique"] #jeuTitre { max-width: calc(100% - 7.4rem); margin-right: auto; text-align: left; }
   [data-sesto="delique"] #jeuRegle { font-size: .98rem; line-height: 1.4; }
   .yeux { gap: 1.1rem .7rem; } .globe::before, .globe::after { inset: 5px 8px; } .iris { border-width: 4px; }

@@ -21,10 +21,16 @@ async function facesDeRouleau(p) {
   for (let k = 0; k < 10; k++) { x.globalAlpha = 1 / (k + 1); for (const d of [0, T]) x.drawImage(net, 0, k * 10 - d); }
   return Promise.all([net, file].map(enAdresse));
 }
-document.addEventListener('DOMContentLoaded', () => new IntersectionObserver(async (e, o) => {
-  if (!e[0].isIntersecting) return;
-  o.disconnect();
-  try { for (const [i, p] of PHOTOS.entries()) { facesEncrees.set(p.id, await enAdresse(await encrerFace(p, TIRAGES[i % TIRAGES.length].face))); await pause(0); } } catch {}   // ouvert du disque dur : on garde les vraies photos
+async function encrerFaces() {             // rappelée quand un sesto neuf arrive
+  for (const p of [...PHOTOS]) {
+    if (facesEncrees.has(p.id)) continue;
+    facesEncrees.set(p.id, null);
+    try { facesEncrees.set(p.id, await enAdresse(await encrerFace(p, TIRAGES[facesEncrees.size % TIRAGES.length].face))); } catch {}   // ouvert du disque dur : on garde les vraies photos
+    await pause(0);
+  }
+}
+document.addEventListener('DOMContentLoaded', () => new IntersectionObserver((e, o) => {
+  if (e[0].isIntersecting) { o.disconnect(); encrerFaces(); }
 }, { rootMargin: '900px' }).observe($('arcade')));
 const source = p => (delique() && facesEncrees.get(p.id)) || p.src;
 const visage = p => `<img src="${source(p)}" alt="${p.sesto.nom}" draggable="false">`;
@@ -503,13 +509,14 @@ function ouvrirJeu(j) {
   $('jeuRegle').textContent = j.regle;
   $('jeu').showModal();
   $('jeu').scrollTop = 0;
-  Fond.loger($('jeu'), j);
+  if (delique()) Fond.loger($('jeu'), j);
   majJeuSon();
   touneJeu();
   $('jeuTitre').focus();
   menage = j.jouer($('jeuZone'));
 }
-$('jeu').addEventListener('close', finirJeu);
+// l'avis de fermeture arrive un peu en retard : si un autre jeu est déjà ouvert, on y touche pas
+$('jeu').addEventListener('close', () => { if (!$('jeu').open) finirJeu(); });
 $('jeuSon').addEventListener('click', () => { changerSon(); majJeuSon(); touneJeu(); });
 // Les yeux qui suivent la souris
 $('jeu').addEventListener('pointermove', e => {

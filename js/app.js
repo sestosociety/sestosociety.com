@@ -18,6 +18,40 @@ const PHOTOS = SESTOS.flatMap(s => s.photos.map((p, i) => ({
   ...p, id: `${s.id}-${i + 1}`, sesto: s, src: 'images/' + p.fichier, nomComplet: `${s.nom} :: ${s.titre}`,
 })));
 const parId = id => PHOTOS.find(p => p.id === id);
+const portrait = s => PHOTOS.find(p => p.sesto === s).src;
+
+// ── Les fiches faites par la machine à sestos (js/machine.js) ──
+// Celles de tout le monde sont dans js/ajouts.js, les tiennes dans la mémoire du navigateur.
+// Leur texte finit dans du HTML : on garde juste ce qui peut être rien d'autre que du texte.
+const texteSur = (t, max) => String(t ?? '').replace(/"/g, "'").replace(/&/g, ' et ').replace(/[<>`\\\u0000-\u001f]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, max);
+function verifierFiche(f) {
+  if (!f || !/^f-[a-z0-9]{6,24}$/.test(f.id) || !/^[a-z0-9][a-z0-9-]{0,39}$/.test(f.sesto)
+    || !/^(images\/ajouts\/[a-z0-9-]+\.(webp|jpg)|data:image\/(webp|jpeg);base64,[\w+/]+=*)$/.test(f.image)) return null;
+  const tete = Array.isArray(f.tete) && f.tete.length === 4 && f.tete.every(v => v > 0 && v < 1) ? f.tete : [.5, .42, .27, .35];
+  return { id: f.id, sesto: f.sesto, nom: texteSur(f.nom, 40) || 'Jean-Personne', titre: texteSur(f.titre, 40) || 'Sesto sans Grade',
+    legende: texteSur(f.legende, 60), desc: texteSur(f.desc, 600), image: f.image, tete, date: texteSur(f.date, 10), publiee: +f.publiee || 0 };
+}
+function adresseDe(image) {                // en blob : sinon chaque <img> traîne 150 Ko de lettres
+  if (!image.startsWith('data:')) return image;
+  const [type, corps] = image.slice(5).split(';base64,'), s = atob(corps), o = new Uint8Array(s.length);
+  for (let i = 0; i < s.length; i++) o[i] = s.charCodeAt(i);
+  return URL.createObjectURL(new Blob([o], { type }));
+}
+function inscrire(brute) {
+  const f = verifierFiche(brute);
+  if (!f || parId(f.id)) return null;
+  let s = SESTOS.find(x => x.id === f.sesto);
+  if (!s) SESTOS.push(s = { id: f.sesto, nom: f.nom, titre: f.titre, neuf: true });
+  const p = { id: f.id, sesto: s, src: adresseDe(f.image), legende: f.legende, desc: f.desc, nomComplet: `${s.nom} :: ${s.titre}`, fiche: f };
+  const derniere = PHOTOS.findLastIndex(q => q.sesto === s);       // les photos d'un même sesto restent ensemble
+  PHOTOS.splice(derniere < 0 ? PHOTOS.length : derniere + 1, 0, p);
+  return p;
+}
+// « frigoFiches », pas « sesto… » : le bouton « Tout remettre à zéro » a pas le droit d'y toucher
+let mesFiches = memoire.lire('frigoFiches', []);
+if (!Array.isArray(mesFiches)) mesFiches = [];
+const decroches = new Set(memoire.lire('frigoDecroches', []));       // enlevées tantôt, mais le site en ligne le sait peut-être pas encore
+for (const f of [...(window.AJOUTS || []), ...mesFiches]) { try { if (!decroches.has(f.id)) inscrire(f); } catch {} }
 
 // ── Confettis ────────────────────────────────────────────────
 // Le canevas est un popover pour passer par-dessus les fenêtres ouvertes.
@@ -55,7 +89,7 @@ function toast(texte) {
   const t = $('toast');
   // Dans la fenêtre ouverte s'il y en a une, sinon il serait caché derrière
   (document.querySelector('dialog[open]') || document.body).append(t);
-  t.textContent = texte;
+  t.textContent = texte.replace(/« /g, '«\u00a0').replace(/ (?=[»?!:;])/g, '\u00a0');   // pas de guillemet tout seul en bout de ligne
   t.classList.add('on');
   clearTimeout(minuterieToast);
   minuterieToast = setTimeout(() => t.classList.remove('on'), 3200);
@@ -71,7 +105,8 @@ function toast(texte) {
     l.className = 'lettre';
     l.textContent = car;
     l.style.setProperty('--c', COULEURS[(m * 2 + i) % COULEURS.length]);
-    l.style.setProperty('--r', [-7, 5, -3, 8, -5][(m + i) % 5] + 'deg');
+    l.style.setProperty('--r', [-13, 8, -5, 15, -9, 5, 11][(m * 3 + i) % 7] + 'deg');
+    l.style.setProperty('--h', [0, .07, -.06, .1, -.03][(m + i * 2) % 5] + 'em');
     let x = 0, y = 0;
     l.addEventListener('pointerdown', e => { l.setPointerCapture(e.pointerId); e.preventDefault(); });
     l.addEventListener('pointermove', e => {
@@ -90,6 +125,7 @@ function cartePhoto(p, i, legende = p.legende) {
   const b = document.createElement('button');
   b.type = 'button';
   b.className = 'photo';
+  b.dataset.photo = p.id;
   b.style.setProperty('--r', [-1.8, 1.4, -0.9, 2][i % 4] + 'deg');
   b.style.setProperty('--aimant', AIMANTS[i % AIMANTS.length]);
   const img = new Image();
@@ -102,29 +138,68 @@ function cartePhoto(p, i, legende = p.legende) {
   b.addEventListener('click', () => ouvrirFiche(p));
   return b;
 }
-SESTOS.forEach(s => {
+// Un tas de photos par sesto, posé tout croche : la pose, le penchant pis la hauteur sont pigés à chaque visite
+const POSES = { 1: 'ab', 2: 'ab', 3: 'abcd' };
+const croche = (a, b) => (a + Math.random() * (b - a)) * (Math.random() < .5 ? -1 : 1);
+function deranger(bloc) {
+  const photos = bloc.querySelectorAll('.photo, .vide'), n = photos.length;
+  bloc.dataset.n = n;
+  bloc.dataset.pose = hasard([...POSES[Math.min(n, 3)]]);
+  bloc.style.setProperty('--dy', (Math.random() * 5.5).toFixed(2) + 'rem');
+  bloc.style.setProperty('--rt', croche(2, 6).toFixed(1) + 'deg');
+  photos.forEach((p, i) => { p.style.setProperty('--i', i); p.style.setProperty('--rang', Math.floor(i / 3)); p.style.setProperty('--r', croche(2, 8.5).toFixed(1) + 'deg'); });
+}
+function monterSesto(s) {
   const bloc = document.createElement('section');
   bloc.className = 'sesto';
   bloc.dataset.id = s.id;
-  bloc.dataset.n = s.photos.length;
-  bloc.style.cssText = `--n:${Math.min(s.photos.length, 3)}`;
   bloc.innerHTML = `<h3>${s.nom}<small>${s.titre}</small></h3><div class="rangee"></div>`;
   PHOTOS.forEach((p, i) => { if (p.sesto === s) bloc.lastChild.append(cartePhoto(p, i)); });
-  $('frigo').append(bloc);
-});
-$('frigo').insertAdjacentHTML('beforeend', `<div class="reserve"><h3>Place réservée : toi</h3>
+  deranger(bloc);
+  return bloc;
+}
+SESTOS.forEach(s => $('frigo').append(monterSesto(s)));
+$('frigo').insertAdjacentHTML('beforeend', `<section class="sesto manque"><h3>Y'en manque un<small>Ça se peut que ce soit toi</small></h3>
+  <div class="rangee"><button class="vide" type="button" data-machine><svg viewBox="0 0 400 300" aria-hidden="true"></svg><span>Ajoute une photo</span></button></div>
+  <div class="reserve"><h3>Place réservée : toi</h3>
   <p>Tu pensais t'en sauver ? Il reste de la place sur le frigo.</p>
-  <button class="btn" data-quiz type="button">Découvrir mon Sesto intérieur</button></div>`);
+  <button class="btn" data-quiz type="button">Découvrir mon Sesto intérieur</button></div></section>`);
+deranger(document.querySelector('.manque'));
+
+// Clac, sur le frigo : la photo se pose là où elle est rendue. Surtout pas la faire traverser l'écran :
+// dix-neuf photos qui volent avec leurs anneaux de couleur, ça faisait clignoter la page au complet.
+function claquer(photo, attente = 0) {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  photo.animate([{ scale: 1.3, rotate: croche(14, 32) + 'deg' }, { scale: .97, offset: .75 }, { scale: 1 }], { duration: 380, delay: attente, fill: 'backwards', easing: 'ease-in' });
+}
+// Brasser le frigo : tout le monde change de place, d'un coup sec
+function brasserFrigo() {
+  const frigo = $('frigo'), blocs = [...frigo.children];
+  for (let i = blocs.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [blocs[i], blocs[j]] = [blocs[j], blocs[i]]; }
+  frigo.append(...blocs);
+  frigo.querySelectorAll('.sesto').forEach(deranger);
+  frigo.querySelectorAll('.photo, .vide').forEach(p => claquer(p, Math.random() * 420));
+  $('brasserFrigo').disabled = true;                       // le temps que ça retombe
+  setTimeout(() => { $('brasserFrigo').disabled = false; }, 900);
+}
 
 function filtrer(id) {
+  $('frigo').classList.toggle('seul', id !== 'all');
   document.querySelectorAll('.sesto').forEach(b => { b.hidden = id !== 'all' && b.dataset.id !== id; });
-  document.querySelector('.reserve').hidden = id !== 'all';
   document.querySelectorAll('#filtres button').forEach(b => b.setAttribute('aria-pressed', b.dataset.id === id));
 }
-$('filtres').innerHTML = '<button type="button" data-id="all">Tous les Sestos</button>' + SESTOS.map(s =>
-  `<button type="button" data-id="${s.id}"><img src="images/${s.photos[0].fichier}" alt="">${s.titre}</button>`).join('');
 $('filtres').addEventListener('click', e => { const b = e.target.closest('button'); if (b) filtrer(b.dataset.id); });
-filtrer('all');
+$('brasserFrigo').addEventListener('click', brasserFrigo);
+// Les filtres et le bulletin de vote : un sesto, un bouton. Refaits quand un sesto arrive ou s'en va.
+function majListes() {
+  const choisi = document.querySelector('#filtres [aria-pressed="true"]')?.dataset.id, vote = document.querySelector('#candidats :checked')?.value;
+  $('filtres').innerHTML = '<button type="button" data-id="all">Tous les Sestos</button>' + SESTOS.map(s =>
+    `<button type="button" data-id="${s.id}"><img src="${portrait(s)}" alt="">${s.titre}</button>`).join('');
+  $('candidats').innerHTML = SESTOS.map(s =>
+    `<label><input type="radio" name="vote" value="${s.id}"${s.id === vote ? ' checked' : ''}><img src="${portrait(s)}" alt=""><span>${s.nom}</span></label>`).join('');
+  filtrer(SESTOS.some(s => s.id === choisi) ? choisi : 'all');
+}
+majListes();
 
 let duMoment;
 function nouveauMoment() {
@@ -171,6 +246,7 @@ function ouvrirFiche(p) {
   $('ficheReel').hidden = true;
   $('ficheNom').textContent = p.nomComplet;
   $('ficheDesc').textContent = p.desc;
+  window.Machine?.gerer(p);                // publier, décrocher : juste pour les fiches ajoutées
   $('produits').innerHTML = Object.entries(PRODUITS).map(([type, prix]) =>
     `<button type="button" data-type="${type}" aria-label="Ajouter ${type} au panier, ${argent(prix)}">${maquette(type, p.src)}<b>${type}</b><span>${argent(prix)}</span></button>`).join('');
   history.replaceState(null, '', '#' + p.id);
@@ -291,8 +367,9 @@ async function analyser(pointage, cette) {
     await pause(1100);
     if (cette !== partie) return;
   }
-  const max = Math.max(...Object.values(pointage));
-  const s = SESTOS.find(x => x.id === hasard(Object.keys(pointage).filter(id => pointage[id] === max)));
+  const max = Math.max(...Object.values(pointage)), gagnant = hasard(Object.keys(pointage).filter(id => pointage[id] === max));     // une seule pige, même à égalité
+  const neufs = SESTOS.filter(x => x.neuf);                  // les nouveaux ont pas de question à eux : ils pigent dans le tas
+  const s = Math.random() < neufs.length / SESTOS.length ? hasard(neufs) : SESTOS.find(x => x.id === gagnant);
   const p = hasard(PHOTOS.filter(x => x.sesto === s));
   $('quizContenu').innerHTML = `<div class="resultat"><img src="${p.src}" alt="${s.nom}"><div><h3>T'es un ${s.titre}!</h3>
     <p>Comme ${s.nom}. Compatibilité : ${90 + Math.floor(Math.random() * 40)}&nbsp;%. Toutes nos condoléances.</p></div></div>
@@ -352,8 +429,6 @@ $('diplomeDl').addEventListener('click', () => {
 });
 
 // ── Élection (truquée, évidemment) ───────────────────────────
-$('candidats').innerHTML = SESTOS.map(s =>
-  `<label><input type="radio" name="vote" value="${s.id}"><img src="images/${s.photos[0].fichier}" alt=""><span>${s.nom}</span></label>`).join('');
 $('election').addEventListener('submit', async e => {
   e.preventDefault();
   const choix = SESTOS.find(s => s.id === new FormData(e.target).get('vote'));

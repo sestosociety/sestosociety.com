@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="fr-CA" data-theme="dark" data-sesto="delique">
+<html lang="fr-CA" data-theme="dark" data-sesto="calme" class="reel">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -21,7 +21,9 @@
   <script>
     try {
       if (localStorage.getItem('sestoTheme') === 'light') document.documentElement.dataset.theme = 'light';
-      if (localStorage.getItem('sestoRealite') === '"calme"' || matchMedia('(prefers-contrast: more)').matches) document.documentElement.dataset.sesto = 'calme';
+      // le curseur de réalité, si quelqu'un l'a déjà bougé (même calcul que dans sestodelique.js)
+      var r = parseFloat(localStorage.getItem('sestoRealite'));
+      if (r < 100) { document.documentElement.classList.remove('reel'); document.documentElement.style.setProperty('--d', Math.min(1, (100 - r) / 84)); }
     } catch (e) {}
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -31,6 +33,9 @@
   <link rel="stylesheet" href="css/sous-sol.css">
   <link rel="stylesheet" href="css/sestodelique.css">
   <link rel="stylesheet" href="css/jeux.css">
+  <link rel="stylesheet" href="css/sestosol.css">
+  <link rel="stylesheet" href="css/croche.css">
+  <link rel="stylesheet" href="css/machine.css">
 </head>
 <body>
   <a class="skip" href="#pantheon">Aller direct aux Sestos</a>
@@ -39,50 +44,51 @@
   <header class="congelo">
     <div class="cote">
       <button class="rond" id="themeToggle" type="button" aria-label="Changer la lumière du frigo" title="Lumière du frigo">💡</button>
-      <button class="realite" id="realite" type="button" data-calme><svg viewBox="0 0 26 20" aria-hidden="true"><rect x="0" y="14" width="5" height="6"/><rect x="7" y="10" width="5" height="10"/><rect x="14" y="5" width="5" height="15"/><rect x="21" y="0" width="5" height="20"/></svg><span class="mot-realite">Réalité :</span><span>100 %</span></button>
+      <button class="realite" id="realite" type="button" data-calme><svg viewBox="0 0 26 20" aria-hidden="true"><rect x="0" y="14" width="5" height="6"/><rect x="7" y="10" width="5" height="10"/><rect x="14" y="5" width="5" height="15"/><rect x="21" y="0" width="5" height="20"/></svg><span class="mot-realite">Réalité&nbsp;:</span><span>100 %</span></button>
     </div>
     <button class="logo" id="logo" type="button" aria-label="Sesto Society"><img src="images/logo_sesto.png" width="382" height="138" alt=""></button>
     <button class="rond" id="cartBtn" type="button" aria-label="Voir le panier">🛒<span id="cartCount" hidden>0</span></button>
+    <div class="curseur">
+      <input id="curseur" type="range" min="0" max="100" value="100" aria-label="Curseur de réalité">
+      <svg class="curseur-oeil" viewBox="-32 -24 64 48" aria-hidden="true"><path class="cils" d="M-20 8-25 15M-7 11-9 19M7 11 9 19M20 8 25 15"/><g><path d="M-29 0Q0-31 29 0Q0 31-29 0Z"/><circle r="11.5" fill="#45b8cb"/><circle r="7.8" fill="#f6a329"/><circle r="4.6" fill="#1b0736"/><circle cx="-3.5" cy="-4" r="2" fill="#fff3d6"/></g></svg>
+      <p class="curseur-bulle" id="curseurBulle" aria-hidden="true"></p>
+    </div>
   </header>
 
   <div class="nouvelles" id="nouvelles"></div>
 
   <main>
     <section class="accueil">
-      <div>
-        <h1 class="aimants" id="aimants" aria-label="T'es juste un sesto"></h1>
-        <p class="correct">pis c'est correct !</p>
-        <p class="feuille intro">
-          Salut gang de Sestos (et futurs Sestos) ! Ce site, c'est un peu comme un party de famille qui dérape juste assez pour être drôle. Le mot 'sesto'? Une invention brillante (ou juste chanceuse?) d'un cousin pour traiter affectueusement quelqu'un de... disons... pas le pogo le plus dégelé de la boîte. C'est cette seconde où tu fais ou dis un truc tellement épais que ça en devient magnifique. Ici, on archive ces moments de gloire. Explorez la galerie ci-dessous, gracieuseté du 'MasterMind' Jean-Simon. Pis si tu te reconnais, ben... t'es juste un sesto, pis c'est correct !
-        </p>
-        <div class="sorties"><a class="btn descente" href="#soussol">Descendre au sous-sol (à tes risques)</a>
+      <h1 class="aimants" id="aimants" aria-label="T'es juste un sesto"></h1>
+      <p class="correct">pis c'est correct&nbsp;!</p>
+      <p class="feuille intro">
+        Salut gang de Sestos (et futurs Sestos)&nbsp;! Ce site, c'est un peu comme un party de famille qui dérape juste assez pour être drôle. Le mot 'sesto'? Une invention brillante (ou juste chanceuse?) d'un cousin pour traiter affectueusement quelqu'un de... disons... pas le pogo le plus dégelé de la boîte. C'est cette seconde où tu fais ou dis un truc tellement épais que ça en devient magnifique. Ici, on archive ces moments de gloire. Explorez la galerie ci-dessous, gracieuseté du 'MasterMind' Jean-Simon. Pis si tu te reconnais, ben... t'es juste un sesto, pis c'est correct&nbsp;!
+      </p>
+      <div class="sorties"><a class="btn descente" href="#soussol">Descendre au sous-sol (à tes risques)</a>
         <a class="btn descente" href="#trip">Prendre le Grand Trip</a></div>
-      </div>
       <div class="moment">
         <h2>Le Sesto du moment</h2>
         <div id="moment"></div>
-        <button class="btn" id="autreMoment" type="button">Un autre sesto !</button>
+        <button class="btn" id="autreMoment" type="button">Un autre sesto&nbsp;!</button>
       </div>
-    </section>
-
-    <section class="notes">
       <div class="postit">
         <h2>Générateur de phrases Sesto</h2>
         <p id="phrase" aria-live="polite"></p>
         <button class="btn" id="phraseBtn" type="button">Générer une phrase</button>
       </div>
       <div class="postit bleu">
-        <h2>Quel Sesto es-tu ?</h2>
-        <p>Six questions. Aucune bonne réponse. La science est formelle : t'en es un, reste à savoir lequel.</p>
+        <h2>Quel Sesto es-tu&nbsp;?</h2>
+        <p>Six questions. Aucune bonne réponse. La science est formelle&nbsp;: t'en es un, reste à savoir lequel.</p>
         <button class="btn" data-quiz type="button">Passer le test</button>
       </div>
     </section>
 
     <section id="pantheon">
-      <h2 class="grand-titre">Le Panthéon des Sestos</h2>
+      <h2 class="grand-titre" id="grandTitre">Le Panthéon des Sestos</h2>
       <div class="filtres" id="filtres" role="group" aria-label="Filtrer les Sestos"></div>
+      <div class="outils"><button class="btn" type="button" data-machine>Ajouter un sesto</button><button class="btn pale" type="button" id="brasserFrigo">Brasser le frigo</button></div>
       <div class="frigo" id="frigo"></div>
-      <noscript><p class="feuille">T'as désactivé JavaScript ? Ça, c'est sesto. Rallume-le pour voir la famille.</p></noscript>
+      <noscript><p class="feuille">T'as désactivé JavaScript&nbsp;? Ça, c'est sesto. Rallume-le pour voir la famille.</p></noscript>
     </section>
 
     <section class="feuille election" aria-labelledby="electionTitre">
@@ -185,13 +191,13 @@
           <h3>Le sestophone</h3>
           <canvas id="sestophone" tabindex="0" role="application" aria-label="Sestophone. Joue avec la souris, le doigt, ou les touches A S D F G H J K L."></canvas>
           <div class="b-pied"><button class="btn" id="touneBtn" type="button" aria-pressed="false">Partir la toune</button>
-            <p>Glisse ton doigt dessus. À droite ça monte, en bas ça chiale. <span class="clavier">Au clavier : A S D F G H J K L.</span></p></div>
+            <p>Glisse ton doigt dessus. À droite ça monte, en bas ça chiale. <span class="clavier">Au clavier&nbsp;: A S D F G H J K L.</span></p></div>
         </section>
 
         <section class="b b-heure forme">
           <svg id="horloge" viewBox="0 0 400 372" role="img" aria-label="Une horloge qui fond, mais qui donne l'heure juste"></svg>
           <p class="date-vraie" id="dateVraie"></p>
-          <p>Dans le calendrier sesto :</p>
+          <p>Dans le calendrier sesto&nbsp;:</p>
           <p class="date-sesto" id="dateSesto"></p>
         </section>
 
@@ -215,7 +221,7 @@
         </section>
 
         <section class="b b-parking forme" data-calme>
-          <h3>Peux-tu te parker icitte ?</h3>
+          <h3>Peux-tu te parker icitte&nbsp;?</h3>
           <div class="poteau" id="poteau"></div>
           <p id="parkingTexte" aria-live="polite"></p>
           <div class="actions" id="parkingChoix"></div>
@@ -249,6 +255,48 @@
           <p id="auraTexte" aria-live="polite">Trois secondes. Pas plus, ça chauffe.</p>
         </section>
       </div>
+      <a class="trappe forme ronde" href="#sestosol" data-calme><span>Y'a une trappe. Ouvre-la pas.</span></a>
+    </div>
+  </section>
+
+  <!-- Le sesto-sol : en dessous de toute, il reste juste un mot. data-vf : les sous-titres -->
+  <section class="sestosol" id="sestosol" aria-labelledby="solTitre" data-calme>
+    <div class="sol-dedans">
+      <h2 id="solTitre" aria-label="Le sesto-sol"><canvas id="pancartes" aria-hidden="true"></canvas></h2>
+      <div class="sol-intro forme">
+        <p data-vf="Bienvenue au sesto-sol. En dessous d'icitte, y'a pus rien. Il reste juste un mot, pis on en a même trop.">Sesto. Sesto sesto-sesto, sesto sesto sesto. Sesto sesto sesto&nbsp;? Sesto.</p>
+        <button class="btn" id="vf" type="button" aria-pressed="false" aria-label="Sous-titres en français">Sesto&nbsp;?</button>
+      </div>
+
+      <div class="sol-table">
+        <article class="dico forme" aria-label="Le dictionnaire du sesto-sol">
+          <h3>sesto <span>[sɛsto]</span> <em>s. s. et sest.</em></h3>
+          <ol>
+            <li data-vf="Personne épaisse, mais attachante. Voir les photos en haut.">Sesto.</li>
+            <li data-vf="Chercher son téléphone avec la lumière de son téléphone.">Sesto sesto sesto, sesto sesto sesto sesto.</li>
+            <li data-vf="(Fig.) Mardi.">(Sest.) Sesto.</li>
+          </ol>
+          <blockquote data-vf="« Un tiens vaut mieux que deux chaises de patio. » (Proverbe)">«&nbsp;Sesto sesto sesto, sesto sesto sesto sesto.&nbsp;» (Sesto)</blockquote>
+          <h4 data-vf="Conjugaison au présent. Le subjonctif est en réparation.">Sesto</h4>
+          <ul class="conjugue"><li>sesto</li><li>sestos</li><li>sesto</li><li>sestons</li><li>sestez</li><li>sestent</li></ul>
+        </article>
+
+        <section class="zapette forme" aria-labelledby="zapTitre">
+          <h3 id="zapTitre" aria-label="La zapette" data-vf="La zapette. Neuf pitons pareils. Bonne chance.">Sesto</h3>
+          <div id="zapette"></div>
+          <p id="zapTexte" role="status" data-vf="Pèse. Qu'est-ce qui pourrait arriver ?">Sesto.</p>
+        </section>
+      </div>
+    </div>
+
+    <div class="marais" id="marais">
+      <canvas id="maraisToile" role="img" aria-label="Des sestos en liberté. Ils marchent, mangent des pogos et se multiplient."></canvas>
+      <div class="marais-pitons">
+        <button class="btn forme" id="solPlus" type="button" aria-label="Faire un sesto de plus" data-vf="Un de plus">Sesto</button>
+        <button class="btn forme" id="solPluie" type="button" aria-label="Faire pleuvoir des pogos" data-vf="Pluie de pogos">Sesto</button>
+        <button class="btn forme" id="solChorale" type="button" aria-label="Partir la chorale" data-vf="Chorale">Sesto</button>
+      </div>
+      <button class="trou" id="trou" type="button" aria-label="Sortir par en arrière du frigo" data-vf="Sortie">Sesto</button>
     </div>
   </section>
 
@@ -270,6 +318,7 @@
     <div class="fiche-texte">
       <h2 id="ficheNom"></h2>
       <p id="ficheDesc"></p>
+      <div class="fiche-ajout" id="ficheAjout" hidden><p id="ficheOu" role="status"></p><button class="btn" id="fichePublier" type="button">Publier</button><button class="btn pale" id="ficheDecrocher" type="button">Décrocher</button></div>
       <h3>Porte-le fièrement</h3>
       <div class="produits" id="produits"></div>
       <div class="fiche-nav">
@@ -285,7 +334,7 @@
     <h2 id="panierTitre">Votre Panier Sesto</h2>
     <div id="panierContenu"></div>
     <div class="panier-pied">
-      <strong>Total : <span id="total"></span></strong>
+      <strong>Total&nbsp;: <span id="total"></span></strong>
       <button class="btn pale" id="vider" type="button">Vider le Panier</button>
       <button class="btn" id="commander" type="button">Passer la commande</button>
     </div>
@@ -293,7 +342,7 @@
 
   <dialog id="quiz" class="petit" aria-labelledby="quizTitre">
     <button class="fermer" type="button" data-fermer aria-label="Fermer">✕</button>
-    <h2 id="quizTitre" tabindex="-1">Quel Sesto es-tu ?</h2>
+    <h2 id="quizTitre" tabindex="-1">Quel Sesto es-tu&nbsp;?</h2>
     <div id="quizContenu"></div>
   </dialog>
 
@@ -304,9 +353,76 @@
     <div id="jeuZone" data-calme></div>
   </dialog>
 
+  <dialog id="machine" aria-labelledby="machineTitre" data-calme>
+    <button class="fermer" type="button" data-fermer aria-label="Fermer">✕</button>
+    <h2 id="machineTitre" tabindex="-1">La machine à sestos</h2>
+
+    <div class="m-faim" id="machineFaim">
+      <label class="gueule-boite" for="machineFichier"><svg id="gueule" viewBox="0 34 400 262" aria-hidden="true"></svg><canvas id="bouchee" width="300" height="300" hidden></canvas></label>
+      <p id="machineDit" role="status"></p>
+      <label class="btn">Choisir une photo<input type="file" id="machineFichier" accept="image/*" multiple></label>
+      <p class="m-truc m-souris">Tu peux aussi en garrocher une direct dans sa gueule, ou la coller avec Ctrl+V.</p>
+    </div>
+
+    <form class="m-form" id="machineForm" hidden>
+      <div class="m-photo">
+        <div class="polaroid" id="polaroid">
+          <div class="cadreur" id="cadreur">
+            <canvas id="cadreurToile" width="900" height="900" tabindex="0" role="application" aria-label="Ta photo. Les flèches la déplacent, plus et moins zooment."></canvas>
+            <div class="ovale" id="ovale" tabindex="0" role="application" aria-label="L'ovale à mettre sur la face. Les flèches le déplacent, plus et moins changent sa grosseur."><i class="trait"></i><i class="poignee"></i></div>
+          </div>
+          <input class="m-legende" id="mLegende" type="text" maxlength="48" autocomplete="off" aria-label="La légende, écrite sur la photo">
+        </div>
+        <label class="m-zoom" for="mZoom">Zoom <input id="mZoom" type="range" min="0" max="100" value="0" step="any"></label>
+        <p class="m-truc">Mets l'ovale sur la face pis le trait sur la bouche&nbsp;: ça va servir, dans le fond du fond. La légende s'écrit direct sur la photo.</p>
+      </div>
+      <div class="m-champs">
+        <label for="mQui">Qui c'est&nbsp;?</label>
+        <select id="mQui"></select>
+        <div id="mNeuf">
+          <label for="mNom">Son prénom (le «&nbsp;Jean-&nbsp;» est fourni)</label>
+          <input id="mNom" type="text" maxlength="24" autocomplete="off" placeholder="Guylaine">
+          <label for="mTitre">Son grade</label>
+          <input id="mTitre" type="text" maxlength="32" autocomplete="off">
+        </div>
+        <label for="mDesc">Son histoire</label>
+        <textarea id="mDesc" rows="5" maxlength="400"></textarea>
+        <div class="actions"><button class="btn" type="submit">Coller sur le frigo</button><button class="btn pale" id="mBrasser" type="button">Brasser les niaiseries</button><button class="btn pale" id="mChanger" type="button">Une autre photo</button></div>
+      </div>
+    </form>
+
+    <div class="m-fini" id="machineFini" hidden>
+      <figure class="polaroid"><img id="finiImg" alt=""><figcaption id="finiLegende"></figcaption></figure>
+      <div>
+        <p id="finiTexte"></p>
+        <form id="finiForm">
+          <label class="m-coche"><input type="checkbox" id="finiAccord" required><span>La personne sur la photo est d'accord pour être sur Internet. Pour vrai. Si c'est un enfant, ses parents aussi.</span></label>
+          <button class="btn" id="finiPublier" type="submit">Publier pour tout le monde</button>
+        </form>
+        <p id="finiEtat" role="status"></p>
+        <div class="actions"><button class="btn pale" id="finiVoir" type="button">Voir sur le frigo</button><button class="btn pale" id="finiEncore" type="button">Un autre sesto</button></div>
+      </div>
+    </div>
+
+    <form class="m-cle" id="machineCle" hidden>
+      <p>Publier, c'est écrire pour vrai dans le site. Ça prend la clé du frigo&nbsp;: GitHub la fabrique, pis tu la prêtes juste à du monde fiable.</p>
+      <ol>
+        <li>Ouvre <a id="cleLien" target="_blank" rel="noopener">la page des clés de GitHub</a>, branché avec le compte <b>sestosociety</b>. Le nom, la durée pis la permission sont déjà remplis.</li>
+        <li>Sous <b>Repository access</b>, choisis <b>Only select repositories</b>, pis <b>sestosociety.com</b>. Rien d'autre.</li>
+        <li>Pèse sur <b>Generate token</b>, copie la clé, pis colle-la ici.</li>
+      </ol>
+      <label for="cleTexte">La clé du frigo</label>
+      <input id="cleTexte" type="password" autocomplete="off" spellcheck="false" placeholder="github_pat_…" required>
+      <label class="m-coche"><input type="checkbox" id="cleGarder" checked><span>La garder sur cet appareil. Décoche si c'est pas le tien.</span></label>
+      <p class="m-truc">Elle reste dans ton navigateur, pis elle parle juste à GitHub. Avec l'étape 2, elle débarre rien d'autre que ce site-là.</p>
+      <div class="actions"><button class="btn" type="submit">Publier</button><button class="btn pale" id="cleSans" type="button">J'ai pas la clé</button></div>
+      <p id="cleEtat" role="status"></p>
+    </form>
+  </dialog>
+
   <dialog id="oubli" class="petit" aria-labelledby="oubliTitre" data-calme>
     <button class="fermer" type="button" data-fermer aria-label="Fermer">✕</button>
-    <h2 id="oubliTitre">Vider la boîte à biscuits ?</h2>
+    <h2 id="oubliTitre">Vider la boîte à biscuits&nbsp;?</h2>
     <p id="oubliTexte"></p>
     <div class="actions"><button class="btn" id="oubliOui" type="button">Oui, efface toute</button><button class="btn pale" type="button" data-fermer>Non, j'y tiens</button></div>
   </dialog>
@@ -316,7 +432,7 @@
     <div class="trip-billet" id="tripBillet">
       <h2 id="tripTitre" tabindex="-1">Le Grand Trip</h2>
       <p>Six portes, trop de couleurs, pis au bout, un pogo qui a compris quelque chose.</p>
-      <p class="avis"><strong>Pour vrai :</strong> c'est plein de motifs qui bougent. Si ça te donne des migraines, mal au cœur ou des crises d'épilepsie, saute ton tour. On va te raconter.</p>
+      <p class="avis"><strong>Pour vrai&nbsp;:</strong> c'est plein de motifs qui bougent. Si ça te donne des migraines, mal au cœur ou des crises d'épilepsie, saute ton tour. On va te raconter.</p>
       <p id="tripEtat" role="status"></p>
       <div class="actions"><button class="btn enorme" id="tripPartir" type="button">Embarquer</button><button class="btn pale" type="button" data-fermer>Rester dans le réel</button></div>
     </div>
@@ -330,7 +446,7 @@
   <dialog id="diplome" class="petit large" aria-labelledby="diplomeTitre">
     <button class="fermer" type="button" data-fermer aria-label="Fermer">✕</button>
     <h2 id="diplomeTitre">Ton diplôme officiel</h2>
-    <label for="diplomeNom">Ton prénom (le « Jean- » est fourni)</label>
+    <label for="diplomeNom">Ton prénom (le «&nbsp;Jean-&nbsp;» est fourni)</label>
     <input id="diplomeNom" type="text" maxlength="24" autocomplete="given-name" placeholder="Guylaine">
     <canvas id="diplomeCanvas" width="1200" height="850" role="img" aria-label="Aperçu du diplôme"></canvas>
     <button class="btn" id="diplomeDl" type="button">Télécharger le diplôme</button>
@@ -338,6 +454,7 @@
 
   <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js" integrity="sha384-sPwMflxqfAN+Q5mvlkLmHiX3PORGbZSXHiSGPTXT9VHCD/AB+b+r+vJWsqprv+7k" crossorigin="anonymous"></script>
   <script src="js/sestos.js"></script>
+  <script src="js/ajouts.js"></script>
   <script src="js/app.js"></script>
   <script src="js/sous-sol.js"></script>
   <script src="js/jeux.js"></script>
@@ -347,5 +464,7 @@
   <script src="js/dimension.js"></script>
   <script src="js/affiche.js"></script>
   <script src="js/trip.js"></script>
+  <script src="js/sestosol.js"></script>
+  <script src="js/machine.js"></script>
 </body>
 </html>

@@ -15,6 +15,10 @@ function pluieEmoji(...emojis) {
 
 // ── Sons : tout est synthétisé, aucun fichier ────────────────
 let audio, sonOuvert = memoire.lire('sestoSon', true);
+// Une vitesse de son ordinaire, peu importe la carte de son. Y'en a qui roulent à 192 000 échantillons par seconde :
+// quatre fois plus d'ouvrage, une réserve quatre fois plus courte, pis la musique se met à trouer.
+const VITESSE_SON = 48000;
+const contexteSon = options => { try { return new AudioContext({ sampleRate: VITESSE_SON, ...options }); } catch { return new AudioContext(); } };
 function note({ f = 440, vers = f, t = 0, d = .2, type = 'sine', v = .15, coupe = 8000, tremble = 0 }) {
   const o = audio.createOscillator(), g = audio.createGain(), filtre = audio.createBiquadFilter(), debut = audio.currentTime + t;
   o.type = type;
@@ -44,9 +48,10 @@ const SONS = {
   'Métro qui part': () => [[180, 0, .5], [240, .42, .5], [360, .84, 1.1]].forEach(([f, t, d]) => [1, 2, 3].forEach(k => note({ f: f * k, t, d, type: 'triangle', v: .16 / k }))),
   Victoire: () => [523, 659, 784, 1047].forEach((f, i) => note({ f, t: i * .11, d: .25, type: 'triangle', v: .18 })),
 };
+function reveiller() { audio ??= contexteSon(); audio.resume(); return audio; }
 function son(nom) {
   if (!sonOuvert) return;
-  try { audio ??= new AudioContext(); audio.resume(); SONS[nom](); } catch {} // pas de son, pas grave
+  try { reveiller(); SONS[nom](); } catch {} // pas de son, pas grave
 }
 function majSon() {
   $('sonBtn').textContent = sonOuvert ? '🔊 Son ouvert' : '🔇 Son fermé';
@@ -96,6 +101,13 @@ const TROPHEES = {
   telephone: ['☎️', 'Grande jasette', 'Parler à trois objets'],
   bilingue: ['🗣️', 'Bilingue', 'Traduire une phrase en sesto'],
   aura: ['🌈', 'Transparent', 'Se faire lire l\'aura au complet'],
+  cloture: ['⚖️', 'Assis sur la clôture', 'Tenir la réalité à 50 % pile'],
+  sestosol: ['🕳️', 'Rendu trop bas', 'Trouver ce qu\'y a en dessous de toute'],
+  elevage: ['🐣', 'Éleveur de sestos', 'Remplir le marais de sestos'],
+  lancer: ['🤾', 'Lanceur de sesto', 'En lancer un à vingt mètres'],
+  zapette: ['📺', 'Roi de la zapette', 'Peser sur les neuf pitons pareils'],
+  fabrique: ['🤳', 'Contremaître de la machine', 'Coller un sesto neuf sur le frigo'],
+  boucle: ['🔄', 'Le tour du propriétaire', 'Ressortir par en arrière du frigo'],
   illumine: ['✨', 'Dégelé au milieu', 'Rencontrer le Grand Pogo'],
 };
 const gagnes = new Set(memoire.lire('sestoTrophees', []).filter(t => t in TROPHEES));
@@ -131,9 +143,10 @@ $('oublier').addEventListener('click', () => {
     argentSesto && `tes ${argentSesto} piasses`,
     panier.length && 'ton panier',
     memoire.lire('sestoLivre', []).length && "ta signature dans le livre d'or",
+    memoire.lire('sestoCle', '') && 'la clé du frigo',
     'tes réglages (le son, le thème, la réalité)',
   ].filter(Boolean);
-  $('oubliTexte').textContent = `Tu perds ${pertes.length > 1 ? `${pertes.slice(0, -1).join(', ')} et ` : ''}${pertes.at(-1)}. Le site va faire comme s'il t'avait jamais vu. Ça se défait pas.`;
+  $('oubliTexte').textContent = `Tu perds ${pertes.length > 1 ? `${pertes.slice(0, -1).join(', ')} et ` : ''}${pertes.at(-1)}. Le site va faire comme s'il t'avait jamais vu. Ça se défait pas.${mesFiches.length ? ' Les sestos que t\'as collés sur le frigo, eux, restent là.' : ''}`;
   $('oubli').showModal();
 });
 $('oubliOui').addEventListener('click', async () => {
@@ -168,7 +181,7 @@ if (!Number.isFinite(argentSesto)) argentSesto = 20;
 function piasses(delta = 0) {
   argentSesto = Math.max(0, argentSesto + delta);
   memoire.ecrire('sestoPiasses', argentSesto);
-  $('piasses').textContent = `💵 ${argentSesto} piasses sesto (valeur réelle : un bouton de culotte)`;
+  $('piasses').textContent = `💵 ${argentSesto} piasses sesto (valeur réelle\u00a0: un bouton de culotte)`;
 }
 piasses();
 // Vrai si on a pu payer ; sinon on reçoit une allocation
@@ -184,6 +197,7 @@ function payer(prix) {
 const NOUVELLES = [
   'DERNIÈRE HEURE : un homme retrouve ses lunettes, elles étaient dessus',
   'ÉCONOMIE : le pogo atteint un sommet, redescend, a eu peur',
+  'TECHNO : une machine mâche les photos de famille, la famille en redemande',
   'SPORT : match nul entre une chaise de patio et le vent',
   "CIRCULATION : un panier d'épicerie bloque l'allée 4, on contourne par les conserves",
   "SCIENCE : le milieu du burrito serait encore gelé, selon tout le monde",
@@ -198,6 +212,8 @@ const NOUVELLES = [
   'TRANSPORT : le métro ralentit, y voulait profiter du paysage',
   'COSMOS : la Terre tourne, selon des sources étourdies',
   'DERNIÈRE HEURE : le sous-sol aurait un sous-sol',
+  'RECTIFICATION : le sous-sol du sous-sol a un sous-sol lui aussi. On sait pas quand ça arrête',
+  'FAUNE : des sestos en liberté aperçus dans le fond, gardez vos pogos à l\'œil',
 ];
 $('nouvelles').innerHTML = `<div>${[0, 1].map(n => NOUVELLES.map(t => `<span${n ? ' aria-hidden="true"' : ''}>${t}</span>`).join('')).join('')}</div>`;
 
@@ -406,7 +422,8 @@ const CONSEILS = [
   gagnes.has('illumine') ? 'Allo. Je suis Pogo, ton adjoint. Je suis dégelé, astheure. Ça fait du bien.' : 'Allo. Je suis Pogo, ton adjoint. Je suis encore gelé au milieu.', 'On dirait que tu perds ton temps. Veux-tu de l\'aide pour en perdre plus ?',
   "Conseil : si tu cherches quelque chose, arrête. Ça marche une fois sur deux.", "J'ai lu tous tes courriels. Ben non, je sais pas lire.",
   'Savais-tu que ? Moi non plus.', 'As-tu pensé à peser sur le bouton rouge ? Moi j\'y pense tout le temps.', "Le breaker « Chauffe-eau » contrôle pas le chauffe-eau.",
-  'Le mur te regarde. C\'est normal. Regarde pas le mur.', "Y'a une autre dimension en dessous du sous-sol. Le loyer est correct.", 'Si la réalité baisse trop, pèse dessus en haut. Moi, ça me fait rien.',
+  'Le mur te regarde. C\'est normal. Regarde pas le mur.', "La machine à sestos a faim. Moi, j'y toucherais pas.", "Y'a une autre dimension en dessous du sous-sol. Le loyer est correct.", 'Si la réalité baisse trop, glisse l\'œil en haut vers la droite. Moi, ça me fait rien.',
+  'Dans le fond du fond, y parlent juste un mot. Tu vas le reconnaître.',
   "J'ai rêvé que j'étais un rouleau impérial. C'était pas pour moi.", 'Fixe-moi dans les yeux. Choisis-en un.',
   'Je sens le plastique. C\'est-tu normal ?', "Tape « sesto » sur ton clavier. Je t'ai rien dit.", 'Mon bâton me gratte.', "T'as quelque chose entre les dents. Dix-huit affaires, même.",
 ];

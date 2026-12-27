@@ -3,6 +3,7 @@
   --email: #0d3f49;        /* la porte du frigo */
   --email-haut: #12525f;   /* le congélateur */
   --sur-email: #f2fbfc;
+  --email-pied: #0b363f; --pilule: rgb(255 255 255 / .16); --pointille: rgb(255 255 255 / .4);
   --papier: #ffffff;
   --encre: #17343a;
   --encre-pale: #46636a;
@@ -19,6 +20,7 @@
   --email: #a5dfe6;
   --email-haut: #0f5866;
   --sur-email: #0c3640;
+  --email-pied: #8ebfc5; --pilule: rgb(255 255 255 / .55); --pointille: rgb(12 54 64 / .4);
   --ombre: 0 1px 2px rgb(10 70 80 / .35), 0 8px 14px rgb(10 70 80 / .22);
   color-scheme: light;
 }
@@ -26,7 +28,7 @@
 [hidden] { display: none !important; }
 html { background: var(--email); scroll-behavior: smooth; scroll-padding-top: 110px; }
 body {
-  margin: 0; color: var(--sur-email);
+  margin: 0; color: var(--c-texte);
   font: 400 1.0625rem/1.6 'Nunito', sans-serif;
   overflow-x: hidden;
 }
@@ -44,9 +46,7 @@ button { cursor: pointer; }
   position: sticky; top: 0; z-index: 20;
   align-items: center;
   padding: .6rem clamp(1rem, 4vw, 3rem);
-  background: var(--email-haut);
-  border-bottom: 5px solid #072a31;
-  box-shadow: 0 3px 0 rgb(255 255 255 / .16);
+  background: var(--c-haut);
 }
 .logo { background: none; border: 0; padding: 0; }
 .logo img { height: 62px; width: auto; }
@@ -62,7 +62,6 @@ button { cursor: pointer; }
   border-radius: 12px; background: var(--rouge); color: #fff; font-size: .85rem; font-weight: 700;
 }
 
-main { max-width: 1180px; margin: 0 auto; padding: clamp(1.5rem, 4vw, 3.5rem) clamp(1rem, 4vw, 2rem) 0; }
 main > section + section { margin-top: clamp(3.5rem, 8vw, 6rem); }
 
 /* Boutons */
@@ -78,8 +77,7 @@ main > section + section { margin-top: clamp(3.5rem, 8vw, 6rem); }
 .btn.pale:hover { background: #c8e8ed; }
 
 /* Accueil */
-.accueil { display: grid; grid-template-columns: 1.45fr 1fr; gap: clamp(2rem, 5vw, 4.5rem); align-items: center; }
-.aimants { display: flex; flex-wrap: wrap; gap: .1em .38em; font: 400 clamp(3.1rem, 8.2vw, 6.3rem)/1 var(--lettres); }
+.aimants { display: flex; flex-wrap: wrap; font: 400 3.1rem/1 var(--lettres); }
 .aimants .mot { display: inline-flex; }
 .aimants .lettre {
   display: inline-block; cursor: grab; touch-action: none; user-select: none;
@@ -88,15 +86,11 @@ main > section + section { margin-top: clamp(3.5rem, 8vw, 6rem); }
   text-shadow: 0 1px 0 rgb(255 255 255 / .45), 0 3px 0 color-mix(in srgb, var(--c), #000 38%), 0 7px 7px rgb(0 15 20 / .45);
 }
 .aimants .lettre:active { cursor: grabbing; scale: 1.12; }
-.correct { font: 700 clamp(2rem, 4vw, 2.8rem)/1 var(--main); margin: .7rem 0 1.8rem; }
+.correct { font: 700 2.3rem/1 var(--main); }
 .feuille {
   position: relative; background: var(--papier); color: var(--encre);
   padding: 1.75rem; box-shadow: var(--ombre);
 }
-.intro { rotate: -.7deg; max-width: 66ch; }
-.moment { text-align: center; }
-.moment h2 { font-size: 2.4rem; margin-bottom: 1.4rem; }
-.moment .photo { max-width: 330px; margin: 0 auto 1.8rem; }
 
 /* Photos aimantées */
 .photo {
@@ -116,44 +110,34 @@ main > section + section { margin-top: clamp(3.5rem, 8vw, 6rem); }
 .photo:hover { animation: wobble .6s ease-in-out; z-index: 2; }
 
 /* Post-its */
-.notes { display: grid; grid-template-columns: 1.4fr 1fr; gap: clamp(1.5rem, 4vw, 3rem); }
 .postit {
   display: flex; flex-direction: column; align-items: flex-start; gap: 1rem;
-  padding: 1.75rem; background: var(--jaune); color: #33270a; rotate: -1deg; box-shadow: var(--ombre);
+  background: var(--jaune); color: #33270a; rotate: -1deg; box-shadow: var(--ombre);
 }
 .postit.bleu { background: #8bdbe7; color: #0c3640; rotate: 1.2deg; }
-.postit h2 { font-size: 2.1rem; }
 .postit p { flex: 1; }
 #phrase { font: 500 1.75rem/1.2 var(--main); min-height: 4.8em; display: flex; align-items: center; }
 
 /* Panthéon */
-.grand-titre { font-size: clamp(2.8rem, 7vw, 4.4rem); }
-.filtres { display: flex; flex-wrap: wrap; gap: .6rem; margin: 1.4rem 0 2.8rem; }
+.filtres { display: flex; flex-wrap: wrap; gap: .6rem; }
 .filtres button {
   display: flex; align-items: center; gap: .5rem; min-height: 44px; padding: .25rem 1rem .25rem .3rem;
-  border: 2px solid transparent; border-radius: 24px; background: rgb(255 255 255 / .16); color: inherit;
+  border: 2px solid transparent; border-radius: 24px; background: var(--c-pilule); color: inherit;
 }
-[data-theme="light"] .filtres button { background: rgb(255 255 255 / .55); }
 .filtres button:first-child { padding-left: 1rem; }
 .filtres img { width: 34px; height: 34px; border-radius: 50%; object-fit: cover; object-position: 50% 25%; }
 .filtres button:hover { border-color: currentColor; }
 .filtres [aria-pressed="true"] { background: var(--orange) !important; color: #2b1a00; font-weight: 700; }
-.frigo { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4rem 2.5rem; grid-auto-flow: dense; }
-.sesto { grid-column: span var(--n); }
-.sesto h3 { font-size: 2.3rem; margin-bottom: 1.7rem; }
-.sesto h3 small { display: block; font-size: 1.6rem; font-weight: 500; opacity: .85; }
-.rangee { display: grid; grid-template-columns: repeat(var(--n), 1fr); gap: 2.5rem; }
+.sesto > h3 { font-size: 2.3rem; }
+.sesto > h3 small { display: block; font-size: 1.6rem; font-weight: 500; opacity: .85; }
 .reserve {
-  grid-column: span 2; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 1rem;
-  padding: 2rem; border: 4px dashed rgb(255 255 255 / .4);
+  display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 1rem;
+  padding: 2rem; border: 5px dashed var(--c-pointille); background: var(--c-reserve);
 }
-[data-theme="light"] .reserve { border-color: rgb(12 54 64 / .4); }
 .reserve h3 { font-size: 2.5rem; }
 
 /* Élection */
-.election { padding: clamp(1.5rem, 4vw, 3rem); rotate: .4deg; }
-.election h2 { font-size: clamp(2.2rem, 5vw, 3rem); margin-bottom: .4rem; }
-.candidats { display: grid; grid-template-columns: repeat(4, 1fr); gap: .75rem; margin: 1.5rem 0; }
+.election h2 { margin-bottom: .4rem; }
 .candidats label { display: flex; align-items: center; gap: .7rem; padding: .5rem; border: 2px solid #b5d3d8; border-radius: 8px; cursor: pointer; }
 .candidats label:hover { border-color: var(--turquoise); }
 .candidats label:has(:checked) { border-color: #b26d08; background: #ffedcf; }
@@ -167,12 +151,12 @@ main > section + section { margin-top: clamp(3.5rem, 8vw, 6rem); }
 .barre.toi i { background: var(--orange); }
 .verdict { font: 700 1.9rem/1.2 var(--main); margin-top: 1rem; }
 
-footer { margin-top: 6rem; padding: 2.5rem 1rem 6rem; text-align: center; background: rgb(0 0 0 / .14); }
+footer { margin-top: 6rem; padding: 2.5rem 1rem 6rem; text-align: center; background: var(--c-pied); }
 
 .compteur {
   position: fixed; left: 16px; bottom: 16px; z-index: 15; max-width: calc(100vw - 32px);
   border: 0; border-radius: 22px; padding: .6rem 1.1rem; text-align: left;
-  background: #06252b; color: #fff; box-shadow: var(--ombre);
+  background: var(--c-badge); color: #fff; box-shadow: var(--ombre);
 }
 .toast {
   position: fixed; left: 50%; bottom: 16px; translate: -50% 0; z-index: 30;
@@ -240,7 +224,7 @@ dialog h2:focus { outline: none; }
 #flotteurs span { position: absolute; opacity: .3; animation: float 9s ease-in-out infinite; }
 
 /* Mode ultra sesto : 5 clics sur le logo, ou tape « sesto » */
-.ultra main, .ultra .dim-dedans { animation: tangue 1.2s ease-in-out infinite; }
+.ultra :is(main, .dim-dedans, .sol-dedans) { animation: tangue 1.2s ease-in-out infinite; }
 .ultra .photo img { rotate: 180deg; }
 
 @keyframes wobble { 0%, 100% { transform: none; } 15% { transform: translateX(-4px) rotate(-3deg); } 30% { transform: translateX(3px) rotate(2deg); } 45% { transform: translateX(-3px) rotate(-1deg); } 75% { transform: translateX(-1px) rotate(1deg); } }
@@ -251,24 +235,15 @@ dialog h2:focus { outline: none; }
 @keyframes tangue { 0%, 100% { transform: rotate(-1deg); } 50% { transform: rotate(1deg); } }
 
 @media (max-width: 860px) {
-  .accueil, .notes { grid-template-columns: 1fr; }
-  .frigo { grid-template-columns: 1fr; gap: 3rem; }
-  .sesto, .reserve { grid-column: auto; }
-  .rangee { grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); }
-  .candidats { grid-template-columns: repeat(2, 1fr); }
   #fiche[open] { grid-template-columns: 1fr; }
   .fiche-photo img { max-height: 42dvh; }
 }
 @media (max-width: 560px) {
   .logo img { height: 50px; }
   .toast { bottom: 76px; }
-  .rangee { grid-template-columns: 1fr 1fr; gap: 1.8rem 1.1rem; }
-  .sesto[data-n="1"] .photo, .rangee .photo:nth-child(3) { grid-column: 1 / -1; }
-  .rangee .photo span { font-size: 1.3rem; }
   .filtres { gap: .4rem; }
   .filtres button { font-size: .92rem; padding-right: .7rem; }
   .candidats label { font-size: .92rem; gap: .5rem; }
-  .candidats img { width: 38px; height: 38px; }
   .fiche-texte, .petit[open] { padding: 1.25rem; }
   .resultat { grid-template-columns: 1fr; }
   .resultat img { max-width: 220px; }
