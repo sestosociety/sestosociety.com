@@ -8,8 +8,17 @@ const BRUITS = {
   'Rot': ['rot', 5], 'Canard fâché': ['canard', 1], 'Un gars en chèvre': ['chevre', 6], 'Même gars, cochon': ['cochon', 6],
   'Coup de poêle': ['poele', 1], 'Ronflement': ['ronflement', 2], 'Toilette': ['toilette', 1], 'Bravo mou': ['applaudissements', 1],
 };
+// Ceux-là restent dans le frigo : pas de piton dans le faiseur de bruit, pis on va les chercher seulement quand quelqu'un ouvre la porte
+const BRUITS_FRIGO = {
+  'Frigo qui ouvre': ['frigo-ouvre', 2], 'Frigo qui ferme': ['frigo-ferme', 2], 'Interrupteur': ['interrupteur', 2], 'Ronron': ['ronron', 1], 'Tiroir': ['tiroir', 1], 'Couvercle': ['couvercle', 2],
+  'Canette': ['canette', 3], 'Bouchon': ['bouchon', 2], 'Tinte': ['tinte', 3], 'Vitre': ['vitre', 2], 'Gorgée': ['gorgee', 2], 'Goutte': ['goutte', 3], 'Mouche': ['mouche', 2], 'Pièce': ['piece', 2],
+  'Fouette': ['fouette', 3], 'Gratte': ['gratte', 3], 'Boum': ['boum', 2], 'Glace': ['glace', 3], 'Neige': ['neige', 4], 'Grince': ['grince', 2], 'Roule': ['roule', 1], 'Séchoir': ['sechoir', 1], 'Blizzard': ['blizzard', 1],
+};
+// Pis ceux-là, dans la cour (dehors.js)
+const BRUITS_DEHORS = { 'Fusée': ['fusee', 2], 'Pétard': ['petard', 5], 'Bouquet': ['bouquet', 1], 'Ovation': ['ovation', 1], 'Grillons': ['grillons', 1], 'Feu de camp': ['feu-de-camp', 1] };
+const bruit = nom => BRUITS[nom] ?? BRUITS_FRIGO[nom] ?? BRUITS_DEHORS[nom];
 // Ceux-là jouent une note : si on les tord, ça sonne juste faux, pas drôle
-const JUSTES = new Set(['Trombone triste', 'Micro-ondes', 'Métro qui part', 'Victoire', 'Bravo mou']);
+const JUSTES = new Set(['Trombone triste', 'Micro-ondes', 'Métro qui part', 'Victoire', 'Bravo mou', 'Tinte']);
 
 let audio, sonOuvert = memoire.lire('sestoSon', true);
 // Une vitesse de son ordinaire, peu importe la carte de son. Y'en a qui roulent à 192 000 échantillons par seconde :
@@ -20,7 +29,7 @@ function reveiller() { audio ??= contexteSon(); audio.resume(); return audio; }
 
 const Bruits = (() => {
   const boites = {}, dernier = {}, heures = {}, enCours = new Set(), local = location.protocol === 'file:';
-  let decodeur, table, chaud, clic = { x: 0, t: -1e9 };
+  let decodeur, table, chaud, froid, frais, clic = { x: 0, t: -1e9 };
   const adresse = (f, i) => `sons/${f}-${i + 1}.mp3`;
   // Décoder un fichier demande pas la permission de faire du bruit : tout peut être prêt d'avance
   function charger(f, i) {
@@ -33,12 +42,12 @@ const Bruits = (() => {
     return b;
   }
   // Un de chaque pour commencer, les autres ensuite, deux à la fois pour pas bourrer la ligne
-  function prechauffer() {
-    if (chaud || local) return chaud;
-    const file = [], tous = Object.values(BRUITS), tours = navigator.connection?.saveData ? 1 : Math.max(...tous.map(([, n]) => n));
+  const prechauffer = () => local ? null : chaud ??= remplir(BRUITS), prechaufferFrigo = () => local ? null : froid ??= remplir(BRUITS_FRIGO), prechaufferDehors = () => local ? null : frais ??= remplir({ ...BRUITS_DEHORS, t: bruit('Tinte'), c: bruit('Couvercle'), g: bruit('Grince') });
+  function remplir(liste) {
+    const file = [], tous = Object.values(liste), tours = navigator.connection?.saveData ? 1 : Math.max(...tous.map(([, n]) => n));
     for (let i = 0; i < tours; i++) for (const [f, n] of tous) if (i < n) file.push([f, i]);
     const suivant = async () => { for (let q; (q = file.shift());) { try { await charger(...q).promesse; } catch {} } };
-    return chaud = Promise.all([suivant(), suivant()]);
+    return Promise.all([suivant(), suivant()]);
   }
   // Tout passe par un limiteur : dix-huit bruits en même temps, ça reste endurable
   function monter() {
@@ -65,7 +74,7 @@ const Bruits = (() => {
   }
   // Donne la durée en secondes, ou rien si ça joue pas
   async function jouer(nom, { vite = 1, fort = 1, patient = false } = {}) {
-    const [f, n] = BRUITS[nom], t0 = performance.now();
+    const [f, n] = bruit(nom), t0 = performance.now();
     if (t0 - (heures[nom] ?? -1e9) < 45) return;       // dix sestos qui tombent en même temps : un boing, pas dix
     heures[nom] = t0;
     // jamais deux fois le même de suite, pis ceux qui sont prêts passent en premier
@@ -85,8 +94,21 @@ const Bruits = (() => {
   addEventListener('pointerdown', e => { clic = { x: (e.clientX / innerWidth - .5) * 1.4, t: performance.now() }; prechauffer(); }, { capture: true, passive: true });
   addEventListener('keydown', () => prechauffer(), { once: true });
   // Un bruit déjà décodé, pour la toune ; rien si y'en a pas de prêt
-  const pret = nom => { const l = (boites[BRUITS[nom][0]] || []).filter(b => b?.tampon); return l.length ? hasard(l).tampon : null; };
-  return { jouer, prechauffer, pret, salle: monter, taire() { enCours.forEach(x => x.arreter()); enCours.clear(); }, get enCours() { return enCours.size; } };
+  const pret = nom => { const l = (boites[bruit(nom)[0]] || []).filter(b => b?.tampon); return l.length ? hasard(l).tampon : null; };
+  // Un bruit qui dure (le vent, le séchoir, le frigo qui ronronne) : on recolle les deux bouts ensemble pour pas entendre le joint
+  const boucles = new Set();
+  async function boucle(nom) {
+    const b = charger(bruit(nom)[0], 0), t = b.tampon ?? await b.promesse, R = t.sampleRate, M = Math.round(.06 * R), X = Math.round(.25 * R), n = t.length - 2 * M - X;
+    const c = new AudioBuffer({ length: n, numberOfChannels: t.numberOfChannels, sampleRate: R });
+    for (let k = 0; k < t.numberOfChannels; k++) { const a = t.getChannelData(k), o = c.getChannelData(k); for (let i = 0; i < n; i++) o[i] = i < X ? a[M + i] * Math.sqrt(i / X) + a[M + n + i] * Math.sqrt(1 - i / X) : a[M + i]; }
+    const g = audio.createGain(); g.gain.value = 0; g.connect(monter().entree); let s = null;
+    const moi = { volume(v) {
+      g.gain.setTargetAtTime(v * .55, audio.currentTime, .06);
+      if (v && !s) { s = audio.createBufferSource(); s.buffer = c; s.loop = true; s.connect(g); s.start(0, Math.random() * c.duration); } else if (!v && s) { s.stop(audio.currentTime + .4); s = null; }
+    } };
+    boucles.add(moi); return moi;
+  }
+  return { jouer, prechauffer, prechaufferFrigo, prechaufferDehors, boucle, pret, salle: monter, taire() { enCours.forEach(x => x.arreter()); enCours.clear(); boucles.forEach(x => x.volume(0)); }, get enCours() { return enCours.size; } };
 })();
 function son(nom, options) {
   if (!sonOuvert) return Promise.resolve();

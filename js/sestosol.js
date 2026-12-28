@@ -52,8 +52,10 @@ const Sestosol = (() => {
     x.clip(bord); x.drawImage(face, -l * .52, -h * .52, l * 1.04, h * 1.04);
     return c;
   }
-  let pretes = 0;                                        // combien de TETES sont passées aux ciseaux
-  async function preparer() {
+  let pretes = 0, ciseaux = null;                         // combien de TETES sont passées aux ciseaux
+  // Une seule personne découpe à la fois : à deux, les faces changeraient de nom
+  const preparer = () => ciseaux ??= decouperTout().finally(() => { ciseaux = null; });
+  async function decouperTout() {
     while (pretes < TETES.length) {
       const i = pretes++, [nom, cx, cy, rx, ry, b] = TETES[i];
       const img = new Image();
@@ -545,5 +547,6 @@ const Sestosol = (() => {
     Toune.chanter(la);                                   // icitte, même la toune a juste un mot
     if (la && !accueilli) { accueilli = true; trophee('sestosol'); setTimeout(() => { if (!vf && !occupe()) toast('Icitte, ça parle juste sesto. Le piton « Sesto ? » met les sous-titres.'); }, 3600); }
   }, { rootMargin: '-35% 0px' }).observe($('sestosol'));
-  return { marais, evades, titre, tetes, preparer, naitre, lacherPogo, chorale, evasion, get main() { return main; }, get record() { return record; }, PITONS, ordrePitons, sol, trou };
+  const dessinerA = (x, b, t, d) => { const avant = dose; dose = d; dessiner(x, b, t); dose = avant; };       // d : 0, la photo ; 1, les encres
+  return { nouvelle, taille, demi, voix, dessinerA, dessinerPogo, marais, evades, titre, tetes, preparer, naitre, lacherPogo, chorale, evasion, get main() { return main; }, get record() { return record; }, PITONS, ordrePitons, sol, trou };
 })();

@@ -1,0 +1,29 @@
+/* Dehors (js/dehors.js) : la cour prend tout l'écran, les mots se collent par-dessus. */
+#dehors { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; border-radius: 0; overflow: hidden; background: none; color: var(--creme); color-scheme: dark; box-shadow: none; animation: none; outline: none; }
+#dehors::backdrop { background: none; }
+#dehors [hidden] { display: none; }
+#dehors canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: manipulation; }
+/* la page d'en arrière est cachée pendant ce temps-là */
+.dehors body > :not(#dehors) { visibility: hidden; }
+/* du monde qui parle */
+.dh-bulle { position: absolute; left: 0; top: 0; width: max-content; max-width: min(26em, 100vw - 24px); margin: 0; padding: .7em 1.1em .75em; border: 5px solid var(--nuit); border-radius: 26px 22px 28px 20px; background: var(--creme); color: var(--nuit); font: 700 clamp(1.1rem, .7rem + .95vw, 2.35rem)/1.25 Nunito, sans-serif; text-align: center; text-wrap: balance; pointer-events: none; animation: dh-pop .22s ease-out; }
+.dh-bulle::after { content: ""; position: absolute; left: calc(50% + var(--bec, 0px)); bottom: -14px; box-sizing: border-box; width: 28px; height: 28px; border: solid var(--nuit); border-width: 0 5px 5px 0; background: var(--creme); translate: -50% 0; rotate: 45deg; clip-path: polygon(100% 0, 100% 100%, 0 100%); }
+@keyframes dh-pop { from { scale: .6; opacity: 0; } }
+/* en bas : la narration, les pitons */
+.dh-bas { position: absolute; left: 50%; bottom: max(3.2vh, env(safe-area-inset-bottom)); width: min(96vw, 100rem); translate: -50% 0; display: flex; flex-direction: column; align-items: center; gap: clamp(.6rem, 1.6vh, 1.3rem); text-align: center; pointer-events: none; }
+.dh-bas p { margin: 0; } .dh-bas p:empty, .dh-pitons:empty { display: none; }
+.dh-dit { font: 400 clamp(1.5rem, .9rem + 1.8vw, 3.7rem)/1.15 var(--lettres); color: var(--creme); -webkit-text-stroke: .24em var(--nuit); paint-order: stroke fill; text-wrap: balance; }
+.dh-pitons { display: flex; flex-wrap: wrap; justify-content: center; gap: .9rem 1.2rem; pointer-events: auto; }
+.dh-pitons .btn { font: 400 clamp(1.05rem, .8rem + .7vw, 1.9rem)/1.15 var(--lettres); }
+.dh-pitons .btn.pale { padding: .9rem 1.5rem; border-radius: 14px; background: var(--creme); color: var(--nuit); box-shadow: 0 5px 0 #b0762a; }
+.dh-rentrer { position: absolute; right: max(14px, env(safe-area-inset-right)); top: max(14px, env(safe-area-inset-top)); padding: .55em 1em; border: 4px solid var(--nuit); border-radius: 14px; background: var(--creme); color: var(--nuit); font: 400 clamp(.95rem, .8rem + .35vw, 1.4rem)/1.1 var(--lettres); cursor: pointer; opacity: .8; }
+.au-choix .dh-rentrer { visibility: hidden; }
+.dh-rentrer:hover, .dh-rentrer:focus-visible { opacity: 1; background: #fff; }
+#dehors :is(.btn, .dh-rentrer):focus-visible { outline: 5px solid var(--turquoise); outline-offset: 3px; }
+
+/* le Sesto Suprême garde sa couronne, même en dedans */
+.supreme .logo { position: relative; }
+.supreme .logo::before { content: ""; position: absolute; left: 50%; top: 0; z-index: 1; width: 34%; aspect-ratio: 12 / 8; translate: -50% -62%; rotate: -7deg; pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 80'%3E%3Cpath d='M16 72 8 22 36 44 60 8 84 44 112 22 104 72Z' fill='%23ffd447' stroke='%231b0736' stroke-width='8' stroke-linejoin='round'/%3E%3Cg stroke='%231b0736' stroke-width='4'%3E%3Ccircle cx='8' cy='18' r='7' fill='%23e0267d'/%3E%3Ccircle cx='60' cy='8' r='7' fill='%2345b8cb'/%3E%3Ccircle cx='112' cy='18' r='7' fill='%237ccb5a'/%3E%3C/g%3E%3C/svg%3E") center / contain no-repeat; }
+#allerDehors { background: #1f7a4a; color: #fff; box-shadow: 0 6px 0 #0f4a2b; }
+@media (prefers-reduced-motion: reduce) { .dh-bulle { animation: none; } }

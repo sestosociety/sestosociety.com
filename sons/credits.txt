@@ -2,18 +2,21 @@ LES VRAIS BRUITS DU SESTO
 =========================
 
 Tous les bruits du site ont été enregistrés par du vrai monde, qui les a offerts à la planète. Merci.
-Chaque extrait a été coupé, nettoyé et remis au même volume que les autres. Les noms sont aussi écrits
-dans chaque fichier mp3. Dans « metro-qui-part », les trois notes ont été renforcées par-dessus
+Chaque extrait a été coupé, nettoyé et remis au même volume que les autres. Les boucles
+ont été raccordées par un fondu. Les noms sont aussi écrits dans chaque fichier mp3. Dans « metro-qui-part », les trois notes ont été renforcées par-dessus
 l'enregistrement ; ces deux fichiers-là restent sous la même licence que l'original, CC BY-SA 4.0.
 
 Licences :
   CC BY 3.0     https://creativecommons.org/licenses/by/3.0/deed.fr
+  CC BY 4.0     https://creativecommons.org/licenses/by/4.0/deed.fr
   CC BY-SA 4.0  https://creativecommons.org/licenses/by-sa/4.0/deed.fr
   CC0           https://creativecommons.org/publicdomain/zero/1.0/deed.fr
-
 applaudissements-1.mp3
     « Fake Applause », Mike Koenig, CC BY 3.0
     https://soundbible.com/1-Fake-Applause.html
+blizzard-1.mp3
+    « Howling wind », Tvabutzku1234, CC0
+    https://commons.wikimedia.org/wiki/File:Howling_wind.ogg
 boing-1.mp3
     « Jew's harp example », Schwicky, domaine public
     https://commons.wikimedia.org/wiki/File:Jew%27s_harp_example.ogg
@@ -29,9 +32,33 @@ boing-4.mp3
 boing-5.mp3
     « Comic spring up or magic trick », stephan, domaine public
     https://commons.wikimedia.org/wiki/File:Comic_spring_up_or_magic_trick.ogg
+bouchon-1.mp3
+    « Pop Cork », Mike Koenig, CC BY 3.0
+    https://soundbible.com/533-Pop-Cork.html
+bouchon-2.mp3
+    « Plop », Sabine Eismayer, CC BY 3.0
+    https://soundbible.com/2018-Plop.html
+boum-1.mp3
+    « Grenade Explosion », Mike Koenig, CC BY 3.0
+    https://soundbible.com/1467-Grenade-Explosion.html
+boum-2.mp3
+    « Blast », Mike Koenig, CC BY 3.0
+    https://soundbible.com/538-Blast.html
+bouquet-1.mp3
+    « Fireworks Finale », stephan, domaine public
+    https://soundbible.com/693-Fireworks-Finale.html
 canard-1.mp3
     « Pissed Off Duck », Mike Koenig, CC BY 3.0
     https://soundbible.com/1859-Pissed-Off-Duck.html
+canette-1.mp3
+    « Open Soda Can », KP, domaine public
+    https://soundbible.com/1659-Open-Soda-Can.html
+canette-2.mp3
+    « Open Soda Can », KP, domaine public
+    https://soundbible.com/1659-Open-Soda-Can.html
+canette-3.mp3
+    « Beer Can Opening », Mike Koenig, CC BY 3.0
+    https://soundbible.com/216-Beer-Can-Opening.html
 chevre-1.mp3
     « Man bleats like goat or », stilgar, domaine public
     https://commons.wikimedia.org/wiki/File:Man_bleats_like_goat_or.ogg
@@ -68,6 +95,12 @@ cochon-5.mp3
 cochon-6.mp3
     « Man grunts like pig », stilgar, domaine public
     https://commons.wikimedia.org/wiki/File:Man_grunts_like_pig.ogg
+couvercle-1.mp3
+    « Glass Cookie Jar », Mike Koenig, CC BY 3.0
+    https://soundbible.com/314-Glass-Cookie-Jar.html
+couvercle-2.mp3
+    « Glass Cookie Jar », Mike Koenig, CC BY 3.0
+    https://soundbible.com/314-Glass-Cookie-Jar.html
 croc-1.mp3
     « Apple Bite », Simon Craggs, CC BY 3.0
     https://soundbible.com/1968-Apple-Bite.html
@@ -89,6 +122,84 @@ croc-6.mp3
 croc-7.mp3
     « Biting Apple », Mike Koenig, CC BY 3.0
     https://soundbible.com/407-Biting-Apple.html
+feu-de-camp-1.mp3
+    « Campfire sound ambience », Glaneur de sons, CC BY 3.0
+    https://commons.wikimedia.org/wiki/File:Campfire_sound_ambience.ogg
+fouette-1.mp3
+    « Woosh », Mark DiAngelo, CC BY 3.0
+    https://soundbible.com/2068-Woosh.html
+fouette-2.mp3
+    « Baseball Bat Swing », Mike Koenig, CC BY 3.0
+    https://soundbible.com/750-Baseball-Bat-Swing.html
+fouette-3.mp3
+    « Sword Swing », Mike Koenig, CC BY 3.0
+    https://soundbible.com/1176-Sword-Swing.html
+frigo-ferme-1.mp3
+    « Freezer box opening closing », stephan, domaine public
+    https://commons.wikimedia.org/wiki/File:Freezer_box_opening_closing.ogg
+frigo-ferme-2.mp3
+    « Inside of refrigerator », stephan, domaine public
+    https://commons.wikimedia.org/wiki/File:Inside_of_refrigerator.ogg
+frigo-ouvre-1.mp3
+    « Freezer box opening closing », stephan, domaine public
+    https://commons.wikimedia.org/wiki/File:Freezer_box_opening_closing.ogg
+frigo-ouvre-2.mp3
+    « Inside of refrigerator », stephan, domaine public
+    https://commons.wikimedia.org/wiki/File:Inside_of_refrigerator.ogg
+fusee-1.mp3
+    « Bottle Rocket », Mike Koenig, CC BY 3.0
+    https://soundbible.com/709-Bottle-Rocket.html
+fusee-2.mp3
+    « Bottle Rocket », Mike Koenig, CC BY 3.0
+    https://soundbible.com/709-Bottle-Rocket.html
+glace-1.mp3
+    « Ice Cubes In Cup », chocoholic, domaine public
+    https://soundbible.com/1545-Ice-Cubes-In-Cup.html
+glace-2.mp3
+    « Ice Cubes Glass », Daniel Simion, CC BY 3.0
+    https://soundbible.com/2182-Ice-Cubes-Glass.html
+glace-3.mp3
+    « Ice Cubes In Cup », chocoholic, domaine public
+    https://soundbible.com/1545-Ice-Cubes-In-Cup.html
+gorgee-1.mp3
+    « Drinking a glass of wat », ezwa, domaine public
+    https://commons.wikimedia.org/wiki/File:Drinking_a_glass_of_wat.ogg
+gorgee-2.mp3
+    « Straw Slurp Normal », Mike Koenig, CC BY 3.0
+    https://soundbible.com/856-Straw-Slurp-Normal.html
+goutte-1.mp3
+    « Water Drop », Mike Koenig, CC BY 3.0
+    https://soundbible.com/1126-Water-Drop.html
+goutte-2.mp3
+    « Water Drop Sound High », Mike Koenig, CC BY 3.0
+    https://soundbible.com/1232-Water-Drop-Sound-High.html
+goutte-3.mp3
+    « Water Drop Low », Mike Koenig, CC BY 3.0
+    https://soundbible.com/1139-Water-Drop-Low.html
+gratte-1.mp3
+    « Small Scrape », Caroline Ford, CC BY 3.0
+    https://soundbible.com/883-Small-Scrape.html
+gratte-2.mp3
+    « Sharpen Knife », J Bravo, CC BY 3.0
+    https://soundbible.com/2025-Sharpen-Knife.html
+gratte-3.mp3
+    « Sharpen Knife », J Bravo, CC BY 3.0
+    https://soundbible.com/2025-Sharpen-Knife.html
+grillons-1.mp3
+    « Nature sounds ambience in a Dordogne pond », Glaneur de sons, CC BY 3.0
+    https://commons.wikimedia.org/wiki/File:Nature_sounds_ambience_in_a_Dordogne_pond.ogg
+grince-1.mp3
+    « Old Door Creaking », Stephan, domaine public
+    https://soundbible.com/1362-Old-Door-Creaking.html
+grince-2.mp3
+    « Door Squeak », Caroline Ford, CC BY 3.0
+    https://soundbible.com/873-Door-Squeak.html
+interrupteur-1.mp3
+    « Switch », Mike Koenig, CC BY 3.0
+    https://soundbible.com/761-Switch.html
+interrupteur-2.mp3
+    « Light Pull Chain », Daniel Simion, CC BY 3.0
+    https://soundbible.com/2167-Light-Pull-Chain.html
 klaxon-1.mp3
     « Horn Honk », Mike Koenig, CC BY 3.0
     https://soundbible.com/1048-Horn-Honk.html
@@ -134,6 +245,48 @@ metro-qui-part-2.mp3
 micro-ondes-1.mp3
     « Microwave oven », stephan, domaine public
     https://commons.wikimedia.org/wiki/File:Microwave_oven.ogg
+mouche-1.mp3
+    « Wasp », Mike Koenig, CC BY 3.0
+    https://soundbible.com/980-Wasp.html
+mouche-2.mp3
+    « Fly Buzzing », Mike Koenig, CC BY 3.0
+    https://soundbible.com/396-Fly-Buzzing.html
+neige-1.mp3
+    « Walking In Snow », Mike Koenig, CC BY 3.0
+    https://soundbible.com/660-Walking-In-Snow.html
+neige-2.mp3
+    « Walking In Snow », Mike Koenig, CC BY 3.0
+    https://soundbible.com/660-Walking-In-Snow.html
+neige-3.mp3
+    « Walking In Snow », Mike Koenig, CC BY 3.0
+    https://soundbible.com/660-Walking-In-Snow.html
+neige-4.mp3
+    « Climbing Mt Everest », Mike Koenig, CC BY 3.0
+    https://soundbible.com/685-Climbing-Mt-Everest.html
+ovation-1.mp3
+    « Fireworks end of act applause », stephan, domaine public
+    https://commons.wikimedia.org/wiki/File:Fireworks_end_of_act_applause.ogg
+petard-1.mp3
+    « Fireworks », stephan, domaine public
+    https://soundbible.com/692-Fireworks.html
+petard-2.mp3
+    « Fireworks », stephan, domaine public
+    https://soundbible.com/692-Fireworks.html
+petard-3.mp3
+    « Fireworks », stephan, domaine public
+    https://soundbible.com/692-Fireworks.html
+petard-4.mp3
+    « Fireworks And Crowd », Mike Koenig, CC BY 3.0
+    https://soundbible.com/712-Fireworks-And-Crowd.html
+petard-5.mp3
+    « Fireworks And Crowd », Mike Koenig, CC BY 3.0
+    https://soundbible.com/712-Fireworks-And-Crowd.html
+piece-1.mp3
+    « Coin Drop », Willem Hunt, domaine public
+    https://soundbible.com/2081-Coin-Drop.html
+piece-2.mp3
+    « Coin Drop », Willem Hunt, domaine public
+    https://soundbible.com/2081-Coin-Drop.html
 poele-1.mp3
     « Frying Pan Hit », Mike Koenig, CC BY 3.0
     https://soundbible.com/1004-Frying-Pan-Hit.html
@@ -179,6 +332,9 @@ ronflement-1.mp3
 ronflement-2.mp3
     « Silly Snoring », Snore Man, domaine public
     https://soundbible.com/1683-Silly-Snoring.html
+ronron-1.mp3
+    « WWS Floralrefrigerator », Work With Sounds / Werstas, CC BY 4.0
+    https://commons.wikimedia.org/wiki/File:WWS_Floralrefrigerator.ogg
 rot-1.mp3
     « Belch », Kevan, domaine public
     https://soundbible.com/1579-Belch.html
@@ -194,6 +350,24 @@ rot-4.mp3
 rot-5.mp3
     « Burp », ezwa, domaine public
     https://commons.wikimedia.org/wiki/File:Burp.ogg
+roule-1.mp3
+    « Ice Skating », Daniel Simion, CC BY 3.0
+    https://soundbible.com/2198-Ice-Skating.html
+sechoir-1.mp3
+    « Cooker hood », ezwa, domaine public
+    https://commons.wikimedia.org/wiki/File:Cooker_hood.ogg
+tinte-1.mp3
+    « Beer Bottles Clank », Mike Koenig, CC BY 3.0
+    https://soundbible.com/25-Beer-Bottles-Clank.html
+tinte-2.mp3
+    « Beer Bottles Clank », Mike Koenig, CC BY 3.0
+    https://soundbible.com/25-Beer-Bottles-Clank.html
+tinte-3.mp3
+    « Beer Bottles Clank », Mike Koenig, CC BY 3.0
+    https://soundbible.com/25-Beer-Bottles-Clank.html
+tiroir-1.mp3
+    « Drawer Opening », Mike Koenig, CC BY 3.0
+    https://soundbible.com/613-Drawer-Opening.html
 toilette-1.mp3
     « Toilet Flushing », KevanGC, domaine public
     https://soundbible.com/1657-Toilet-Flushing.html
@@ -220,3 +394,9 @@ victoire-2.mp3
     https://soundbible.com/1823-Winning-Triumphal-Fanfare.html
     « Small Crowd Applause », Yannick Lemieux, CC BY 3.0
     https://soundbible.com/1964-Small-Crowd-Applause.html
+vitre-1.mp3
+    « Light Bulb Breaking », Mike Koenig, CC BY 3.0
+    https://soundbible.com/105-Light-Bulb-Breaking.html
+vitre-2.mp3
+    « Plate Shatter Break », Mike Koenig, CC BY 3.0
+    https://soundbible.com/108-Plate-Shatter-Break.html

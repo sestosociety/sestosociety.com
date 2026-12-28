@@ -1,0 +1,51 @@
+/* La porte du frigo : toute la page vire sur ses pentures, à gauche. L'angle est posé par js/porte.js. */
+#joint { position: fixed; right: 0; top: 0; z-index: 21; width: 9px; height: 100lvh; pointer-events: none; transform-origin: 100% 50%;
+  background: repeating-linear-gradient(#ffd447 0 7vh, #e0267d 7vh 14vh, #45b8cb 14vh 21vh, #f2501e 21vh 28vh) 0 0 / 100% 28vh; border-left: 4px solid var(--nuit);
+  opacity: calc(.45 + .55 * var(--d)); }
+.zero #joint { animation: joint-sort 1.4s ease-out, joint 9s linear infinite, fuite .652s ease-in-out infinite alternate; }
+@keyframes joint { to { background-position: 0 28vh; } }
+@keyframes fuite { from { transform: scaleX(.55); } }
+#poignee { position: fixed; right: clamp(15px, 1.2vw, 34px); top: 50%; z-index: 22; width: clamp(34px, 2.6vw, 74px); padding: 0; border: 0; background: none; translate: 0 -50%; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; animation: cogne 1.304s linear infinite; }
+#poignee:active { cursor: grabbing; }
+#poignee svg { display: block; width: 100%; overflow: visible; translate: 260% 0; transition: translate .5s ease-in; }
+#poignee:hover svg { scale: 1.06; }
+/* tant qu'il reste de la réalité, c'est une page ordinaire : la poignée pis le joint sortent du bord à 0 % (js/sestodelique.js) */
+#poignee, #joint { visibility: hidden; transition: visibility 0s .5s; }
+.zero :is(#poignee, #joint) { visibility: visible; transition: none; }
+.zero #poignee svg { translate: 0 0; transition: translate .9s cubic-bezier(.3, 1.7, .5, 1); }
+@keyframes joint-sort { from { opacity: 0; } }
+/* ça cogne en dedans, sur le deuxième pis le quatrième temps */
+@keyframes cogne { 0%, 46%, 60%, 100% { transform: none; } 50% { transform: translate(2px, -1px) rotate(.8deg); } 55% { transform: translate(-1px, 1px) rotate(-.5deg); } }
+
+.ouvre body { position: relative; z-index: 1; transform-origin: 0 0; background: var(--email); will-change: transform; }
+#voile { position: fixed; inset: 0; z-index: 60; background: var(--nuit); opacity: 0; pointer-events: none; }
+.ouvre #voile { position: absolute; inset: calc(var(--defil) - 5vh) 0 auto; height: 110vh; will-change: opacity; }
+/* ce qui est fixe suit la porte : une fois virée, « fixe » veut dire fixe sur elle */
+.ouvre body > :is(#fond, #flotteurs, .compteur, .pogo, .bulle, #joint) { translate: 0 var(--defil); }
+.ouvre body > #poignee { translate: 0 calc(-50% + var(--defil)); animation: none; }
+.ouvre body > #joint { visibility: hidden; }
+.ouvre body > :is(.skip, .toast, .pub, .biscuits, .entrant, .tete, .dvd, #evades, .traine) { visibility: hidden; }
+
+#dedans { position: fixed; inset: 0; z-index: 0; background: #14052b; font: 400 1rem/1.4 Nunito, sans-serif; }
+#dedans canvas { display: block; width: 100%; height: 100%; }
+.dedans-pitons { position: absolute; left: clamp(12px, 3vw, 80px); bottom: clamp(14px, 3vh, 40px); display: flex; flex-wrap: wrap; gap: 1rem 1.4rem; max-width: calc(100% - 24px); visibility: hidden; }
+.grande .dedans-pitons { visibility: visible; }
+.dedans-pitons .btn { font: 400 clamp(1.05rem, 1.3vw, 1.7rem)/1.15 var(--lettres); padding: .8rem 1.5rem; }
+.dedans-pitons .btn:nth-child(1) { rotate: -2deg; } .dedans-pitons .btn:nth-child(2) { rotate: 1.4deg; }
+.party #porteEntrer { display: none; } .party:not(.leve) .dedans-pitons { visibility: hidden; }
+.beante body, .beante #tranche { visibility: hidden; }
+/* les affaires qui se fouillent : un piton invisible par-dessus le dessin */
+.cachettes { position: absolute; inset: 0; overflow: hidden; visibility: hidden; pointer-events: none; }
+.grande:not(.party) .cachettes, .grande.leve .cachettes { visibility: visible; }
+.plonge .cachettes, .plonge .dedans-pitons { visibility: hidden !important; }
+.cachettes button { position: absolute; left: 0; top: 0; padding: 0; border: 0; border-radius: 14px; background: none; pointer-events: auto; cursor: pointer; }
+.cachettes [data-quoi="congelo"] { cursor: grab; touch-action: none; }
+.cachettes button:hover { box-shadow: 0 0 0 4px #fff3d6cc, 0 0 0 9px #1b073699; } .cachettes [data-quoi="congelo"]:hover { box-shadow: none; }
+.cachettes button:focus-visible { outline: 6px solid #e0267d; outline-offset: 3px; }
+/* la page est cachée en arrière, mais le jeu ouvert par-dessus, lui, se montre */
+.beante #aventure[open] { visibility: visible; }
+/* l'épaisseur de la porte, avec son joint de caoutchouc */
+#tranche { display: none; position: fixed; left: 0; top: -60vh; z-index: 1; width: clamp(34px, 3.4vw, 96px); height: 220vh; transform-origin: 0 50%; pointer-events: none;
+  background: var(--nuit); }
+.ouvre #tranche { display: block; }
+#tranche b { display: block; height: 100%; will-change: opacity; background: linear-gradient(90deg, var(--nuit) 0 7%, #b9a98f 7% 36%, #2f8696 36% 43%, #b9a98f 43% 74%, var(--nuit) 74% 80%, #4d555b 80% 94%, var(--nuit) 94%); }

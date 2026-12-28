@@ -524,6 +524,7 @@ const Fond = (() => {
     if (calme && sauter && !mouvementReduit) return;
     const dt = Math.min(.1, (t - avant) / 1000); avant = t;
     if (crochets.son) etat.son = crochets.son();
+    if (api.fige) { temps += mouvementReduit ? 0 : dt * (.25 + .75 * dose); gl.uniform1f(prog.u.uT, temps); gl.drawArrays(gl.TRIANGLES, 0, 3); return; }   // la porte du frigo vire (porte.js)
     regul.image(calme && !mouvementReduit ? dt / 2 : dt);
     if (!mouvementReduit) {
       jeu.energie += (jeu.cible - jeu.energie) * Math.min(1, dt * 2.5);
@@ -576,7 +577,7 @@ const Fond = (() => {
     else gl.uniform4f(u.uCadre, cadre[0] - scrollX, cadre[1] - scrollY - o, cadre[2], cadre[3]);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
   }
-  function partir() { if (!boucle && prog && (dose || jeu.hote) && !document.hidden && !$('trip').open) { avant = performance.now(); sauter = false; image(avant); } }
+  function partir() { if (!boucle && prog && (dose || jeu.hote) && !document.hidden && !document.querySelector('#trip[open], #dehors[open]')) { avant = performance.now(); sauter = false; image(avant); } }
   function arreter() { cancelAnimationFrame(boucle); boucle = 0; }
 
   document.body.prepend(c);
@@ -599,7 +600,7 @@ const Fond = (() => {
     document.addEventListener('visibilitychange', () => { document.hidden ? arreter() : partir(); });
   }
   const api = {
-    pret, etat, crochets, canevas: c, partir, arreter,
+    pret, etat, crochets, canevas: c, partir, arreter, fige: false,
     // 0 : le frigo ordinaire, pis la carte graphique se repose. 1 : tout est liquide
     set dose(v) { dose = v; activite = performance.now(); dose ? partir() : arreter(); },
     get dose() { return dose; },
@@ -704,7 +705,7 @@ const Realite = (() => {
   const garde = memoire.lire('sestoRealite', null);
   // le choix de la personne, de 0 à 100 ; null si la réalité se débrouille toute seule
   let choix = garde === 'calme' ? 100 : Number.isFinite(garde) ? Math.max(0, Math.min(100, garde)) : matchMedia('(prefers-contrast: more)').matches ? 100 : null;
-  let montre = 100, bonus = 0, sonne = false, palier = 0, boucle = 0, avant = 0, affiche, chute = 0, sens = 0, virage = 0;
+  let zero = false, annonce = false, montre = 100, bonus = 0, sonne = false, palier = 0, boucle = 0, avant = 0, affiche, chute = 0, sens = 0, virage = 0;
   function seule() {
     const s = $('soussol').getBoundingClientRect().top + scrollY - 200, h = racine.scrollHeight - innerHeight, y = scrollY, fuite = bonus + (performance.now() - depart) / 20000;
     if (y < s && !sonne) return Math.max(15.5, 21 - 4 * y / s - fuite);       // les photos du frigo restent des photos
@@ -728,6 +729,7 @@ const Realite = (() => {
     if (fondu) window.encrerFrigo?.();       // dans affiche.js, qui arrive un peu plus tard
     joint.style.setProperty('--r', Math.max(0, Math.min(1, montre / 100)).toFixed(4));
     racine.classList.toggle('reel', !dose);
+    if (zero ? montre > 1.6 : montre < .5) { racine.classList.toggle('zero', zero = !zero); if (zero && !annonce) { annonce = true; setTimeout(() => { if (zero && !occupe()) toast('Zéro réalité. Tiens, y\'a une poignée su\'l bord.'); }, 900); } }      // la poignée du frigo (porte.js) sort juste à 0 %
     lettres.forEach(l => l.classList.toggle('folle', dose > l.seuil));
     if (parti !== delique()) racine.dataset.sesto = parti ? 'delique' : 'calme';
     Fond.etat.delire = Math.max(0, Math.min(1.4, (100 - montre) / 100));
@@ -756,6 +758,7 @@ const Realite = (() => {
   const derouler = liste => { etapes = liste; chute = performance.now(); suivre(); };
   function tic(t) {
     boucle = 0;
+    if (Fond.fige) { if (chute) chute += t - avant; avant = t; return suivre(); }      // dans le frigo, la réalité attend ; sinon, en ressortant, le décor changerait d'un coup sec
     const dt = Math.min(.1, (t - avant) / 1000), but = cible(); avant = t;
     if (chute) {
       const s = Math.max(0, (t - chute) / 1000), i = etapes.findIndex(([q]) => q > s);

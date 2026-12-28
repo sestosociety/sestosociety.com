@@ -88,7 +88,7 @@ let minuterieToast;
 function toast(texte) {
   const t = $('toast');
   // Dans la fenêtre ouverte s'il y en a une, sinon il serait caché derrière
-  (document.querySelector('dialog[open]') || document.body).append(t);
+  (document.querySelector('dialog[open]') || document.querySelector('.beante #dedans') || document.body).append(t);
   t.textContent = texte.replace(/« /g, '«\u00a0').replace(/ (?=[»?!:;])/g, '\u00a0');   // pas de guillemet tout seul en bout de ligne
   t.classList.add('on');
   clearTimeout(minuterieToast);

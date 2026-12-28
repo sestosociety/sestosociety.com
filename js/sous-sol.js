@@ -69,13 +69,22 @@ const TROPHEES = {
   zapette: ['📺', 'Roi de la zapette', 'Peser sur les neuf pitons pareils'],
   fabrique: ['🤳', 'Contremaître de la machine', 'Coller un sesto neuf sur le frigo'],
   boucle: ['🔄', 'Le tour du propriétaire', 'Ressortir par en arrière du frigo'],
+  frigo: ['🚪', 'Laisse-lui le temps d\'ouvrir', 'Pogner le party dans le frigo'],
+  zesto: ['🍺', 'Héros du frigo à bière', 'Sauver la Dernière Frette'],
+  metrovania: ['🚇', 'Terminus, tout le monde descend', 'Toucher le fond du congélateur'],
+  tupper: ['🏛️', 'Dieu du tupperware', 'Suivre une civilisation jusqu\'au bout'],
+  legumes: ['🥬', 'Condoléances', 'Rendre visite à tous les légumes'],
+  greve: ['🪧', 'Mauvais patron', 'Mettre le gars de la lumière en grève'],
   illumine: ['✨', 'Dégelé au milieu', 'Rencontrer le Grand Pogo'],
 };
 const gagnes = new Set(memoire.lire('sestoTrophees', []).filter(t => t in TROPHEES));
 function majTrophees() {
   const total = Object.keys(TROPHEES).length;
-  $('tropheesCompte').textContent = gagnes.size === total
-    ? 'Tu les as tous. On sait pas quoi te dire. Va dehors.' : `${gagnes.size} sur ${total}. Ça vaut rien, mais il t'en manque.`;
+  // plus t'en as, plus y'a du bruit en arrière du mur
+  const n = gagnes.size;
+  $('tropheesCompte').textContent = n === total ? 'Tu les as tous. Y\'a une porte, astheure.'
+    : `${n} sur ${total}. ${n === total - 1 ? 'Y\'ont arrêté de parler, en arrière du mur.' : n >= total * .8 ? 'Y\'a du monde qui jase en arrière du mur.' : n >= total * .5 ? 'Coudonc, ça sent-tu le BBQ ?' : 'Ça vaut rien, mais il t\'en manque.'}`;
+  $('allerDehors').hidden = n < total;
   $('trophees').innerHTML = Object.entries(TROPHEES).map(([id, [e, nom, desc]]) =>
     `<li class="${gagnes.has(id) ? 'oui' : ''}"><span aria-hidden="true">${e}</span><div><b>${gagnes.has(id) ? nom : 'Pas encore'}</b>${desc}</div></li>`).join('');
 }
@@ -86,9 +95,10 @@ function trophee(id) {
   majTrophees();
   son('Victoire');
   toast(`${TROPHEES[id][0]} Sestrophée : ${TROPHEES[id][1]}`);
-  if (gagnes.size === Object.keys(TROPHEES).length) setTimeout(() => ouvrirDiplome('Sesto Suprême'), 3500);
+  if (gagnes.size === Object.keys(TROPHEES).length) setTimeout(() => Dehors.appeler(), 3500);      // le gros morceau : dehors.js
 }
 majTrophees();
+$('allerDehors').addEventListener('click', () => Dehors.ouvrir());
 
 // ── Vider la boîte à biscuits ────────────────────────────────
 // Le site a pas de vrais cookies : tout est dans la mémoire du navigateur, sous des clés « sesto… »

@@ -197,7 +197,7 @@ function creerToune(ctx, sortie, sons) {
     if (!sons[nom]) return;                            // pas encore enregistré : on saute la note
     const dest = couche[quelle];
     prevues.push({ t, volume, vitesse, gain: dest.gain, duree: sons[nom].duration / vitesse, y: sons[nom].getChannelData(0), grave: quelle === 'basse' || nom === 'gros' });
-    const s = ctx.createBufferSource();
+    const s = prevues.at(-1).s = ctx.createBufferSource();
     s.buffer = sons[nom]; s.playbackRate.value = vitesse;
     if (glisse) { s.playbackRate.setValueAtTime(2 ** (-glisse / 12), t + .02); s.playbackRate.linearRampToValueAtTime(1, t + .16); }
     s.connect(volume === 1 ? dest : gain(volume, dest));
@@ -229,7 +229,18 @@ function creerToune(ctx, sortie, sons) {
   // au sesto-sol, une voix prend la place de la corde. Elle connaît juste un mot.
   function chanter(note, t, volume) { const n = plusPres(NOTES_SYLLABE, note); frapper(['ses', 'to'][syllabe++ % 2] + n, t, volume, 'voix', 0, 2 ** ((note - n) / 12)); }
   const MOTIFS = ['x..x..x.x...x...', 'x...x.x...x.x.x.', 'x.x.x..x..x.....', '..x...x.x.xxx...', 'x.....x.....x.x.', 'xxx.x...x...x...'];
+  // Un jeu peut amener sa propre partition : une fonction qui reçoit l'orchestre, le numéro du pas pis l'heure (js/aventure.js)
+  const CORDES = [50, ...GAMME.slice(3)];
+  let partition = null;
+  const orchestre = {
+    frapper, vrai, PAS,
+    corde(n, t, v = .3, glisse = 0, quelle = 'sitar') { const c = plusPres(CORDES, n); frapper('corde' + c, t, v, quelle, glisse, 2 ** ((n - c) / 12)); },
+    basse(n, t, v = 1) { const c = plusPres(NOTES_BASSE, n); frapper('basse' + c, t, v, 'basse', 0, 2 ** ((n - c) / 12)); },
+    accord(i, t, v = 1, demiTons = 0) { frapper('accord' + i, t, v, 'choeur', 0, 2 ** (demiTons / 12)); },
+    voix(n, t, v = .4) { if (sons.voix) chanter(n, t, v); },
+  };
   function jouer(pas, t) {
+    if (partition) return partition(orchestre, pas, t);
     const s = pas % 16, mesure = Math.floor(pas / 16), accord = mesure % 4, fond = [38, 38, 36, 31][accord];
     if (s === 0 || s === 10 || (s === 7 && mesure % 2)) frapper('gros', t, s ? .7 : 1, 'rythme');
     if (s === 4 || s === 12) frapper('claque', t, 1, 'rythme');
@@ -251,6 +262,10 @@ function creerToune(ctx, sortie, sons) {
   return {
     jouer, metro, couche, prevues,
     oublier(t) { while (prevues.length && prevues[0].t + 4 < t) prevues.shift(); },
+    set partition(f) {                                 // ce qui était écrit d'avance se tait : la nouvelle toune part tout de suite
+      for (const p of prevues.splice(0)) { if (p.t > ctx.currentTime + .03) try { p.s.stop(); } catch {} }
+      partition = f; syllabe = 0;
+    },
     set chante(v) { if (v !== chante) { chante = v; syllabe = 0; } },
     niveaux(n, duree = 1.5) {
       n = { voix: n.sitar, ...n };
@@ -262,14 +277,16 @@ function creerToune(ctx, sortie, sons) {
 const Toune = (() => {
   const PLEIN = { bourdon: 1, rythme: 1, basse: 1, choeur: .7, sitar: .5, betises: 1 };
   const AVANCE = 2;                                    // secondes de partition écrites d'avance
-  let ctx, moteur, minuterie, dodo, sons, chante = false, pas = 0, prochain = 0, niveau = 0;
+  let ctx, moteur, cloison, volume, minuterie, dodo, sons, chante = false, pas = 0, prochain = 0, niveau = 0;
   // Enregistre les sons avant qu'on en ait besoin. Pas besoin de permission pour ça, ça fait pas de bruit.
   const echauffer = () => { if (!sons) { sons = {}; enregistrer(sons).catch(e => console.error('Toune :', e)); } return sons; };
   // La toune a son propre contexte, réglé pour la solidité ; les bruits pis le sestophone gardent le rapide
   function preparer() {
     if (moteur) return moteur;
     ctx = contexteSon({ latencyHint: .17 });           // presque un cinquième de seconde de réserve : l'ordi peut avoir le hoquet
-    moteur = creerToune(ctx, ctx.destination, echauffer());
+    cloison = ctx.createBiquadFilter(); cloison.type = 'lowpass'; cloison.frequency.value = 20000; cloison.Q.value = .4;
+    volume = ctx.createGain(); cloison.connect(volume); volume.connect(ctx.destination);
+    moteur = creerToune(ctx, cloison, echauffer());
     moteur.chante = chante;
     return moteur;
   }
@@ -308,6 +325,10 @@ const Toune = (() => {
     PLEIN, echauffer, partir, arreter, joue, niveaux: (n, d) => moteur?.niveaux(n, d),
     chanter(v) { chante = v; if (moteur) moteur.chante = v; },
     metro() { preparer().metro(ctx.currentTime + .05); },
+    // 0 : à travers une porte fermée, il reste juste les basses. 1 : la porte est grande ouverte
+    partition(f) { preparer().partition = f; pas = 0; prochain = 0; },      // null : la toune ordinaire
+    cloisonner(o, v = 1, duree = .08) { preparer(); const t = ctx.currentTime; cloison.frequency.setTargetAtTime(110 * 180 ** o, t, duree); volume.gain.setTargetAtTime(v, t, duree); },
+    get battement() { return minuterie && sons?.pret && ctx.state === 'running' ? (pas - (prochain - entendu()) / PAS) / 4 : null; },
     // énergie des basses, 0 à 1, pour faire bouger les couleurs
     niveau() {
       if (!minuterie && niveau < .001) return 0;
