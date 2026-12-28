@@ -205,11 +205,19 @@ function creerToune(ctx, sortie, sons) {
   }
   const pincer = (note, t, volume, glisse) => frapper('corde' + note, t, volume, 'sitar', glisse);
 
+  // les vrais bruits, s'ils sont arrivés ; sinon, une imitation
+  function vrai(nom, t, volume = .24) {
+    const b = Bruits.pret(nom);
+    if (!b) return false;
+    const s = ctx.createBufferSource();
+    s.buffer = b; s.connect(gain(volume, couche.betises)); s.start(t);
+    return true;
+  }
   const BETISES = [
-    t => [0, 2, 4].forEach(k => osc(t + k * PAS, 'sine', 1900, 1900, .16, .06, couche.betises)),                        // micro-ondes
-    t => osc(t, 'sawtooth', 175, 105, 1.1, .05, filtre('lowpass', 620, 1, couche.betises), .08),                         // vache
-    t => { osc(t, 'sine', 140, 620, .18, .1, couche.betises); osc(t + .16, 'sine', 620, 180, .4, .1, couche.betises); }, // boing
-    t => metro(t),
+    t => vrai('Micro-ondes', t, .16) || [0, 2, 4].forEach(k => osc(t + k * PAS, 'sine', 1900, 1900, .16, .06, couche.betises)),                        // micro-ondes
+    t => vrai('Vache', t) || osc(t, 'sawtooth', 175, 105, 1.1, .05, filtre('lowpass', 620, 1, couche.betises), .08),                         // vache
+    t => { if (vrai('Boing', t)) return; osc(t, 'sine', 140, 620, .18, .1, couche.betises); osc(t + .16, 'sine', 620, 180, .4, .1, couche.betises); }, // boing
+    t => metro(t), t => vrai('Un gars en chèvre', t, .2), t => vrai('Canard fâché', t, .16), t => vrai('Klaxon', t, .16),
   ];
   // le « dou-dou-dou » des vieilles voitures du métro : 180, 240, 360 Hz
   function metro(t, v = .07) {

@@ -142,11 +142,10 @@ const Sestosol = (() => {
   }
 
   // ── La parole ──
-  let salle;
   function voix(nom, vitesse, x, volume, quand = 0) {
     const b = Toune.echauffer()[nom];
     if (!sonOuvert || !b || audio?.state !== 'running') return;
-    salle ??= ambiance(audio, audio.destination);
+    const salle = Bruits.salle();
     const s = audio.createBufferSource(), g = audio.createGain(), p = audio.createStereoPanner();
     s.buffer = b; s.playbackRate.value = vitesse; g.gain.value = volume; p.pan.value = borner(x * 1.6 - .8, -.8, .8);
     s.connect(g).connect(p); p.connect(salle.bus); p.connect(salle.piece); s.start(audio.currentTime + quand);

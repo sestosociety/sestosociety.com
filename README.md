@@ -29,6 +29,7 @@ La clé peut seulement écrire dans ce dépôt-là. Quiconque l'a peut modifier 
 - `js/sous-sol.js` : les widgets, le panneau électrique, les trophées et les événements surprises.
 - `js/jeux.js` et `css/jeux.css` : les jeux de l'arcade. Un jeu = une entrée dans `JEUX`, avec ses six encres. Un élément de classe `forme` a des anneaux de couleur autour, et `brasser(0 à 1)` fait monter le fond et la musique.
 - `js/sestodelique.js` : le fond liquide, le mot-symbole et le curseur de réalité. Tout suit une seule valeur, la « dose » : 0 = frigo ordinaire, 1 = plein trip. En CSS, c'est `--d`.
+- `js/bruits.js` et `sons/` : les bruits, des vrais enregistrements. Un bruit = une entrée dans `BRUITS` : le début du nom de fichier et le nombre de versions (`prout-1.mp3` à `prout-12.mp3`). Pour en ajouter un, déposer les mp3 dans `sons/`, ajouter l'entrée, puis écrire l'auteur et la licence dans `sons/credits.txt` et dans « Qui a pété ? » (`index.html`). Les noms des auteurs doivent rester là : c'est la condition des licences.
 - `js/toune.js` : la musique. Chaque son est calculé une fois, puis joué avec deux secondes d'avance pour ne jamais accrocher.
 - `js/dimension.js` et `js/affiche.js` : les bébelles en dessous du sous-sol.
 - `js/sestosol.js` et `css/sestosol.css` : le sesto-sol, en dessous de toute. `TETES` = les têtes découpées dans les photos, `PAROLES` = ce qu'ils veulent dire pour vrai, `PITONS` = les effets de la zapette.
@@ -43,6 +44,8 @@ La clé peut seulement écrire dans ce dépôt-là. Quiconque l'a peut modifier 
 - L'œil en haut est un curseur : à droite le frigo ordinaire, à gauche le plein trip, et tout ce qu'il y a entre les deux. Le bouton « Réalité » passe d'un bout à l'autre. Le navigateur se souvient du choix ; sans choix, la réalité baisse toute seule en descendant. Ceux qui demandent moins de mouvement ou plus de contraste ont une version calme automatiquement.
 - Rien ne doit clignoter plus de trois fois par seconde. Si tu accélères une porte du trip ou un jeu, vérifie ça. C'est pour ça que le curseur a un frein, que les sestos descendent en parapluie, et que ce qui vire toute la page le fait d'un coup sec au lieu de glisser.
 - Ne rien écrire en boucle sur la racine (`<html>`) : chaque valeur qui y change fait recalculer le style de toute la page, pis ça accroche. Mettre la valeur sur le morceau qui s'en sert. Même `--d` y va par crans de un sur cent.
+- Toutes les feuilles de style s'appliquent à toute la page. Dans `css/jeux.css`, mettre le nom du jeu devant (`.duel .toi`, pas `.toi`), sinon un jeu change l'allure d'autre chose ailleurs.
+- Sur un grand écran, `--loupe` (dans `css/croche.css`) grossit les jeux et les fenêtres. `offsetWidth` ne la voit pas : mesurer avec `getBoundingClientRect()`.
 - Aucun cookie : ce que le site retient est dans la mémoire du navigateur, sous des clés `sesto…` (la clé du frigo aussi). Le bouton « Tout remettre à zéro », dans les sestrophées, efface tout ça, sauf les fiches collées sur le frigo (`frigoFiches`).
 - Les dates (bas de page, affiches, diplôme, élection, calendrier sesto) se mettent à jour toutes seules.
 - Liens directs : `#trip`, `#quiz`, `#dimension`, `#sestosol`, `#dom-2` (une photo).

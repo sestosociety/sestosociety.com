@@ -447,6 +447,7 @@ $('election').addEventListener('submit', async e => {
     <p>Le résultat est final. Le pogo a dégelé pendant le recomptage.</p>`;
   b.disabled = false;
   confettis();
+  son('Bravo mou');
 });
 
 // ── Lumière du frigo ─────────────────────────────────────────

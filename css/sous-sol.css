@@ -44,9 +44,11 @@
 .w-pepe img { width: 170px; height: 170px; border-radius: 50%; border: 6px solid #fff; object-fit: cover; }
 .parole:not(:empty) { margin-top: 1rem; padding: .7rem 1rem; background: #fff; color: var(--encre); font: 700 1.6rem/1.15 var(--main); }
 .w-sons { grid-column: span 5; background: #34245e; color: #fff; }
-#sons { display: grid; grid-template-columns: repeat(2, 1fr); gap: .7rem; }
-#sons button { min-height: 58px; border: 0; border-radius: 6px; background: var(--b); color: #14181a; font-weight: 700; box-shadow: 0 5px 0 #0007; }
-#sons button:active { transform: translateY(4px); box-shadow: none; }
+#sons { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(8.2rem, 44%), 1fr)); gap: .7rem; margin-top: .8rem; }
+#sons button, #sonsTous { min-height: 58px; padding: .3rem .5rem; border: 0; line-height: 1.15; border-radius: 6px; background: var(--b); color: #14181a; font-weight: 700; box-shadow: 0 5px 0 #0007; }
+#sons button:active, #sonsTous:active { transform: translateY(4px); box-shadow: none; }
+#sonsTous { --b: #e4473b; width: 100%; margin-top: .9rem; color: #fff; font: 400 1.25rem/1 var(--lettres); }
+.merci { margin-top: 1.1rem; font-size: .92rem; } .merci summary { cursor: pointer; width: fit-content; font: 700 1.5rem/1.1 var(--main); } .merci p { margin: .6rem 0 0; } .merci a { color: #ffd447; }
 .w-horoscope { grid-column: span 5; background: #10183f; color: #fff; }
 .w-meteo { grid-column: span 4; background: #a9e1f2; color: #0c3640; }
 .w-meteo dl { margin: 0; } .w-meteo dt { font-weight: 700; } .w-meteo dd { margin: 0 0 .7rem; }

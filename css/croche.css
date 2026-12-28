@@ -164,4 +164,16 @@ footer { text-align: left; padding: 2.5rem clamp(1rem, 6vw, 9rem) 7rem; }
 @media (max-width: 560px) {
   .rangee .photo span { font-size: 1.18rem; padding: .5rem .2rem .6rem; }
   .sesto > h3 { font-size: 1.9rem; } .sesto > h3 small { font-size: 1.25rem; }
+  .stock > .w-sons { --rt: 1.1deg; }          /* trop haut pour pencher plus : ses coins sortiraient de l'écran */
 }
+/* Le résultat se lit du fond de la cuisine */
+#resultats { font-size: clamp(1rem, 1.5vw, 1.7rem); } .barre i { height: clamp(16px, 1.6vw, 34px); } .verdict { font-size: clamp(1.9rem, 4.4vw, 5.2rem); }
+
+/* Grand écran : les jeux pis les fenêtres grossissent avec le reste, au lieu de flotter tout petits dans le milieu */
+@media (min-width: 1500px) and (min-height: 960px) { .loupe { --loupe: 1.15; } }
+@media (min-width: 1800px) and (min-height: 1120px) { .loupe { --loupe: 1.28; } }
+@media (min-width: 2200px) and (min-height: 1300px) { .loupe { --loupe: 1.45; } }
+[data-sesto="calme"] #jeu { width: min(760px * var(--loupe, 1), 100vw - 24px); max-width: none; }
+#jeuZone > *, #jeuRegle, .jeu-coin, [data-sesto="calme"] #jeuTitre, #fiche, #panier, #quiz, #diplome, #oubli { zoom: var(--loupe, 1); }
+:is(#fiche, #panier, #quiz, #diplome, #oubli) { max-height: calc((100dvh - 24px) / var(--loupe, 1)); }
+.fiche-photo img { max-height: calc(80dvh / var(--loupe, 1)); }

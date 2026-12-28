@@ -4,6 +4,8 @@
 // lettres aimantées) est une forme ; les bandes de couleur sont les courbes de niveau
 // de la distance à ces formes, brassées comme de l'encre dans l'eau.
 const racine = document.documentElement;
+// Grossir les jeux et les fenêtres sur un grand écran (croche.css) : juste si le navigateur sait mesurer un élément grossi
+racine.classList.toggle('loupe', 'currentCSSZoom' in Element.prototype);
 const delique = () => racine.dataset.sesto === 'delique';     // assez parti pour que les jeux débordent de leur fenêtre
 
 const VERTEX = `#version 300 es
@@ -482,6 +484,7 @@ const Fond = (() => {
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.R16F, l, h, 0, gl.RED, gl.FLOAT, champ);
     cadre = [g, ht + y0, d - g, bs - ht];
   }
+  const loupe = el => el.currentCSSZoom ?? 1;          // offsetWidth oublie la loupe des grands écrans
   const angle = el => { const r = getComputedStyle(el).rotate; return r && r !== 'none' ? parseFloat(r) * Math.PI / 180 : 0; };
 
   // Les formes visibles, qui suivent leur élément avec un peu de mou : ça fait gélatine
@@ -492,7 +495,7 @@ const Fond = (() => {
       if (n === MAX_FORMES) break;
       const b = el.getBoundingClientRect();
       if (!b.width || b.bottom < -130 || b.top > innerHeight + 130) { etats.delete(el); continue; }
-      const x = b.left + b.width / 2, y = b.top + b.height / 2, l = el.offsetWidth / 2, h = el.offsetHeight / 2;
+      const x = b.left + b.width / 2, y = b.top + b.height / 2, z = loupe(el) / 2, l = el.offsetWidth * z, h = el.offsetHeight * z;
       let e = etats.get(el);
       if (!e) etats.set(el, e = { x, y, l, h, a: angle(el) });
       else { e.x += (x - e.x) * k; e.y += (y - e.y) * k; e.l += (l - e.l) * k; e.h += (h - e.h) * k; }

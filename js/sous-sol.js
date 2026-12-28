@@ -1,6 +1,6 @@
 'use strict';
 // Le sous-sol : widgets inutiles, trophées et surprises.
-// Utilise $, hasard, pause, toast, confettis, memoire, SESTOS et PHOTOS de app.js.
+// Utilise $, hasard, pause, toast, confettis, memoire, SESTOS et PHOTOS de app.js, pis son() de bruits.js.
 const mouvementReduit = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const melanger = liste => {
   const l = [...liste];
@@ -13,46 +13,7 @@ function pluieEmoji(...emojis) {
   confettis(innerWidth / 2, innerHeight * .4, { shapes: emojis.map(text => confetti.shapeFromText({ text, scalar: 3 })), scalar: 3, particleCount: 45 });
 }
 
-// ── Sons : tout est synthétisé, aucun fichier ────────────────
-let audio, sonOuvert = memoire.lire('sestoSon', true);
-// Une vitesse de son ordinaire, peu importe la carte de son. Y'en a qui roulent à 192 000 échantillons par seconde :
-// quatre fois plus d'ouvrage, une réserve quatre fois plus courte, pis la musique se met à trouer.
-const VITESSE_SON = 48000;
-const contexteSon = options => { try { return new AudioContext({ sampleRate: VITESSE_SON, ...options }); } catch { return new AudioContext(); } };
-function note({ f = 440, vers = f, t = 0, d = .2, type = 'sine', v = .15, coupe = 8000, tremble = 0 }) {
-  const o = audio.createOscillator(), g = audio.createGain(), filtre = audio.createBiquadFilter(), debut = audio.currentTime + t;
-  o.type = type;
-  o.frequency.setValueAtTime(f, debut);
-  o.frequency.exponentialRampToValueAtTime(vers, debut + d);
-  filtre.type = 'lowpass'; filtre.frequency.value = coupe;
-  g.gain.setValueAtTime(v, debut);
-  g.gain.exponentialRampToValueAtTime(.001, debut + d);
-  if (tremble) {
-    const l = audio.createOscillator(), lg = audio.createGain();
-    l.type = 'square'; l.frequency.value = tremble; lg.gain.value = f * .35;
-    l.connect(lg).connect(o.frequency); l.start(debut); l.stop(debut + d);
-  }
-  o.connect(filtre).connect(g).connect(audio.destination);
-  o.start(debut); o.stop(debut + d);
-}
-const SONS = {
-  Prout: () => note({ f: 70 + Math.random() * 50, vers: 42, d: .35 + Math.random() * .5, type: 'sawtooth', v: .4, coupe: 480, tremble: 22 + Math.random() * 16 }),
-  Boing: () => { note({ f: 140, vers: 620, d: .16, v: .25 }); note({ f: 620, vers: 170, t: .16, d: .4, v: .25, tremble: 14 }); },
-  Klaxon: () => [0, .28].forEach(t => [330, 415].forEach(f => note({ f, t, d: .22, type: 'square', v: .07, coupe: 2400 }))),
-  'Trombone triste': () => [233, 220, 208, 185].forEach((f, i) => note({ f, vers: i === 3 ? 165 : f, t: i * .33, d: i === 3 ? 1 : .32, type: 'sawtooth', v: .16, coupe: 950, tremble: i === 3 ? 6 : 0 })),
-  'Micro-ondes': () => [0, .35, .7].forEach(t => note({ f: 1900, t, d: .22, v: .1 })),
-  Croc: () => [0, .07].forEach(t => note({ f: 260, vers: 90, t, d: .06, type: 'square', v: .12, coupe: 1800 })),
-  Vache: () => note({ f: 175, vers: 105, d: 1.1, type: 'sawtooth', v: .25, coupe: 620, tremble: 5 }),
-  'Laser cheap': () => note({ f: 1500, vers: 70, d: .4, type: 'square', v: .09 }),
-  // le « dou-dou-dou » des vieilles voitures de métro
-  'Métro qui part': () => [[180, 0, .5], [240, .42, .5], [360, .84, 1.1]].forEach(([f, t, d]) => [1, 2, 3].forEach(k => note({ f: f * k, t, d, type: 'triangle', v: .16 / k }))),
-  Victoire: () => [523, 659, 784, 1047].forEach((f, i) => note({ f, t: i * .11, d: .25, type: 'triangle', v: .18 })),
-};
-function reveiller() { audio ??= contexteSon(); audio.resume(); return audio; }
-function son(nom) {
-  if (!sonOuvert) return;
-  try { reveiller(); SONS[nom](); } catch {} // pas de son, pas grave
-}
+// ── Le son : ouvert ou fermé. Les bruits eux-mêmes sont dans bruits.js ──
 function majSon() {
   $('sonBtn').textContent = sonOuvert ? '🔊 Son ouvert' : '🔇 Son fermé';
   $('sonBtn').setAttribute('aria-pressed', sonOuvert);
@@ -61,7 +22,7 @@ function changerSon() {
   sonOuvert = !sonOuvert;
   memoire.ecrire('sestoSon', sonOuvert);
   majSon();
-  if (!sonOuvert) { Toune.arreter(); window.speechSynthesis?.cancel(); }
+  if (!sonOuvert) { Bruits.taire(); Toune.arreter(); window.speechSynthesis?.cancel(); }
 }
 $('sonBtn').addEventListener('click', () => { changerSon(); son('Boing'); });
 majSon();
@@ -162,6 +123,7 @@ $('oubliOui').addEventListener('click', async () => {
     await pause(mouvementReduit ? 0 : Math.min(130, 1800 / pleins.length));
   }
   await pause(pleins.length ? 450 : 0);
+  if (await son('Toilette')) { $('tropheesCompte').textContent = 'Pis on tire la chasse.'; await pause(2100); }
   toutOublier();
   try { sessionStorage.setItem('sestoOublie', '1'); } catch {}
   location.replace(location.pathname);
@@ -229,7 +191,7 @@ let pesees = 0;
 $('grosBouton').addEventListener('click', () => {
   const b = $('grosBouton').style, n = pesees++ % REPROCHES.length;
   $('grosTexte').textContent = REPROCHES[n];
-  son(hasard(['Boing', 'Prout', 'Klaxon']));
+  son(hasard(['Boing', 'Prout', 'Klaxon', 'Coup de poêle', 'Rot', 'Canard fâché', 'Un gars en chèvre', 'Même gars, cochon']));
   trophee('bouton');
   const poser = (x, y, s, r) => { b.setProperty('--x', x + 'px'); b.setProperty('--y', y + 'px'); b.setProperty('--s', s); b.setProperty('--rot', r + 'deg'); };
   if (n >= 7 && n < 10) poser(Math.random() * 140 - 70, Math.random() * 40 - 20, 1, Math.random() * 60 - 30);
@@ -330,13 +292,21 @@ document.addEventListener('pointerdown', () => { if (effet('prouts')) compterPro
 
 // ── Faiseur de bruit ─────────────────────────────────────────
 let prouts = 0;
-function compterProut() { son('Prout'); if (++prouts === 10) trophee('prout'); }
-$('sons').innerHTML = Object.keys(SONS).map((n, i) => `<button type="button" data-son="${n}" style="--b:${COULEURS[i % COULEURS.length]}">${n}</button>`).join('');
+function compterProut(options) { if (++prouts === 10) trophee('prout'); return son('Prout', options); }
+$('sons').innerHTML = Object.keys(BRUITS).map((n, i) => `<button type="button" data-son="${n}" style="--b:${COULEURS[i % COULEURS.length]}">${n}</button>`).join('');
+// Le piton branle tant que son bruit dure
+async function peser(b, options = { patient: true }) {
+  const n = b.dataset.son, duree = await (n === 'Prout' ? compterProut(options) : son(n, options));
+  if (duree && !mouvementReduit) b.animate({ rotate: ['0deg', '-2.4deg', '2.4deg', '0deg'], translate: ['0 0', '0 3px', '0 0'] }, { duration: 150, iterations: Math.max(1, Math.round(duree / .15)) });
+}
 $('sons').addEventListener('click', e => {
-  const n = e.target.dataset.son;
-  if (!n) return;
+  if (!e.target.dataset.son) return;
   if (!sonOuvert) return toast('Le son est fermé. Ouvre-le en haut du sous-sol.');
-  n === 'Prout' ? compterProut() : son(n);
+  peser(e.target);
+});
+$('sonsTous').addEventListener('click', () => {
+  if (!sonOuvert) return toast('Le son est fermé. Ouvre-le en haut du sous-sol.');
+  melanger([...$('sons').children]).forEach((b, i) => setTimeout(() => peser(b, { patient: true, fort: .7 }), i * 90));
 });
 
 // ── Pépé ─────────────────────────────────────────────────────

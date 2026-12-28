@@ -141,7 +141,7 @@ window.Machine = (() => {
     for (let i = 0; i < 2; i++) { await pause(766); son('Croc'); }
     g.mache = 0; g.cible = .02;
     await pause(420);
-    son('Boing'); g.cible = .5; g.langue = 1;
+    son('Rot'); g.cible = .5; g.langue = 1;
     $('machineDit').textContent = "Pas pire. Ça goûtait l'été.";
     await pause(620);
   }

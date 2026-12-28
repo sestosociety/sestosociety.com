@@ -263,15 +263,19 @@ async function nouvelleImageMagique() {
   motCache = hasard(MOTS_CACHES.filter(m => m !== motCache));
   try { await document.fonts.load('200px "Titan One"'); } catch {}
   const c = $('magique'), L = c.width, H = c.height, x = c.getContext('2d', { willReadFrequently: true }), m = new OffscreenCanvas(L, H), y = m.getContext('2d', { willReadFrequently: true });
-  let taille = 330;
-  do { y.font = `${--taille}px "Titan One"`; } while (y.measureText(motCache).width > L - 190);
+  y.font = '330px "Titan One"';
+  const taille = Math.min(329, Math.floor(330 * (L - 190) / y.measureText(motCache).width));   // règle de trois
+  y.font = `${taille}px "Titan One"`;
   y.textAlign = 'center'; y.fillStyle = '#fff';
   y.fillText(motCache, L / 2 + 40, H / 2 + taille * .36);
   reliefMagique = y.getImageData(0, 0, L, H).data;
   const ondes = Array.from({ length: 13 }, () => [1 + Math.floor(Math.random() * 9), (Math.random() - .5) * .34, Math.random() * 7]);
   const encres = melanger(TEINTES.slice(0, 9)).slice(0, 6).map(h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)));
   const sortie = x.createImageData(L, H), o = sortie.data, rang = new Uint8Array(L);
+  let debut = 0;
   for (let j = 0; j < H; j++) {
+    // par petites bouchées, pour pas figer la page
+    if (performance.now() - debut > 8) { await new Promise(r => setTimeout(r)); debut = performance.now(); }
     for (let i = 0; i < L; i++) {
       const pas = PERIODE - (reliefMagique[(j * L + i) * 4 + 3] > 127 ? RELIEF : 0);
       if (i < pas) { let s = 0; for (const [k, ky, p] of ondes) s += Math.sin(i * k * 2 * Math.PI / PERIODE + j * ky + p); rang[i] = Math.floor(((s * .55 + Math.random() * .7) % 6 + 6) % 6); }

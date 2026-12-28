@@ -257,7 +257,7 @@ const JEUX = [
             message = hasard(['Atterrissage sesto', "T'as frappé la bouffe", 'Permis révoqué', 'Il a eu peur']);
           }
         }
-        const net = Math.min(3, Math.max(.5, c.clientWidth * (devicePixelRatio || 1) / 400));
+        const net = Math.min(3, Math.max(.5, c.getBoundingClientRect().width * (devicePixelRatio || 1) / 400));
         if (net !== k) { k = net; c.width = Math.round(400 * k); c.height = Math.round(500 * k); }
         x.setTransform(k, 0, 0, k, 0, 0);
         x.save();
@@ -381,7 +381,7 @@ const JEUX = [
             ouvertes = [];
             const libres = melanger(paquet.map((_, n) => n).filter(n => !ok.has(n)));
             if (erreurs % 4 === 0 && libres.length > 2) {
-              const [m, n] = libres, A = cartes[m], B = cartes[n], ra = A.getBoundingClientRect(), rb = B.getBoundingClientRect(), dx = rb.x - ra.x, dy = rb.y - ra.y;
+              const [m, n] = libres, A = cartes[m], B = cartes[n], ra = A.getBoundingClientRect(), rb = B.getBoundingClientRect(), loupe = ra.width / A.offsetWidth || 1, dx = (rb.x - ra.x) / loupe, dy = (rb.y - ra.y) / loupe;
               [paquet[m], paquet[n]] = [paquet[n], paquet[m]];
               if (!mouvementReduit) [[A, 1], [B, -1]].forEach(([el, s]) => el.animate([{ transform: `translate(${dx * s}px, ${dy * s}px) rotate(${s * 180}deg)`, zIndex: 2 }, { transform: 'none', zIndex: 2 }], { duration: 750, easing: 'ease-in-out' }));
               etat.textContent = "Deux cartes sont tannées, y'ont changé de place. T'as-tu suivi ?";
@@ -434,18 +434,19 @@ const JEUX = [
         Fond.regler({ vitesse: 1 - k }); Fond.encrer(fraiches.map(h => melange(h, BEIGE, k ** 1.6))); brasser((1 - k) * .75);
         if (aPlat) mur.style.cssText = `background:${melange('#f6a329', BEIGE, k)};color:#1b0736`;
       };
-      let debut = Date.now() + 2000, fini = false, essais = 0;
+      let debut = Date.now() + 2000, fini = false, essais = 0, dort = false;
       const tic = () => {
         const s = (Date.now() - debut) / 1000;
         secher(Math.max(0, Math.min(1, s / 20)));
         if (s < 0) { if (!essais) mur.textContent = 'Première couche. Lâche ta souris...'; return; }
         mur.textContent = s > 20 ? 'Sec. Tout est beige. T\'as éteint l\'univers. 10 piasses.' : s > 15 ? 'Presque... L\'univers épaissit.' : s > 10 ? 'Méchante bulle à gauche.' : s > 5 ? "T'as-tu vu ça ? Moi non plus." : 'Ça sèche.';
+        if (s > 10 && !dort) { dort = true; son('Ronflement'); }
         if (s > 20) { fini = true; clearInterval(minuterie); piasses(10); trophee('peinture'); }
       };
       const minuterie = setInterval(tic, 250);
       const bouge = e => {
         if (fini || Date.now() < debut || (e.type === 'pointermove' && Math.abs(e.movementX) + Math.abs(e.movementY) < 3)) return;
-        essais++; debut = Date.now() + 2000; son('Prout');
+        essais++; dort = false; debut = Date.now() + 2000; son('Prout');
         if (e.type === 'pointermove') Fond.goutte(e.clientX, e.clientY);
         mur.textContent = "T'as bougé, y'a une trace de doigt. On recommence la couche.";
       };
